@@ -1,0 +1,1636 @@
+2025-05-31 10:46:33,074 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 10:46:33,075 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 10:46:33,077 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 10:46:33,176 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 10:46:33,307 - root - ERROR - »ñÈ¡°Ù¶ÈAPI tokenÊ§°Ü: HTTPSConnectionPool(host='aip.baidubce.com', port=443): Max retries exceeded with url: /oauth/2.0/token?grant_type=client_credentials&client_id=ZllqfGQrCtufKKEVwKZl7qhV&client_secret=gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1028)')))
+2025-05-31 10:46:33,335 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-31 10:46:33,335 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-31 10:46:33,337 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 10:46:37,810 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 10:46:37,810 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 10:46:37,812 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 10:46:37,836 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 10:46:37,937 - root - ERROR - »ñÈ¡°Ù¶ÈAPI tokenÊ§°Ü: HTTPSConnectionPool(host='aip.baidubce.com', port=443): Max retries exceeded with url: /oauth/2.0/token?grant_type=client_credentials&client_id=ZllqfGQrCtufKKEVwKZl7qhV&client_secret=gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1028)')))
+2025-05-31 10:46:37,955 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 10:46:37,959 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 10:46:38,162 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:46:38] "[32mGET / HTTP/1.1[0m" 302 -
+2025-05-31 10:46:38,173 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:46:38] "GET /login HTTP/1.1" 200 -
+2025-05-31 10:46:38,777 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:46:38] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 10:46:38,863 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:46:38] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-31 10:47:11,025 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:47:11] "GET /login HTTP/1.1" 200 -
+2025-05-31 10:47:31,051 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:47:31] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 10:47:47,083 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:47:47] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-05-31 10:47:47,092 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:47:47] "GET / HTTP/1.1" 200 -
+2025-05-31 10:47:47,118 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:47:47] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 10:48:20,582 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-05-31 10:48:20,582 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-05-31 10:48:20,582 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:20] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 10:48:20,583 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 10:48:20,590 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:20] "GET /results HTTP/1.1" 200 -
+2025-05-31 10:48:20,626 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:20] "GET /static/wordcloud.png?t=1748659700 HTTP/1.1" 200 -
+2025-05-31 10:48:20,628 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:20] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748659700 HTTP/1.1" 200 -
+2025-05-31 10:48:20,628 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:20] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748659700 HTTP/1.1" 200 -
+2025-05-31 10:48:22,957 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:22] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 10:48:30,758 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-05-31 10:48:30,767 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-05-31 10:48:30,774 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-05-31 10:48:30,779 - root - INFO - ÆÀ¼ÛÈËÊý: 197180
+2025-05-31 10:48:30,786 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-05-31 10:48:30,786 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-05-31 10:48:36,597 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-05-31 10:48:41,689 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:41] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748659700&t=1748659721682 HTTP/1.1" 200 -
+2025-05-31 10:48:41,689 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:41] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748659700&t=1748659721682 HTTP/1.1" 200 -
+2025-05-31 10:48:41,689 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:41] "GET /static/wordcloud.png?t=1748659700&t=1748659721682 HTTP/1.1" 200 -
+2025-05-31 10:48:57,928 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:57] "GET / HTTP/1.1" 200 -
+2025-05-31 10:48:58,038 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 10:48:58] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 10:48:58,491 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-05-31 10:48:58,501 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-05-31 10:48:58,509 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-05-31 10:48:58,511 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-05-31 10:48:58,519 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-05-31 10:48:58,523 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-05-31 10:48:58,524 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-05-31 12:04:55,167 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 12:04:55,168 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 12:04:55,171 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 12:04:55,283 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 12:04:55,586 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-31 12:04:55,586 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-31 12:04:55,589 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 12:05:00,157 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 12:05:00,157 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 12:05:00,159 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 12:05:00,201 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 12:05:00,736 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 12:05:00,742 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 12:05:19,159 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:19] "GET / HTTP/1.1" 200 -
+2025-05-31 12:05:33,647 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:33] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:05:52,035 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-05-31 12:05:52,036 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-05-31 12:05:52,036 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:52] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 12:05:52,038 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 12:05:52,047 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:52] "GET /results HTTP/1.1" 200 -
+2025-05-31 12:05:52,077 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:52] "GET /static/wordcloud.png?t=1748664352 HTTP/1.1" 200 -
+2025-05-31 12:05:52,078 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:52] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748664352 HTTP/1.1" 200 -
+2025-05-31 12:05:52,080 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:52] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748664352 HTTP/1.1" 200 -
+2025-05-31 12:05:52,083 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:05:52] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:06:04,198 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-05-31 12:06:04,211 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-05-31 12:06:04,217 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-05-31 12:06:04,220 - root - INFO - ÆÀ¼ÛÈËÊý: 197223
+2025-05-31 12:06:04,225 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-05-31 12:06:04,225 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-05-31 12:06:10,146 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-05-31 12:06:13,148 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:06:13] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748664352&t=1748664373141 HTTP/1.1" 200 -
+2025-05-31 12:06:13,149 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:06:13] "GET /static/wordcloud.png?t=1748664352&t=1748664373141 HTTP/1.1" 200 -
+2025-05-31 12:06:13,149 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:06:13] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748664352&t=1748664373141 HTTP/1.1" 200 -
+2025-05-31 12:06:32,078 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-05-31 12:06:32,099 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-05-31 12:06:32,111 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-05-31 12:06:32,115 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-05-31 12:06:32,126 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-05-31 12:06:32,133 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-05-31 12:06:32,133 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-05-31 12:19:40,265 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\Graduation Design\\app.py', reloading
+2025-05-31 12:19:41,107 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 12:19:50,374 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 12:19:50,374 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 12:19:50,377 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 12:19:50,406 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 12:19:50,687 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-31 12:19:50,687 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-31 12:19:50,689 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 12:19:54,962 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 12:19:54,962 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 12:19:54,963 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 12:19:54,992 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 12:19:55,202 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 12:19:55,206 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 12:19:55,414 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:19:55] "GET / HTTP/1.1" 200 -
+2025-05-31 12:19:56,366 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:19:56] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:20:24,626 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-05-31 12:20:24,626 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-05-31 12:20:24,627 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:24] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 12:20:24,629 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 12:20:24,639 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:24] "GET /results HTTP/1.1" 200 -
+2025-05-31 12:20:24,676 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:24] "GET /static/wordcloud.png?t=1748665224 HTTP/1.1" 200 -
+2025-05-31 12:20:24,681 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:24] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665224 HTTP/1.1" 200 -
+2025-05-31 12:20:24,682 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:24] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665224 HTTP/1.1" 200 -
+2025-05-31 12:20:25,562 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:25] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:20:32,556 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-05-31 12:20:32,564 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-05-31 12:20:32,569 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-05-31 12:20:32,571 - root - INFO - ÆÀ¼ÛÈËÊý: 197226
+2025-05-31 12:20:32,577 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-05-31 12:20:32,577 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-05-31 12:20:38,749 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-05-31 12:20:45,731 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:45] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665224&t=1748665245725 HTTP/1.1" 200 -
+2025-05-31 12:20:45,731 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:45] "GET /static/wordcloud.png?t=1748665224&t=1748665245725 HTTP/1.1" 200 -
+2025-05-31 12:20:45,731 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:45] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665224&t=1748665245725 HTTP/1.1" 200 -
+2025-05-31 12:20:56,449 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:56] "GET / HTTP/1.1" 200 -
+2025-05-31 12:20:56,552 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:20:56] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:21:00,697 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-05-31 12:21:00,707 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-05-31 12:21:00,714 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-05-31 12:21:00,716 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-05-31 12:21:00,723 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-05-31 12:21:00,727 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-05-31 12:21:00,727 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-05-31 12:21:00,741 - root - INFO - ³É¹¦²åÈë 20 ÌõÊý¾Ýµ½ reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-05-31 12:21:01,490 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-05-31 12:21:01,577 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-05-31 12:21:01,583 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-05-31 12:21:01,583 - root - INFO - ÅÀÈ¡Íê³É
+2025-05-31 12:21:14,216 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:14] "GET / HTTP/1.1" 200 -
+2025-05-31 12:21:16,820 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:16] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:21:27,024 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/36512371/?from=showing (Ò³Êý: 2)
+2025-05-31 12:21:27,024 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/36512371/?from=showing
+2025-05-31 12:21:27,026 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:27] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 12:21:27,027 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 12:21:27,033 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:27] "GET /results HTTP/1.1" 200 -
+2025-05-31 12:21:27,057 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:27] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665287 HTTP/1.1" 200 -
+2025-05-31 12:21:27,058 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:27] "GET /static/wordcloud.png?t=1748665287 HTTP/1.1" 200 -
+2025-05-31 12:21:27,058 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:27] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665287 HTTP/1.1" 200 -
+2025-05-31 12:21:27,061 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:27] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:21:34,595 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-05-31 12:21:34,604 - root - INFO - µçÓ°Ãû³Æ: ´ó·çÉ± ((2025))
+2025-05-31 12:21:34,610 - root - INFO - ¶¹°êÆÀ·Ö: 7.0
+2025-05-31 12:21:34,613 - root - INFO - ÆÀ¼ÛÈËÊý: 47878
+2025-05-31 12:21:34,618 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 36512371
+2025-05-31 12:21:34,618 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/36512371/comments?start=0&limit=20&status=P&sort=new_score
+2025-05-31 12:21:35,292 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:35] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665287&t=1748665295286 HTTP/1.1" 200 -
+2025-05-31 12:21:35,292 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:35] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665287&t=1748665295286 HTTP/1.1" 200 -
+2025-05-31 12:21:35,293 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:35] "GET /static/wordcloud.png?t=1748665287&t=1748665295286 HTTP/1.1" 200 -
+2025-05-31 12:21:40,519 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-05-31 12:21:57,325 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:57] "GET /results HTTP/1.1" 200 -
+2025-05-31 12:21:57,341 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:57] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665317 HTTP/1.1" 200 -
+2025-05-31 12:21:57,341 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:57] "GET /static/wordcloud.png?t=1748665317 HTTP/1.1" 200 -
+2025-05-31 12:21:57,350 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:57] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665317 HTTP/1.1" 200 -
+2025-05-31 12:21:59,685 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:21:59] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:22:00,796 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/36512371/comments?start=20&limit=20&status=P&sort=new_score
+2025-05-31 12:22:06,639 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-05-31 12:22:18,394 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:18] "GET /static/wordcloud.png?t=1748665317&t=1748665338389 HTTP/1.1" 200 -
+2025-05-31 12:22:18,397 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:18] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665317&t=1748665338389 HTTP/1.1" 200 -
+2025-05-31 12:22:18,398 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:18] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665317&t=1748665338389 HTTP/1.1" 200 -
+2025-05-31 12:22:27,944 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-05-31 12:22:27,950 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-05-31 12:22:27,955 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-05-31 12:22:27,957 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-05-31 12:22:27,962 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-05-31 12:22:28,028 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-05-31 12:22:28,029 - root - INFO - ´´½¨±í: reviews_´ó·çÉ±
+2025-05-31 12:22:28,044 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_´ó·çÉ±
+2025-05-31 12:22:28,714 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-05-31 12:22:28,777 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-05-31 12:22:28,778 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-05-31 12:22:28,778 - root - INFO - ÅÀÈ¡Íê³É
+2025-05-31 12:22:34,181 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:34] "GET /results HTTP/1.1" 200 -
+2025-05-31 12:22:34,199 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:34] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665354 HTTP/1.1" 200 -
+2025-05-31 12:22:34,199 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:34] "GET /static/wordcloud.png?t=1748665354 HTTP/1.1" 200 -
+2025-05-31 12:22:34,200 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:34] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665354 HTTP/1.1" 200 -
+2025-05-31 12:22:34,780 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:34] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 12:22:55,225 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:55] "GET /static/wordcloud.png?t=1748665354&t=1748665375221 HTTP/1.1" 200 -
+2025-05-31 12:22:55,226 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:55] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748665354&t=1748665375221 HTTP/1.1" 200 -
+2025-05-31 12:22:55,226 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 12:22:55] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748665354&t=1748665375221 HTTP/1.1" 200 -
+2025-05-31 22:59:25,287 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 22:59:25,288 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 22:59:25,295 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 22:59:25,404 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 22:59:25,861 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-31 22:59:25,861 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-31 22:59:25,864 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 22:59:30,646 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 22:59:30,647 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 22:59:30,648 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 22:59:30,678 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 22:59:30,902 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 22:59:30,909 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 23:05:54,416 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:05:54] "[32mGET / HTTP/1.1[0m" 302 -
+2025-05-31 23:05:54,448 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:05:54] "GET /login HTTP/1.1" 200 -
+2025-05-31 23:05:57,843 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:05:57] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:06:15,543 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:06:15] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-05-31 23:06:44,082 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:06:44] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-05-31 23:06:44,098 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:06:44] "GET / HTTP/1.1" 200 -
+2025-05-31 23:07:04,926 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:07:04] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:07:41,278 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-05-31 23:07:41,279 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-05-31 23:07:41,280 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:07:41] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 23:07:41,283 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 23:07:41,301 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:07:41] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:07:41,352 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:07:41] "GET /static/wordcloud.png?t=1748704061 HTTP/1.1" 200 -
+2025-05-31 23:07:41,352 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:07:41] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704061 HTTP/1.1" 200 -
+2025-05-31 23:07:41,358 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:07:41] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:07:41,361 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:07:41] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704061 HTTP/1.1" 200 -
+2025-05-31 23:08:02,416 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:08:02] "GET /static/wordcloud.png?t=1748704061&t=1748704082408 HTTP/1.1" 200 -
+2025-05-31 23:08:02,417 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:08:02] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704061&t=1748704082408 HTTP/1.1" 200 -
+2025-05-31 23:08:02,418 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:08:02] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704061&t=1748704082408 HTTP/1.1" 200 -
+2025-05-31 23:09:04,157 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:04] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:09:04,187 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:04] "GET /static/wordcloud.png?t=1748704144 HTTP/1.1" 200 -
+2025-05-31 23:09:04,188 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:04] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704144 HTTP/1.1" 200 -
+2025-05-31 23:09:04,188 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:04] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704144 HTTP/1.1" 200 -
+2025-05-31 23:09:04,941 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:04] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:09:25,230 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:25] "GET /static/wordcloud.png?t=1748704144&t=1748704165223 HTTP/1.1" 200 -
+2025-05-31 23:09:25,230 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:25] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704144&t=1748704165223 HTTP/1.1" 200 -
+2025-05-31 23:09:25,231 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:09:25] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704144&t=1748704165223 HTTP/1.1" 200 -
+2025-05-31 23:10:14,344 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:14] "GET / HTTP/1.1" 200 -
+2025-05-31 23:10:14,457 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:14] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:10:40,287 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/35512487/?from=showing (Ò³Êý: 3)
+2025-05-31 23:10:40,288 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/35512487/?from=showing
+2025-05-31 23:10:40,289 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:40] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 23:10:40,291 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 23:10:40,298 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:40] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:10:40,349 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:40] "GET /static/wordcloud.png?t=1748704240 HTTP/1.1" 200 -
+2025-05-31 23:10:40,350 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:40] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704240 HTTP/1.1" 200 -
+2025-05-31 23:10:40,351 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:40] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704240 HTTP/1.1" 200 -
+2025-05-31 23:10:40,355 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:10:40] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:11:01,411 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:01] "GET /static/wordcloud.png?t=1748704240&t=1748704261403 HTTP/1.1" 200 -
+2025-05-31 23:11:01,411 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:01] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704240&t=1748704261403 HTTP/1.1" 200 -
+2025-05-31 23:11:01,413 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:01] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704240&t=1748704261403 HTTP/1.1" 200 -
+2025-05-31 23:11:15,280 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:15] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:11:15,303 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:15] "GET /static/wordcloud.png?t=1748704275 HTTP/1.1" 200 -
+2025-05-31 23:11:15,303 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:15] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704275 HTTP/1.1" 200 -
+2025-05-31 23:11:15,305 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:15] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704275 HTTP/1.1" 200 -
+2025-05-31 23:11:21,247 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:21] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:11:36,352 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:36] "GET /static/wordcloud.png?t=1748704275&t=1748704296342 HTTP/1.1" 200 -
+2025-05-31 23:11:36,352 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:36] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704275&t=1748704296342 HTTP/1.1" 200 -
+2025-05-31 23:11:36,352 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:11:36] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704275&t=1748704296342 HTTP/1.1" 200 -
+2025-05-31 23:12:01,075 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:12:01,076 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:12:01,077 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:12:01,115 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:12:01,342 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-31 23:12:01,342 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-31 23:12:01,345 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 23:12:06,685 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:12:06,685 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:12:06,688 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:12:06,723 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:12:06,955 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 23:12:06,960 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 23:12:07,240 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:07] "GET / HTTP/1.1" 200 -
+2025-05-31 23:12:26,162 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:26] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:12:30,930 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 2)
+2025-05-31 23:12:30,930 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-05-31 23:12:30,932 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:30] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 23:12:30,934 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 23:12:30,950 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:30] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:12:30,996 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:30] "GET /static/wordcloud.png?t=1748704350 HTTP/1.1" 200 -
+2025-05-31 23:12:30,996 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:30] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704350 HTTP/1.1" 200 -
+2025-05-31 23:12:30,997 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:30] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704350 HTTP/1.1" 200 -
+2025-05-31 23:12:32,154 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:32] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:12:39,986 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-05-31 23:12:40,536 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-05-31 23:12:40,544 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-05-31 23:12:40,548 - root - INFO - ÆÀ¼ÛÈËÊý: 197627
+2025-05-31 23:12:40,557 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-05-31 23:12:40,557 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-05-31 23:12:47,140 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-05-31 23:12:52,055 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:52] "GET /static/wordcloud.png?t=1748704350&t=1748704372047 HTTP/1.1" 200 -
+2025-05-31 23:12:52,056 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:52] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704350&t=1748704372047 HTTP/1.1" 200 -
+2025-05-31 23:12:52,056 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:12:52] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704350&t=1748704372047 HTTP/1.1" 200 -
+2025-05-31 23:13:06,799 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:06] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:13:06,818 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:06] "GET /static/wordcloud.png?t=1748704386 HTTP/1.1" 200 -
+2025-05-31 23:13:06,826 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:06] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704386 HTTP/1.1" 200 -
+2025-05-31 23:13:06,827 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:06] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704386 HTTP/1.1" 200 -
+2025-05-31 23:13:08,094 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:08] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:13:08,325 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=20&limit=20&status=P&sort=new_score
+2025-05-31 23:13:14,130 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-05-31 23:13:35,620 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-05-31 23:13:35,643 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-05-31 23:13:35,653 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-05-31 23:13:35,655 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-05-31 23:13:35,665 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-05-31 23:13:35,671 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-05-31 23:13:35,671 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-05-31 23:13:35,691 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-05-31 23:13:36,869 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-05-31 23:13:37,012 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-05-31 23:13:37,019 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-05-31 23:13:37,019 - root - INFO - ÅÀÈ¡Íê³É
+2025-05-31 23:13:37,025 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:37] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:13:37,044 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:37] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704417 HTTP/1.1" 200 -
+2025-05-31 23:13:37,045 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:37] "GET /static/wordcloud.png?t=1748704417 HTTP/1.1" 200 -
+2025-05-31 23:13:37,048 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:37] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704417 HTTP/1.1" 200 -
+2025-05-31 23:13:37,935 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:37] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:13:58,085 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:58] "GET /static/wordcloud.png?t=1748704417&t=1748704438079 HTTP/1.1" 200 -
+2025-05-31 23:13:58,085 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:58] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704417&t=1748704438079 HTTP/1.1" 200 -
+2025-05-31 23:13:58,086 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:13:58] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704417&t=1748704438079 HTTP/1.1" 200 -
+2025-05-31 23:15:29,826 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:15:29,827 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:15:29,829 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:15:29,859 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:15:30,099 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-31 23:15:30,099 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-31 23:15:30,102 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 23:15:34,770 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:15:34,770 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:15:34,772 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:15:34,801 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:15:35,042 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 23:15:35,047 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 23:15:56,951 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:15:56] "GET / HTTP/1.1" 200 -
+2025-05-31 23:16:18,050 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:16:18] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:16:40,178 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/35512487/?from=showing (Ò³Êý: 1)
+2025-05-31 23:16:40,178 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/35512487/?from=showing
+2025-05-31 23:16:40,179 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:16:40] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 23:16:40,181 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 23:16:40,198 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:16:40] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:16:40,234 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:16:40] "GET /static/wordcloud.png?t=1748704600 HTTP/1.1" 200 -
+2025-05-31 23:16:40,251 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:16:40] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704600 HTTP/1.1" 200 -
+2025-05-31 23:16:40,253 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:16:40] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:16:40,253 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:16:40] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704600 HTTP/1.1" 200 -
+2025-05-31 23:17:01,315 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:17:01] "GET /static/wordcloud.png?t=1748704600&t=1748704621310 HTTP/1.1" 200 -
+2025-05-31 23:17:01,319 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:17:01] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704600&t=1748704621310 HTTP/1.1" 200 -
+2025-05-31 23:17:01,325 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:17:01] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704600&t=1748704621310 HTTP/1.1" 200 -
+2025-05-31 23:18:40,976 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:18:40] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:18:41,004 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:18:41] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704720 HTTP/1.1" 200 -
+2025-05-31 23:18:41,005 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:18:41] "GET /static/wordcloud.png?t=1748704720 HTTP/1.1" 200 -
+2025-05-31 23:18:41,007 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:18:41] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704720 HTTP/1.1" 200 -
+2025-05-31 23:18:43,708 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:18:43] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:19:02,084 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:19:02] "GET /static/wordcloud.png?t=1748704720&t=1748704742077 HTTP/1.1" 200 -
+2025-05-31 23:19:02,086 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:19:02] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748704720&t=1748704742077 HTTP/1.1" 200 -
+2025-05-31 23:19:02,089 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:19:02] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748704720&t=1748704742077 HTTP/1.1" 200 -
+2025-05-31 23:38:07,054 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\Graduation Design\\app.py', reloading
+2025-05-31 23:38:08,391 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 23:38:15,497 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:38:15,497 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:38:15,499 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:38:15,534 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:38:15,743 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 23:38:15,748 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 23:38:45,425 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\Graduation Design\\app.py', reloading
+2025-05-31 23:38:46,226 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 23:38:51,402 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:38:51,402 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:38:51,404 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:38:51,434 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:38:51,662 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 23:38:51,666 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 23:40:09,386 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:40:09,386 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:40:09,389 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:41:39,138 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:41:39,139 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:41:39,140 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:41:39,174 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:41:39,382 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-31 23:41:39,382 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-05-31 23:41:39,385 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 23:41:44,083 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:41:44,083 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:41:44,084 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:41:44,112 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:41:44,308 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 23:41:44,313 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-05-31 23:42:49,576 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:42:49] "GET / HTTP/1.1" 200 -
+2025-05-31 23:42:49,787 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:42:49] "GET / HTTP/1.1" 200 -
+2025-05-31 23:42:49,788 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:42:49] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:43:10,656 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:10] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:43:16,590 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/36737061/ (Ò³Êý: 1)
+2025-05-31 23:43:16,590 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/36737061/
+2025-05-31 23:43:16,591 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:16] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-05-31 23:43:16,592 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-05-31 23:43:16,608 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:16] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:43:16,650 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:16] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748706196 HTTP/1.1" 200 -
+2025-05-31 23:43:16,651 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:16] "GET /static/wordcloud.png?t=1748706196 HTTP/1.1" 200 -
+2025-05-31 23:43:16,655 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:16] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748706196 HTTP/1.1" 200 -
+2025-05-31 23:43:18,105 - root - ERROR - »ñÈ¡µçÓ°ÐÅÏ¢Ê§°Ü: 'LoadMode' object has no attribute 'html'
+2025-05-31 23:43:18,138 - root - ERROR - ÎÞ·¨»ñÈ¡µçÓ°ÐÅÏ¢»òID£¬Í£Ö¹ÅÀÈ¡
+2025-05-31 23:43:37,599 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:37] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:43:37,696 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:37] "GET /static/wordcloud.png?t=1748706196&t=1748706217690 HTTP/1.1" 200 -
+2025-05-31 23:43:37,697 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:37] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748706196&t=1748706217690 HTTP/1.1" 200 -
+2025-05-31 23:43:37,697 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:43:37] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748706196&t=1748706217690 HTTP/1.1" 200 -
+2025-05-31 23:44:09,984 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:09] "GET /results HTTP/1.1" 200 -
+2025-05-31 23:44:10,006 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:10] "GET /static/wordcloud.png?t=1748706249 HTTP/1.1" 200 -
+2025-05-31 23:44:10,010 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:10] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748706249 HTTP/1.1" 200 -
+2025-05-31 23:44:10,018 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:10] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748706249 HTTP/1.1" 200 -
+2025-05-31 23:44:31,079 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:31] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-05-31 23:44:31,102 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:31] "GET /static/wordcloud.png?t=1748706249&t=1748706271095 HTTP/1.1" 200 -
+2025-05-31 23:44:31,104 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:31] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748706249&t=1748706271095 HTTP/1.1" 200 -
+2025-05-31 23:44:31,106 - werkzeug - INFO - 127.0.0.1 - - [31/May/2025 23:44:31] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748706249&t=1748706271095 HTTP/1.1" 200 -
+2025-05-31 23:46:49,795 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\Graduation Design\\app.py', reloading
+2025-05-31 23:46:50,522 - werkzeug - INFO -  * Restarting with stat
+2025-05-31 23:46:56,931 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-05-31 23:46:56,931 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-05-31 23:46:56,933 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-05-31 23:46:56,966 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-05-31 23:46:57,214 - werkzeug - WARNING -  * Debugger is active!
+2025-05-31 23:46:57,218 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 19:38:33,745 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 19:38:33,747 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 19:38:33,750 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 19:38:33,862 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 19:38:34,203 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 19:38:34,203 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 19:38:34,206 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 19:38:39,000 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 19:38:39,000 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 19:38:39,002 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 19:38:39,029 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 19:38:39,226 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 19:38:39,231 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 19:38:39,439 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:38:39] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-01 19:38:39,444 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:38:39] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-01 19:38:39,452 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:38:39] "GET /login HTTP/1.1" 200 -
+2025-06-01 19:38:39,458 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:38:39] "GET /login HTTP/1.1" 200 -
+2025-06-01 19:38:57,942 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:38:57] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 19:38:58,168 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:38:58] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-01 19:39:03,668 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:03] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-06-01 19:39:03,677 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:03] "GET / HTTP/1.1" 200 -
+2025-06-01 19:39:05,900 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:05] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 19:39:09,319 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-06-01 19:39:09,319 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-06-01 19:39:09,321 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:09] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 19:39:09,325 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 19:39:09,343 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:09] "GET /results HTTP/1.1" 200 -
+2025-06-01 19:39:09,396 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:09] "GET /static/wordcloud.png?t=1748777949 HTTP/1.1" 200 -
+2025-06-01 19:39:09,397 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:09] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748777949 HTTP/1.1" 200 -
+2025-06-01 19:39:09,400 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:09] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748777949 HTTP/1.1" 200 -
+2025-06-01 19:39:09,400 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:09] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 19:39:21,622 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-01 19:39:21,632 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-06-01 19:39:21,645 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-06-01 19:39:21,648 - root - INFO - ÆÀ¼ÛÈËÊý: 198086
+2025-06-01 19:39:21,653 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-06-01 19:39:21,653 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-01 19:39:24,764 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:24] "GET /static/wordcloud.png?t=1748777949&t=1748777964759 HTTP/1.1" 200 -
+2025-06-01 19:39:24,764 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:24] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748777949&t=1748777964759 HTTP/1.1" 200 -
+2025-06-01 19:39:24,765 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:39:24] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748777949&t=1748777964759 HTTP/1.1" 200 -
+2025-06-01 19:39:27,509 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-01 19:39:49,406 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-01 19:39:49,417 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-01 19:39:49,426 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-01 19:39:49,429 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-01 19:39:49,436 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-01 19:39:49,439 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-01 19:39:49,439 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-01 19:39:49,449 - root - INFO - ³É¹¦²åÈë 20 ÌõÊý¾Ýµ½ reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-01 19:39:50,181 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-01 19:39:50,272 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-01 19:39:50,277 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-01 19:39:50,277 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-01 19:40:02,123 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:02] "GET /results HTTP/1.1" 200 -
+2025-06-01 19:40:02,142 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:02] "GET /static/wordcloud.png?t=1748778002 HTTP/1.1" 200 -
+2025-06-01 19:40:02,142 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:02] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748778002 HTTP/1.1" 200 -
+2025-06-01 19:40:02,146 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:02] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748778002 HTTP/1.1" 200 -
+2025-06-01 19:40:06,042 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:06] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 19:40:23,226 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:23] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748778002&t=1748778023215 HTTP/1.1" 200 -
+2025-06-01 19:40:23,227 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:23] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748778002&t=1748778023215 HTTP/1.1" 200 -
+2025-06-01 19:40:23,227 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:40:23] "GET /static/wordcloud.png?t=1748778002&t=1748778023215 HTTP/1.1" 200 -
+2025-06-01 19:40:59,493 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\Graduation Design\\app.py', reloading
+2025-06-01 19:41:00,496 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 19:41:05,731 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 19:41:05,731 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 19:41:05,732 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 19:41:05,758 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 19:41:05,997 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 19:41:06,001 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 19:42:37,572 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 19:42:37,572 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 19:42:37,574 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 19:42:37,598 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 19:42:37,808 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 19:42:37,808 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 19:42:37,810 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 19:42:41,946 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 19:42:41,946 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 19:42:41,947 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 19:42:41,973 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 19:42:42,185 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 19:42:42,190 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 19:42:44,545 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:42:44] "GET / HTTP/1.1" 200 -
+2025-06-01 19:43:05,622 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:05] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 19:43:26,629 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-06-01 19:43:26,629 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-06-01 19:43:26,630 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 19:43:26,633 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 19:43:26,650 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "GET /results HTTP/1.1" 200 -
+2025-06-01 19:43:26,688 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "[33mGET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748778206 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:26,688 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748778206 HTTP/1.1" 200 -
+2025-06-01 19:43:26,689 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "[33mGET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748778206 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:26,690 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "GET /static/wordcloud.png?t=1748778206 HTTP/1.1" 200 -
+2025-06-01 19:43:26,690 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748778206 HTTP/1.1" 200 -
+2025-06-01 19:43:26,692 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "[33mGET /static/¸ßÆµ´ÊÌõÐÎÍ¼.png?t=1748778206 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:26,699 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "[33mGET /static/ÕýÃæ´ÊÔÆ.png?t=1748778206 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:26,701 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:26] "[33mGET /static/¸ºÃæ´ÊÔÆ.png?t=1748778206 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:27,666 - root - ERROR - »ñÈ¡µçÓ°ÐÅÏ¢Ê§°Ü: 'LoadMode' object has no attribute 'html'
+2025-06-01 19:43:27,677 - root - ERROR - ÎÞ·¨»ñÈ¡µçÓ°ÐÅÏ¢»òID£¬Í£Ö¹ÅÀÈ¡
+2025-06-01 19:43:30,455 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:30] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 19:43:48,172 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748778206&t=1748778228159 HTTP/1.1" 200 -
+2025-06-01 19:43:48,172 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "GET /static/wordcloud.png?t=1748778206&t=1748778228159 HTTP/1.1" 200 -
+2025-06-01 19:43:48,173 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748778206&t=1748778228159 HTTP/1.1" 200 -
+2025-06-01 19:43:48,209 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "[33mGET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748778206&t=1748778228159 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:48,230 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "[33mGET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748778206&t=1748778228159 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:48,248 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "[33mGET /static/¸ßÆµ´ÊÌõÐÎÍ¼.png?t=1748778206&t=1748778228159 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:48,252 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "[33mGET /static/ÕýÃæ´ÊÔÆ.png?t=1748778206&t=1748778228159 HTTP/1.1[0m" 404 -
+2025-06-01 19:43:48,255 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:43:48] "[33mGET /static/¸ºÃæ´ÊÔÆ.png?t=1748778206&t=1748778228159 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:16,969 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:16] "GET /results HTTP/1.1" 200 -
+2025-06-01 19:44:16,989 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:16] "GET /static/wordcloud.png?t=1748778256 HTTP/1.1" 200 -
+2025-06-01 19:44:16,991 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:16] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748778256 HTTP/1.1" 200 -
+2025-06-01 19:44:16,992 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:16] "[33mGET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748778256 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:16,993 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:16] "[33mGET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748778256 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:16,993 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:16] "[33mGET /static/¸ßÆµ´ÊÌõÐÎÍ¼.png?t=1748778256 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:16,993 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:16] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748778256 HTTP/1.1" 200 -
+2025-06-01 19:44:17,008 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:17] "[33mGET /static/ÕýÃæ´ÊÔÆ.png?t=1748778256 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:17,008 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:17] "[33mGET /static/¸ºÃæ´ÊÔÆ.png?t=1748778256 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:17,520 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:17] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 19:44:38,027 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "GET /static/wordcloud.png?t=1748778256&t=1748778278023 HTTP/1.1" 200 -
+2025-06-01 19:44:38,035 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748778256&t=1748778278023 HTTP/1.1" 200 -
+2025-06-01 19:44:38,036 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748778256&t=1748778278023 HTTP/1.1" 200 -
+2025-06-01 19:44:38,047 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "[33mGET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748778256&t=1748778278023 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:38,054 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "[33mGET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748778256&t=1748778278023 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:38,055 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "[33mGET /static/¸ßÆµ´ÊÌõÐÎÍ¼.png?t=1748778256&t=1748778278023 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:38,058 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "[33mGET /static/ÕýÃæ´ÊÔÆ.png?t=1748778256&t=1748778278023 HTTP/1.1[0m" 404 -
+2025-06-01 19:44:38,066 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 19:44:38] "[33mGET /static/¸ºÃæ´ÊÔÆ.png?t=1748778256&t=1748778278023 HTTP/1.1[0m" 404 -
+2025-06-01 22:52:29,931 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 22:52:29,932 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 22:52:29,938 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 22:52:30,035 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 22:52:30,308 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 22:52:30,308 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 22:52:30,310 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 22:52:34,578 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 22:52:34,578 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 22:52:34,580 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 22:52:34,607 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 22:52:34,804 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 22:52:34,809 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 22:52:35,006 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:35] "GET / HTTP/1.1" 200 -
+2025-06-01 22:52:54,254 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:54] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 22:52:56,097 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:56] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-01 22:52:59,082 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/36512371/?from=showing (Ò³Êý: 1)
+2025-06-01 22:52:59,082 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/36512371/?from=showing
+2025-06-01 22:52:59,086 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:59] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 22:52:59,087 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 22:52:59,096 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:59] "GET /results HTTP/1.1" 200 -
+2025-06-01 22:52:59,134 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:59] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748789579 HTTP/1.1" 200 -
+2025-06-01 22:52:59,136 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:59] "GET /static/wordcloud.png?t=1748789579 HTTP/1.1" 200 -
+2025-06-01 22:52:59,136 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:59] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748789579 HTTP/1.1" 200 -
+2025-06-01 22:52:59,137 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:52:59] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 22:53:20,190 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:53:20] "GET /static/wordcloud.png?t=1748789579&t=1748789600184 HTTP/1.1" 200 -
+2025-06-01 22:53:20,190 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:53:20] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748789579&t=1748789600184 HTTP/1.1" 200 -
+2025-06-01 22:53:20,191 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 22:53:20] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748789579&t=1748789600184 HTTP/1.1" 200 -
+2025-06-01 22:53:29,096 - root - ERROR - ä¯ÀÀÆ÷³õÊ¼»¯Ê§°Ü: 
+ä¯ÀÀÆ÷Á¬½ÓÊ§°Ü£¬Çë¼ì²é9222¶Ë¿ÚÊÇ·ñä¯ÀÀÆ÷£¬ÇÒÒÑÌí¼Ó"--remote-debugging-port=9222"Æô¶¯Ïî¡£
+µØÖ·: 127.0.0.1:9222
+°æ±¾: 4.1.0.17
+2025-06-01 23:00:36,475 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\Graduation Design\\app.py', reloading
+2025-06-01 23:00:37,304 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 23:00:46,293 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:00:46,293 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:00:46,294 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:00:46,326 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:00:46,568 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:00:46,576 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:02:35,429 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:02:35,429 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:02:35,430 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:02:35,458 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:02:35,668 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 23:02:35,668 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 23:02:35,670 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 23:02:40,262 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:02:40,262 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:02:40,263 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:02:40,296 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:02:40,489 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:02:40,496 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:02:47,306 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:02:47] "GET / HTTP/1.1" 200 -
+2025-06-01 23:02:48,492 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:02:48] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:03:12,767 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-06-01 23:03:12,767 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-06-01 23:03:12,769 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 23:03:12,771 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 23:03:12,796 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "GET /results HTTP/1.1" 200 -
+2025-06-01 23:03:12,837 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "GET /static/wordcloud.png?t=1748790192 HTTP/1.1" 200 -
+2025-06-01 23:03:12,848 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[33mGET /static/sentiment_hist.png?t=1748790192 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:12,849 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[33mGET /static/rating_bar.png?t=1748790192 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:12,850 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[33mGET /static/comment_trend.png?t=1748790192 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:12,851 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[33mGET /static/sentiment_pie.png?t=1748790192 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:12,870 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[33mGET /static/negative_wordcloud.png?t=1748790192 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:12,871 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[33mGET /static/word_frequency.png?t=1748790192 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:12,871 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:12] "[33mGET /static/positive_wordcloud.png?t=1748790192 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:23,976 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:23] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:03:33,908 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "[33mGET /static/sentiment_pie.png?t=1748790192&t=1748790213901 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:33,912 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "[33mGET /static/sentiment_hist.png?t=1748790192&t=1748790213901 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:33,913 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "GET /static/wordcloud.png?t=1748790192&t=1748790213901 HTTP/1.1" 200 -
+2025-06-01 23:03:33,914 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "[33mGET /static/comment_trend.png?t=1748790192&t=1748790213901 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:33,915 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "[33mGET /static/word_frequency.png?t=1748790192&t=1748790213901 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:33,915 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "[33mGET /static/rating_bar.png?t=1748790192&t=1748790213901 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:33,928 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "[33mGET /static/positive_wordcloud.png?t=1748790192&t=1748790213901 HTTP/1.1[0m" 404 -
+2025-06-01 23:03:33,938 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:03:33] "[33mGET /static/negative_wordcloud.png?t=1748790192&t=1748790213901 HTTP/1.1[0m" 404 -
+2025-06-01 23:20:08,793 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:20:08,793 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:20:08,796 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:20:08,830 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:20:09,119 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 23:20:09,119 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 23:20:09,121 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 23:20:14,411 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:20:14,411 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:20:14,414 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:20:14,442 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:20:14,687 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:20:14,691 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:20:14,933 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:20:14] "GET / HTTP/1.1" 200 -
+2025-06-01 23:20:34,395 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:20:34] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:20:39,860 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/36737061/ (Ò³Êý: 2)
+2025-06-01 23:20:39,860 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/36737061/
+2025-06-01 23:20:39,861 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:20:39] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 23:20:39,863 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 23:20:39,880 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:20:39] "GET /results HTTP/1.1" 200 -
+2025-06-01 23:20:39,923 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:20:39] "GET /static/wordcloud.png?t=1748791239 HTTP/1.1" 200 -
+2025-06-01 23:20:39,927 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:20:39] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748791239 HTTP/1.1" 200 -
+2025-06-01 23:20:39,927 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:20:39] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748791239 HTTP/1.1" 200 -
+2025-06-01 23:21:00,865 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:21:00] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:21:00,985 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:21:00] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748791239&t=1748791260977 HTTP/1.1" 200 -
+2025-06-01 23:21:00,986 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:21:00] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748791239&t=1748791260977 HTTP/1.1" 200 -
+2025-06-01 23:21:00,987 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:21:00] "GET /static/wordcloud.png?t=1748791239&t=1748791260977 HTTP/1.1" 200 -
+2025-06-01 23:21:09,872 - root - ERROR - ä¯ÀÀÆ÷³õÊ¼»¯Ê§°Ü: 
+ä¯ÀÀÆ÷Á¬½ÓÊ§°Ü£¬Çë¼ì²é9222¶Ë¿ÚÊÇ·ñä¯ÀÀÆ÷£¬ÇÒÒÑÌí¼Ó"--remote-debugging-port=9222"Æô¶¯Ïî¡£
+µØÖ·: 127.0.0.1:9222
+°æ±¾: 4.1.0.17
+2025-06-01 23:28:17,441 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:28:17,441 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:28:17,443 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:28:17,477 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:28:17,719 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 23:28:17,719 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 23:28:17,721 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 23:28:22,333 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:28:22,333 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:28:22,335 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:28:22,362 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:28:22,640 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:28:22,645 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:28:52,645 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:28:52] "GET / HTTP/1.1" 200 -
+2025-06-01 23:28:55,064 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:28:55] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:29:19,412 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/36737061/ (Ò³Êý: 1)
+2025-06-01 23:29:19,412 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/36737061/
+2025-06-01 23:29:19,412 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:19] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 23:29:19,414 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 23:29:19,433 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:19] "GET /results HTTP/1.1" 200 -
+2025-06-01 23:29:19,472 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:19] "GET /static/wordcloud.png?t=1748791759 HTTP/1.1" 200 -
+2025-06-01 23:29:19,480 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:19] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748791759 HTTP/1.1" 200 -
+2025-06-01 23:29:19,483 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:19] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748791759 HTTP/1.1" 200 -
+2025-06-01 23:29:19,485 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:19] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:29:40,530 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:40] "GET /static/wordcloud.png?t=1748791759&t=1748791780521 HTTP/1.1" 200 -
+2025-06-01 23:29:40,530 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:40] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748791759&t=1748791780521 HTTP/1.1" 200 -
+2025-06-01 23:29:40,532 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:29:40] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748791759&t=1748791780521 HTTP/1.1" 200 -
+2025-06-01 23:29:49,423 - root - ERROR - ä¯ÀÀÆ÷³õÊ¼»¯Ê§°Ü: 
+ä¯ÀÀÆ÷Á¬½ÓÊ§°Ü£¬Çë¼ì²é9222¶Ë¿ÚÊÇ·ñä¯ÀÀÆ÷£¬ÇÒÒÑÌí¼Ó"--remote-debugging-port=9222"Æô¶¯Ïî¡£
+µØÖ·: 127.0.0.1:9222
+°æ±¾: 4.1.0.17
+2025-06-01 23:38:04,459 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:38:04,459 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:38:04,461 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:38:04,491 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:38:04,713 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:38:04,720 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:38:16,866 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\.venv\\Lib\\site-packages\\DrissionPage\\_base\\base.py', reloading
+2025-06-01 23:38:25,115 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:38:25,115 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:38:25,117 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:38:25,147 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:38:25,363 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:38:25,371 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:45:50,675 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:45:50,676 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:45:50,678 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:45:50,737 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:45:51,023 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 23:45:51,024 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 23:45:51,027 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 23:45:58,298 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:45:58,298 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:45:58,300 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:45:58,331 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:45:58,539 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:45:58,545 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:46:10,364 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:46:10] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-01 23:46:10,396 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:46:10] "GET /login HTTP/1.1" 200 -
+2025-06-01 23:46:13,343 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:46:13] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:46:31,644 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:46:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-01 23:46:51,035 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:46:51] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-06-01 23:46:51,045 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:46:51] "GET / HTTP/1.1" 200 -
+2025-06-01 23:46:58,777 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:46:58] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:47:32,013 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/35512487/?from=showing (Ò³Êý: 1)
+2025-06-01 23:47:32,013 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/35512487/?from=showing
+2025-06-01 23:47:32,016 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:32] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 23:47:32,022 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 23:47:32,045 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:32] "GET /results HTTP/1.1" 200 -
+2025-06-01 23:47:32,096 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:32] "GET /static/wordcloud.png?t=1748792852 HTTP/1.1" 200 -
+2025-06-01 23:47:32,097 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:32] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748792852 HTTP/1.1" 200 -
+2025-06-01 23:47:32,098 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:32] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748792852 HTTP/1.1" 200 -
+2025-06-01 23:47:33,294 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:33] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:47:42,856 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-01 23:47:42,907 - root - INFO - µçÓ°Ãû³Æ: ÎÒÈÔÔÚ´Ë Ainda estou aqui ((2024))
+2025-06-01 23:47:42,917 - root - INFO - ¶¹°êÆÀ·Ö: 7.9
+2025-06-01 23:47:42,921 - root - INFO - ÆÀ¼ÛÈËÊý: 20490
+2025-06-01 23:47:42,932 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 35512487
+2025-06-01 23:47:42,932 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-01 23:47:48,894 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-01 23:47:53,136 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:53] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748792852&t=1748792873127 HTTP/1.1" 200 -
+2025-06-01 23:47:53,137 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:53] "GET /static/wordcloud.png?t=1748792852&t=1748792873127 HTTP/1.1" 200 -
+2025-06-01 23:47:53,138 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:47:53] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748792852&t=1748792873127 HTTP/1.1" 200 -
+2025-06-01 23:48:11,679 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-01 23:48:11,746 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-01 23:48:11,754 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-01 23:48:11,767 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-01 23:48:11,782 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-01 23:48:11,868 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-01 23:48:11,868 - root - INFO - ´´½¨±í: reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-01 23:48:11,887 - root - INFO - ³É¹¦²åÈë 20 ÌõÊý¾Ýµ½ reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-01 23:48:12,791 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-01 23:48:12,908 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-01 23:48:12,918 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-01 23:48:12,918 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-01 23:48:20,018 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:20] "GET /results HTTP/1.1" 200 -
+2025-06-01 23:48:20,045 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:20] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748792900 HTTP/1.1" 200 -
+2025-06-01 23:48:20,046 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:20] "GET /static/wordcloud.png?t=1748792900 HTTP/1.1" 200 -
+2025-06-01 23:48:20,047 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:20] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748792900 HTTP/1.1" 200 -
+2025-06-01 23:48:23,560 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:23] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:48:41,096 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:41] "GET /static/wordcloud.png?t=1748792900&t=1748792921083 HTTP/1.1" 200 -
+2025-06-01 23:48:41,127 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:41] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748792900&t=1748792921083 HTTP/1.1" 200 -
+2025-06-01 23:48:41,130 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:41] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748792900&t=1748792921083 HTTP/1.1" 200 -
+2025-06-01 23:48:52,632 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:52] "GET / HTTP/1.1" 200 -
+2025-06-01 23:48:52,795 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:48:52] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:58:59,264 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:58:59,265 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:58:59,267 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:58:59,306 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:58:59,622 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-01 23:58:59,622 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-01 23:58:59,625 - werkzeug - INFO -  * Restarting with stat
+2025-06-01 23:59:04,110 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-01 23:59:04,111 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-01 23:59:04,112 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-01 23:59:04,141 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-01 23:59:04,642 - werkzeug - WARNING -  * Debugger is active!
+2025-06-01 23:59:04,650 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-01 23:59:08,798 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:08] "GET / HTTP/1.1" 200 -
+2025-06-01 23:59:10,616 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:10] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:59:35,545 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/30345743/?from=showing (Ò³Êý: 2)
+2025-06-01 23:59:35,545 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/30345743/?from=showing
+2025-06-01 23:59:35,546 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:35] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-01 23:59:35,547 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-01 23:59:35,565 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:35] "GET /results HTTP/1.1" 200 -
+2025-06-01 23:59:35,609 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:35] "GET /static/wordcloud.png?t=1748793575 HTTP/1.1" 200 -
+2025-06-01 23:59:35,610 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:35] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748793575 HTTP/1.1" 200 -
+2025-06-01 23:59:35,611 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:35] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748793575 HTTP/1.1" 200 -
+2025-06-01 23:59:36,574 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:36] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-01 23:59:44,301 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-01 23:59:44,324 - root - INFO - µçÓ°Ãû³Æ: ÐÇ¼Ê±¦±´Ê·µÏÆæ Lilo & Stitch ((2025))
+2025-06-01 23:59:44,335 - root - INFO - ¶¹°êÆÀ·Ö: 7.1
+2025-06-01 23:59:44,343 - root - INFO - ÆÀ¼ÛÈËÊý: 34704
+2025-06-01 23:59:44,355 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 30345743
+2025-06-01 23:59:44,355 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/30345743/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-01 23:59:50,400 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-01 23:59:56,664 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:56] "GET /static/wordcloud.png?t=1748793575&t=1748793596658 HTTP/1.1" 200 -
+2025-06-01 23:59:56,665 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:56] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748793575&t=1748793596658 HTTP/1.1" 200 -
+2025-06-01 23:59:56,666 - werkzeug - INFO - 127.0.0.1 - - [01/Jun/2025 23:59:56] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748793575&t=1748793596658 HTTP/1.1" 200 -
+2025-06-02 00:00:11,566 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/30345743/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 00:00:17,960 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 00:00:39,477 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 00:00:39,488 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 00:00:39,498 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 00:00:39,500 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 00:00:39,509 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 00:00:39,519 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 00:00:39,519 - root - INFO - ´´½¨±í: reviews_ÐÇ¼Ê±¦±´Ê·µÏÆæ_Lilo__Stitch
+2025-06-02 00:00:39,538 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_ÐÇ¼Ê±¦±´Ê·µÏÆæ_Lilo__Stitch
+2025-06-02 00:00:40,373 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 00:00:40,454 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 00:00:40,456 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 00:00:40,842 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 00:00:41,055 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 00:00:41,379 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 00:00:41,379 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 00:01:27,984 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:27] "GET / HTTP/1.1" 200 -
+2025-06-02 00:01:28,070 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:28] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 00:01:56,111 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/35512487/?from=showing (Ò³Êý: 3)
+2025-06-02 00:01:56,111 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/35512487/?from=showing
+2025-06-02 00:01:56,112 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:56] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 00:01:56,114 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 00:01:56,119 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:56] "GET /results HTTP/1.1" 200 -
+2025-06-02 00:01:56,152 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:56] "GET /static/wordcloud.png?t=1748793716 HTTP/1.1" 200 -
+2025-06-02 00:01:56,156 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:56] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748793716 HTTP/1.1" 200 -
+2025-06-02 00:01:56,157 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:56] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748793716 HTTP/1.1" 200 -
+2025-06-02 00:01:57,215 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:01:57] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 00:02:05,130 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 00:02:05,145 - root - INFO - µçÓ°Ãû³Æ: ÎÒÈÔÔÚ´Ë Ainda estou aqui ((2024))
+2025-06-02 00:02:05,154 - root - INFO - ¶¹°êÆÀ·Ö: 7.9
+2025-06-02 00:02:05,158 - root - INFO - ÆÀ¼ÛÈËÊý: 20491
+2025-06-02 00:02:05,165 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 35512487
+2025-06-02 00:02:05,165 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 00:02:11,079 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 00:02:17,205 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:02:17] "GET /static/wordcloud.png?t=1748793716&t=1748793737199 HTTP/1.1" 200 -
+2025-06-02 00:02:17,206 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:02:17] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748793716&t=1748793737199 HTTP/1.1" 200 -
+2025-06-02 00:02:17,224 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:02:17] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748793716&t=1748793737199 HTTP/1.1" 200 -
+2025-06-02 00:02:31,532 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 00:02:41,714 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 00:03:02,096 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=40&limit=20&status=P&sort=new_score
+2025-06-02 00:03:08,344 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 00:03:12,404 - root - ERROR - Çé¸Ð·ÖÎöÊ§°Ü: division by zero
+2025-06-02 00:03:29,763 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 00:03:29,767 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 00:03:29,774 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 00:03:29,780 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 00:03:29,786 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 00:03:29,789 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 00:03:29,789 - root - INFO - ´´½¨±í: reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 00:03:29,800 - root - INFO - ³É¹¦²åÈë 60 ÌõÊý¾Ýµ½ reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 00:03:30,806 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 00:03:30,910 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 00:03:30,911 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 00:03:31,173 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 00:03:31,345 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 00:03:31,661 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 00:03:31,661 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 00:03:55,763 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:03:55] "GET /results HTTP/1.1" 200 -
+2025-06-02 00:03:55,784 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:03:55] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748793835 HTTP/1.1" 200 -
+2025-06-02 00:03:55,785 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:03:55] "GET /static/wordcloud.png?t=1748793835 HTTP/1.1" 200 -
+2025-06-02 00:03:55,786 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:03:55] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748793835 HTTP/1.1" 200 -
+2025-06-02 00:04:16,868 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:04:16] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 00:04:16,878 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:04:16] "GET /static/wordcloud.png?t=1748793835&t=1748793856872 HTTP/1.1" 200 -
+2025-06-02 00:04:16,879 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:04:16] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748793835&t=1748793856872 HTTP/1.1" 200 -
+2025-06-02 00:04:16,880 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:04:16] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748793835&t=1748793856872 HTTP/1.1" 200 -
+2025-06-02 00:10:58,012 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 00:10:58,012 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 00:10:58,015 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 00:10:58,051 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 00:10:58,288 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 00:10:58,288 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 00:10:58,291 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 00:11:04,166 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 00:11:04,166 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 00:11:04,168 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 00:11:04,196 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 00:11:04,430 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 00:11:04,435 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 00:11:04,695 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:04] "GET / HTTP/1.1" 200 -
+2025-06-02 00:11:21,144 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:21] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 00:11:32,450 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/35512487/?from=showing (Ò³Êý: 2)
+2025-06-02 00:11:32,450 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/35512487/?from=showing
+2025-06-02 00:11:32,451 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 00:11:32,452 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 00:11:32,467 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "GET /results HTTP/1.1" 200 -
+2025-06-02 00:11:32,502 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "GET /static/wordcloud.png?t=1748794292 HTTP/1.1" 200 -
+2025-06-02 00:11:32,508 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748794292 HTTP/1.1" 200 -
+2025-06-02 00:11:32,517 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748794292 HTTP/1.1" 200 -
+2025-06-02 00:11:32,517 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748794292 HTTP/1.1" 200 -
+2025-06-02 00:11:32,517 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748794292 HTTP/1.1" 200 -
+2025-06-02 00:11:32,518 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748794292 HTTP/1.1" 200 -
+2025-06-02 00:11:32,522 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:32] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 00:11:40,985 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 00:11:41,001 - root - INFO - µçÓ°Ãû³Æ: ÎÒÈÔÔÚ´Ë Ainda estou aqui ((2024))
+2025-06-02 00:11:41,011 - root - INFO - ¶¹°êÆÀ·Ö: 7.9
+2025-06-02 00:11:41,018 - root - INFO - ÆÀ¼ÛÈËÊý: 20495
+2025-06-02 00:11:41,026 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 35512487
+2025-06-02 00:11:41,027 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 00:11:46,901 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 00:11:53,573 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:53] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748794292&t=1748794313559 HTTP/1.1" 200 -
+2025-06-02 00:11:53,573 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:53] "GET /static/wordcloud.png?t=1748794292&t=1748794313559 HTTP/1.1" 200 -
+2025-06-02 00:11:53,574 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:53] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748794292&t=1748794313559 HTTP/1.1" 200 -
+2025-06-02 00:11:53,574 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:53] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748794292&t=1748794313559 HTTP/1.1" 200 -
+2025-06-02 00:11:53,575 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:53] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748794292&t=1748794313559 HTTP/1.1" 200 -
+2025-06-02 00:11:53,575 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 00:11:53] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748794292&t=1748794313559 HTTP/1.1" 200 -
+2025-06-02 00:12:08,989 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 00:12:14,727 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 00:12:36,211 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 00:12:36,220 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 00:12:36,229 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 00:12:36,239 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 00:12:36,249 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 00:12:36,253 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 00:12:36,253 - root - INFO - ´´½¨±í: reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 00:12:36,266 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 00:12:37,554 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 00:12:37,693 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 00:12:37,695 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 00:12:38,025 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 00:12:38,203 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 00:12:38,490 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 00:12:38,490 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 09:44:52,206 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:44:52] "GET / HTTP/1.1" 200 -
+2025-06-02 09:44:52,880 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:44:52] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 09:45:25,225 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/36737061/ (Ò³Êý: 3)
+2025-06-02 09:45:25,225 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/36737061/
+2025-06-02 09:45:25,226 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 09:45:25,228 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 09:45:25,235 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "GET /results HTTP/1.1" 200 -
+2025-06-02 09:45:25,266 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "GET /static/wordcloud.png?t=1748828725 HTTP/1.1" 200 -
+2025-06-02 09:45:25,267 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748828725 HTTP/1.1" 200 -
+2025-06-02 09:45:25,274 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748828725 HTTP/1.1" 200 -
+2025-06-02 09:45:25,274 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748828725 HTTP/1.1" 200 -
+2025-06-02 09:45:25,275 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748828725 HTTP/1.1" 200 -
+2025-06-02 09:45:25,275 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:25] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748828725 HTTP/1.1" 200 -
+2025-06-02 09:45:26,346 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:26] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 09:45:33,277 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 09:45:33,288 - root - INFO - µçÓ°Ãû³Æ: Ö±µ½ÀèÃ÷ Until Dawn ((2025))
+2025-06-02 09:45:33,296 - root - INFO - ¶¹°êÆÀ·Ö: 6.1
+2025-06-02 09:45:33,299 - root - INFO - ÆÀ¼ÛÈËÊý: 9293
+2025-06-02 09:45:33,305 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 36737061
+2025-06-02 09:45:33,305 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/36737061/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 09:45:39,031 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 09:45:46,334 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:46] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748828725&t=1748828746324 HTTP/1.1" 200 -
+2025-06-02 09:45:46,335 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:46] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748828725&t=1748828746324 HTTP/1.1" 200 -
+2025-06-02 09:45:46,336 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:46] "GET /static/wordcloud.png?t=1748828725&t=1748828746324 HTTP/1.1" 200 -
+2025-06-02 09:45:46,336 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:46] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748828725&t=1748828746324 HTTP/1.1" 200 -
+2025-06-02 09:45:46,337 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:46] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748828725&t=1748828746324 HTTP/1.1" 200 -
+2025-06-02 09:45:46,337 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:45:46] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748828725&t=1748828746324 HTTP/1.1" 200 -
+2025-06-02 09:45:59,391 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/36737061/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 09:46:05,006 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 09:46:25,340 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/36737061/comments?start=40&limit=20&status=P&sort=new_score
+2025-06-02 09:46:30,995 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 09:46:52,309 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 09:46:52,315 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 09:46:52,321 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 09:46:52,323 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 09:46:52,328 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 09:46:52,352 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 09:46:52,353 - root - INFO - ´´½¨±í: reviews_Ö±µ½ÀèÃ÷_Until_Dawn
+2025-06-02 09:46:52,363 - root - INFO - ³É¹¦²åÈë 60 ÌõÊý¾Ýµ½ reviews_Ö±µ½ÀèÃ÷_Until_Dawn
+2025-06-02 09:46:53,091 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 09:46:53,179 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 09:46:53,180 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 09:46:53,304 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 09:46:53,448 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 09:46:53,697 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 09:46:53,698 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 09:47:06,337 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:06] "GET /results HTTP/1.1" 200 -
+2025-06-02 09:47:06,360 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:06] "GET /static/wordcloud.png?t=1748828826 HTTP/1.1" 200 -
+2025-06-02 09:47:06,361 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:06] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748828826 HTTP/1.1" 200 -
+2025-06-02 09:47:06,362 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:06] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748828826 HTTP/1.1" 200 -
+2025-06-02 09:47:06,362 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:06] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748828826 HTTP/1.1" 200 -
+2025-06-02 09:47:06,368 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:06] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748828826 HTTP/1.1" 200 -
+2025-06-02 09:47:06,368 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:06] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748828826 HTTP/1.1" 200 -
+2025-06-02 09:47:14,215 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:14] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 09:47:27,415 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:27] "GET /static/wordcloud.png?t=1748828826&t=1748828847407 HTTP/1.1" 200 -
+2025-06-02 09:47:27,416 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:27] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748828826&t=1748828847407 HTTP/1.1" 200 -
+2025-06-02 09:47:27,416 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:27] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748828826&t=1748828847407 HTTP/1.1" 200 -
+2025-06-02 09:47:27,427 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:27] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748828826&t=1748828847407 HTTP/1.1" 200 -
+2025-06-02 09:47:27,428 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:27] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748828826&t=1748828847407 HTTP/1.1" 200 -
+2025-06-02 09:47:27,440 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:47:27] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748828826&t=1748828847407 HTTP/1.1" 200 -
+2025-06-02 09:53:21,293 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 09:53:21,293 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 09:53:21,295 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 09:53:21,320 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 09:53:21,577 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 09:53:21,577 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 09:53:21,579 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 09:53:26,015 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 09:53:26,015 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 09:53:26,017 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 09:53:26,040 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 09:53:26,275 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 09:53:26,281 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 09:53:26,496 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:26] "GET / HTTP/1.1" 200 -
+2025-06-02 09:53:44,572 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:44] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 09:53:51,883 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/35512487/?from=showing (Ò³Êý: 2)
+2025-06-02 09:53:51,883 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/35512487/?from=showing
+2025-06-02 09:53:51,884 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 09:53:51,886 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 09:53:51,901 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "GET /results HTTP/1.1" 200 -
+2025-06-02 09:53:51,932 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "GET /static/wordcloud.png?t=1748829231 HTTP/1.1" 200 -
+2025-06-02 09:53:51,933 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748829231 HTTP/1.1" 200 -
+2025-06-02 09:53:51,941 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748829231 HTTP/1.1" 200 -
+2025-06-02 09:53:51,941 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748829231 HTTP/1.1" 200 -
+2025-06-02 09:53:51,942 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748829231 HTTP/1.1" 200 -
+2025-06-02 09:53:51,942 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:51] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748829231 HTTP/1.1" 200 -
+2025-06-02 09:53:52,742 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:53:52] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 09:54:00,313 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 09:54:00,323 - root - INFO - µçÓ°Ãû³Æ: ÎÒÈÔÔÚ´Ë Ainda estou aqui ((2024))
+2025-06-02 09:54:00,329 - root - INFO - ¶¹°êÆÀ·Ö: 7.9
+2025-06-02 09:54:00,332 - root - INFO - ÆÀ¼ÛÈËÊý: 20521
+2025-06-02 09:54:00,338 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 35512487
+2025-06-02 09:54:00,338 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 09:54:06,116 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 09:54:13,000 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:54:13] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748829231&t=1748829252992 HTTP/1.1" 200 -
+2025-06-02 09:54:13,000 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:54:13] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748829231&t=1748829252992 HTTP/1.1" 200 -
+2025-06-02 09:54:13,002 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:54:13] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748829231&t=1748829252992 HTTP/1.1" 200 -
+2025-06-02 09:54:13,002 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:54:13] "GET /static/wordcloud.png?t=1748829231&t=1748829252992 HTTP/1.1" 200 -
+2025-06-02 09:54:13,003 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:54:13] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748829231&t=1748829252992 HTTP/1.1" 200 -
+2025-06-02 09:54:13,003 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 09:54:13] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748829231&t=1748829252992 HTTP/1.1" 200 -
+2025-06-02 09:54:27,413 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 09:54:33,071 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 09:54:54,607 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 09:54:54,654 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 09:54:54,672 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 09:54:54,675 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 09:54:54,692 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 09:54:54,696 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 09:54:54,697 - root - INFO - ´´½¨±í: reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 09:54:54,727 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 09:54:55,935 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 09:54:56,030 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 09:54:56,032 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 09:54:56,318 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 09:54:56,470 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 09:54:56,760 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 09:54:56,761 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 10:16:40,845 - werkzeug - INFO -  * Detected change in 'E:\\python workplace\\Graduation Design\\app.py', reloading
+2025-06-02 10:16:41,535 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 10:16:45,734 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:16:45,734 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:16:45,735 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:16:45,759 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:16:45,994 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 10:16:45,998 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 10:16:54,476 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:16:54,476 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:16:54,477 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:16:54,498 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:16:54,682 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 10:16:54,682 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 10:16:54,684 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 10:16:58,537 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:16:58,537 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:16:58,538 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:16:58,561 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:16:58,771 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 10:16:58,776 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 10:17:57,774 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:17:57] "GET / HTTP/1.1" 200 -
+2025-06-02 10:18:02,237 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:18:02] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 10:19:34,508 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/35512487/?from=showing (Ò³Êý: 2)
+2025-06-02 10:19:34,508 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/35512487/?from=showing
+2025-06-02 10:19:34,509 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 10:19:34,510 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 10:19:34,525 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "GET /results HTTP/1.1" 200 -
+2025-06-02 10:19:34,562 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748830774 HTTP/1.1" 200 -
+2025-06-02 10:19:34,563 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "GET /static/wordcloud.png?t=1748830774 HTTP/1.1" 200 -
+2025-06-02 10:19:34,566 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748830774 HTTP/1.1" 200 -
+2025-06-02 10:19:34,566 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748830774 HTTP/1.1" 200 -
+2025-06-02 10:19:34,567 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748830774 HTTP/1.1" 200 -
+2025-06-02 10:19:34,568 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:34] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748830774 HTTP/1.1" 200 -
+2025-06-02 10:19:35,338 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:35] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 10:19:39,447 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 10:19:39,754 - root - INFO - µçÓ°Ãû³Æ: ÎÒÈÔÔÚ´Ë Ainda estou aqui ((2024))
+2025-06-02 10:19:39,761 - root - INFO - ¶¹°êÆÀ·Ö: 7.9
+2025-06-02 10:19:39,764 - root - INFO - ÆÀ¼ÛÈËÊý: 20526
+2025-06-02 10:19:39,769 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 35512487
+2025-06-02 10:19:39,769 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 10:19:42,671 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 10:19:55,616 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:55] "GET /static/wordcloud.png?t=1748830774&t=1748830795610 HTTP/1.1" 200 -
+2025-06-02 10:19:55,616 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:55] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748830774&t=1748830795610 HTTP/1.1" 200 -
+2025-06-02 10:19:55,624 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:55] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748830774&t=1748830795610 HTTP/1.1" 200 -
+2025-06-02 10:19:55,625 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:55] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748830774&t=1748830795610 HTTP/1.1" 200 -
+2025-06-02 10:19:55,625 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:55] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748830774&t=1748830795610 HTTP/1.1" 200 -
+2025-06-02 10:19:55,626 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:19:55] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748830774&t=1748830795610 HTTP/1.1" 200 -
+2025-06-02 10:20:03,524 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/35512487/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 10:20:06,164 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 10:20:27,484 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 10:20:27,490 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 10:20:27,495 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 10:20:27,502 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 10:20:27,508 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 10:20:27,511 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 10:20:27,511 - root - INFO - ´´½¨±í: reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 10:20:27,521 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_ÎÒÈÔÔÚ´Ë_Ainda_estou_aqui
+2025-06-02 10:20:28,258 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 10:20:28,327 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 10:20:28,329 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 10:20:28,555 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 10:20:28,699 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 10:20:28,945 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 10:20:28,945 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 10:20:35,748 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:35] "GET /results HTTP/1.1" 200 -
+2025-06-02 10:20:35,769 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:35] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748830835 HTTP/1.1" 200 -
+2025-06-02 10:20:35,769 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:35] "GET /static/wordcloud.png?t=1748830835 HTTP/1.1" 200 -
+2025-06-02 10:20:35,770 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:35] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748830835 HTTP/1.1" 200 -
+2025-06-02 10:20:35,770 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:35] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748830835 HTTP/1.1" 200 -
+2025-06-02 10:20:35,770 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:35] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748830835 HTTP/1.1" 200 -
+2025-06-02 10:20:35,770 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:35] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748830835 HTTP/1.1" 200 -
+2025-06-02 10:20:36,149 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:36] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 10:20:56,841 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:56] "GET /static/wordcloud.png?t=1748830835&t=1748830856832 HTTP/1.1" 200 -
+2025-06-02 10:20:56,842 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:56] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748830835&t=1748830856832 HTTP/1.1" 200 -
+2025-06-02 10:20:56,843 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:56] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748830835&t=1748830856832 HTTP/1.1" 200 -
+2025-06-02 10:20:56,858 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:56] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748830835&t=1748830856832 HTTP/1.1" 200 -
+2025-06-02 10:20:56,859 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:56] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748830835&t=1748830856832 HTTP/1.1" 200 -
+2025-06-02 10:20:56,868 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:20:56] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748830835&t=1748830856832 HTTP/1.1" 200 -
+2025-06-02 10:26:01,354 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:26:01,354 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:26:01,355 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:26:01,377 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:26:01,723 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 10:26:01,723 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 10:26:01,725 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 10:26:05,529 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:26:05,529 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:26:05,530 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:26:05,552 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:26:05,721 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 10:26:05,725 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 10:26:13,730 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:26:13] "[33mGET / HTTP/1.1[0m" 404 -
+2025-06-02 10:26:27,609 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:26:27,609 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:26:27,610 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:26:27,638 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:26:27,855 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 10:26:27,855 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 10:26:27,857 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 10:26:32,165 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:26:32,166 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:26:32,167 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:26:32,188 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:26:32,418 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 10:26:32,423 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 10:26:35,468 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:26:35] "GET / HTTP/1.1" 200 -
+2025-06-02 10:26:37,559 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:26:37] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 10:33:17,179 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:33:17] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 10:33:17,187 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:33:17] "GET /login HTTP/1.1" 200 -
+2025-06-02 10:33:19,950 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:33:19] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 10:34:00,902 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:34:00] "GET /register HTTP/1.1" 200 -
+2025-06-02 10:34:01,005 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:34:01] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 10:42:49,795 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:42:49,795 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:42:49,797 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:42:49,821 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:42:50,027 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 10:42:50,027 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 10:42:50,029 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 10:42:54,220 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:42:54,220 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:42:54,222 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:42:54,244 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:42:54,475 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 10:42:54,479 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 10:42:54,680 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:42:54] "GET /login HTTP/1.1" 200 -
+2025-06-02 10:43:50,625 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:43:50] "GET /register HTTP/1.1" 200 -
+2025-06-02 10:43:50,742 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:43:50] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 10:50:58,343 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:50:58,343 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:50:58,345 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:50:58,367 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:50:58,625 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 10:50:58,625 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 10:50:58,627 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 10:51:02,945 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 10:51:02,946 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 10:51:02,947 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 10:51:02,968 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 10:51:03,160 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 10:51:03,165 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 10:53:59,296 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:53:59] "GET /login HTTP/1.1" 200 -
+2025-06-02 10:53:59,425 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 10:53:59] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:29:16,270 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 13:29:16,271 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 13:29:16,276 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 13:29:16,341 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 13:29:16,655 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 13:29:16,655 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 13:29:16,658 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 13:29:21,510 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 13:29:21,510 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 13:29:21,512 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 13:29:21,532 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 13:29:21,766 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 13:29:21,771 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 13:29:24,078 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:29:24] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 13:29:24,099 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:29:24] "GET /login HTTP/1.1" 200 -
+2025-06-02 13:29:28,429 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:29:28] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:30:12,614 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:30:12] "GET /register HTTP/1.1" 200 -
+2025-06-02 13:30:12,691 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:30:12] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:31:21,071 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 13:31:21,071 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 13:31:21,073 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 13:31:21,099 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 13:31:21,318 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 13:31:21,318 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 13:31:21,320 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 13:31:25,785 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 13:31:25,785 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 13:31:25,787 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 13:31:25,806 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 13:31:26,001 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 13:31:26,005 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 13:31:26,206 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:31:26] "GET /register HTTP/1.1" 200 -
+2025-06-02 13:31:32,925 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:31:32] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:31:54,035 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:31:54] "GET /login HTTP/1.1" 200 -
+2025-06-02 13:31:54,122 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:31:54] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:32:19,993 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:32:19] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-06-02 13:32:20,002 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:32:20] "GET / HTTP/1.1" 200 -
+2025-06-02 13:32:22,525 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:32:22] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:33:16,364 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 1)
+2025-06-02 13:33:16,364 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-06-02 13:33:16,365 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 13:33:16,366 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 13:33:16,377 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "GET /results HTTP/1.1" 200 -
+2025-06-02 13:33:16,414 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "GET /static/wordcloud.png?t=1748842396 HTTP/1.1" 200 -
+2025-06-02 13:33:16,414 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748842396 HTTP/1.1" 200 -
+2025-06-02 13:33:16,419 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748842396 HTTP/1.1" 200 -
+2025-06-02 13:33:16,419 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748842396 HTTP/1.1" 200 -
+2025-06-02 13:33:16,419 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748842396 HTTP/1.1" 200 -
+2025-06-02 13:33:16,420 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:16] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748842396 HTTP/1.1" 200 -
+2025-06-02 13:33:17,997 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:17] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:33:22,059 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 13:33:23,238 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-06-02 13:33:23,247 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-06-02 13:33:23,252 - root - INFO - ÆÀ¼ÛÈËÊý: 198519
+2025-06-02 13:33:23,257 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-06-02 13:33:23,257 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 13:33:26,349 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 13:33:37,529 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:37] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748842396&t=1748842417522 HTTP/1.1" 200 -
+2025-06-02 13:33:37,530 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:37] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748842396&t=1748842417522 HTTP/1.1" 200 -
+2025-06-02 13:33:37,530 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:37] "GET /static/wordcloud.png?t=1748842396&t=1748842417522 HTTP/1.1" 200 -
+2025-06-02 13:33:37,542 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:37] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748842396&t=1748842417522 HTTP/1.1" 200 -
+2025-06-02 13:33:37,542 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:37] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748842396&t=1748842417522 HTTP/1.1" 200 -
+2025-06-02 13:33:37,555 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:33:37] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748842396&t=1748842417522 HTTP/1.1" 200 -
+2025-06-02 13:33:48,268 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 13:33:48,274 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 13:33:48,280 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 13:33:48,282 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 13:33:48,288 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 13:33:48,298 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 13:33:48,299 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 13:33:48,307 - root - INFO - ³É¹¦²åÈë 20 ÌõÊý¾Ýµ½ reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 13:33:49,007 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 13:33:49,088 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 13:33:49,090 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 13:33:49,436 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 13:33:49,575 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 13:33:49,817 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 13:33:49,817 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 13:49:48,234 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:49:48] "GET /results HTTP/1.1" 200 -
+2025-06-02 13:49:48,249 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:49:48] "GET /static/wordcloud.png?t=1748843388 HTTP/1.1" 200 -
+2025-06-02 13:49:48,249 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:49:48] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748843388 HTTP/1.1" 200 -
+2025-06-02 13:49:48,256 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:49:48] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748843388 HTTP/1.1" 200 -
+2025-06-02 13:49:48,260 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:49:48] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748843388 HTTP/1.1" 200 -
+2025-06-02 13:49:48,262 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:49:48] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748843388 HTTP/1.1" 200 -
+2025-06-02 13:49:48,262 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:49:48] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748843388 HTTP/1.1" 200 -
+2025-06-02 13:50:02,597 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:50:02] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 13:50:09,355 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:50:09] "GET /static/wordcloud.png?t=1748843388&t=1748843409351 HTTP/1.1" 200 -
+2025-06-02 13:50:09,360 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:50:09] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748843388&t=1748843409351 HTTP/1.1" 200 -
+2025-06-02 13:50:09,360 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:50:09] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748843388&t=1748843409351 HTTP/1.1" 200 -
+2025-06-02 13:50:09,361 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:50:09] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748843388&t=1748843409351 HTTP/1.1" 200 -
+2025-06-02 13:50:09,361 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:50:09] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748843388&t=1748843409351 HTTP/1.1" 200 -
+2025-06-02 13:50:09,362 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 13:50:09] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748843388&t=1748843409351 HTTP/1.1" 200 -
+2025-06-02 14:07:15,796 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 14:07:15,796 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 14:07:15,798 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 14:07:15,820 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 14:07:16,072 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 14:07:16,072 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 14:07:16,074 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 14:07:20,566 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 14:07:20,566 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 14:07:20,568 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 14:07:20,591 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 14:07:20,772 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 14:07:20,776 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 14:07:20,977 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:20] "GET / HTTP/1.1" 200 -
+2025-06-02 14:07:20,979 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:20] "GET / HTTP/1.1" 200 -
+2025-06-02 14:07:20,982 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:20] "GET / HTTP/1.1" 200 -
+2025-06-02 14:07:37,326 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:37] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 14:07:46,037 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 3)
+2025-06-02 14:07:46,038 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-06-02 14:07:46,039 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 14:07:46,044 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 14:07:46,140 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "GET /results HTTP/1.1" 200 -
+2025-06-02 14:07:46,226 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "GET /static/wordcloud.png?t=1748844466 HTTP/1.1" 200 -
+2025-06-02 14:07:46,238 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748844466 HTTP/1.1" 200 -
+2025-06-02 14:07:46,244 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748844466 HTTP/1.1" 200 -
+2025-06-02 14:07:46,267 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748844466 HTTP/1.1" 200 -
+2025-06-02 14:07:46,276 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748844466 HTTP/1.1" 200 -
+2025-06-02 14:07:46,297 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:46] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748844466 HTTP/1.1" 200 -
+2025-06-02 14:07:47,113 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:07:47] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 14:07:51,105 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 14:07:51,791 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-06-02 14:07:51,797 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-06-02 14:07:51,800 - root - INFO - ÆÀ¼ÛÈËÊý: 198532
+2025-06-02 14:07:51,805 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-06-02 14:07:51,805 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 14:07:54,783 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 14:08:07,239 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:08:07] "GET /static/wordcloud.png?t=1748844466&t=1748844487233 HTTP/1.1" 200 -
+2025-06-02 14:08:07,239 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:08:07] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748844466&t=1748844487233 HTTP/1.1" 200 -
+2025-06-02 14:08:07,244 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:08:07] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748844466&t=1748844487233 HTTP/1.1" 200 -
+2025-06-02 14:08:07,253 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:08:07] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748844466&t=1748844487233 HTTP/1.1" 200 -
+2025-06-02 14:08:07,254 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:08:07] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748844466&t=1748844487233 HTTP/1.1" 200 -
+2025-06-02 14:08:07,263 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:08:07] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748844466&t=1748844487233 HTTP/1.1" 200 -
+2025-06-02 14:08:15,647 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 14:08:18,633 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 14:08:38,957 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=40&limit=20&status=P&sort=new_score
+2025-06-02 14:08:41,575 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 14:09:03,153 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 14:09:03,158 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 14:09:03,163 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 14:09:03,169 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 14:09:03,173 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 14:09:03,176 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 14:09:03,176 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 14:09:03,185 - root - INFO - ³É¹¦²åÈë 60 ÌõÊý¾Ýµ½ reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 14:09:03,870 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 14:09:03,936 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 14:09:03,938 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 14:09:04,168 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 14:09:04,303 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 14:09:04,540 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 14:09:04,540 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 14:10:03,272 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:03] "GET /results HTTP/1.1" 200 -
+2025-06-02 14:10:03,296 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:03] "GET /static/wordcloud.png?t=1748844603 HTTP/1.1" 200 -
+2025-06-02 14:10:03,297 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:03] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748844603 HTTP/1.1" 200 -
+2025-06-02 14:10:03,297 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:03] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748844603 HTTP/1.1" 200 -
+2025-06-02 14:10:03,298 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:03] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748844603 HTTP/1.1" 200 -
+2025-06-02 14:10:03,298 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:03] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748844603 HTTP/1.1" 200 -
+2025-06-02 14:10:03,298 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:03] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748844603 HTTP/1.1" 200 -
+2025-06-02 14:10:05,746 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:05] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 14:10:24,337 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:24] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748844603&t=1748844624329 HTTP/1.1" 200 -
+2025-06-02 14:10:24,337 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:24] "GET /static/wordcloud.png?t=1748844603&t=1748844624329 HTTP/1.1" 200 -
+2025-06-02 14:10:24,338 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:24] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748844603&t=1748844624329 HTTP/1.1" 200 -
+2025-06-02 14:10:24,348 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:24] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748844603&t=1748844624329 HTTP/1.1" 200 -
+2025-06-02 14:10:24,349 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:24] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748844603&t=1748844624329 HTTP/1.1" 200 -
+2025-06-02 14:10:24,359 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 14:10:24] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748844603&t=1748844624329 HTTP/1.1" 200 -
+2025-06-02 16:38:59,043 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 16:38:59,044 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 16:38:59,048 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 16:38:59,113 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 16:38:59,439 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 16:38:59,439 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 16:38:59,442 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 16:39:04,828 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 16:39:04,829 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 16:39:04,831 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 16:39:04,856 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 16:39:05,056 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 16:39:05,061 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 16:39:05,269 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:05] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 16:39:05,281 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:05] "GET /login HTTP/1.1" 200 -
+2025-06-02 16:39:06,874 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:06] "GET /static/background.jpg HTTP/1.1" 200 -
+2025-06-02 16:39:26,772 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:26] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-02 16:39:36,822 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:36] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 16:39:36,831 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:36] "GET /login HTTP/1.1" 200 -
+2025-06-02 16:39:37,907 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:37] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 16:39:57,965 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:39:57] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-02 16:44:23,021 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:44:23] "GET /register HTTP/1.1" 200 -
+2025-06-02 16:44:23,145 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:44:23] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 16:44:28,138 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:44:28] "GET /login HTTP/1.1" 200 -
+2025-06-02 16:47:25,265 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:47:25] "GET /register HTTP/1.1" 200 -
+2025-06-02 16:47:25,367 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 16:47:25] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 17:01:49,940 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 17:01:49] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-06-02 17:01:49,947 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 17:01:49] "GET / HTTP/1.1" 200 -
+2025-06-02 17:01:49,973 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 17:01:49] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 21:49:36,375 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 21:49:36,376 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 21:49:36,380 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 21:49:36,443 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 21:49:36,709 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 21:49:36,710 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 21:49:36,712 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 21:49:41,398 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 21:49:41,398 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 21:49:41,399 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 21:49:41,426 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 21:49:41,614 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 21:49:41,619 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 21:49:49,416 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:49:49] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 21:49:49,438 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:49:49] "GET /login HTTP/1.1" 200 -
+2025-06-02 21:49:49,677 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:49:49] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 21:50:33,449 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:50:33] "GET /login HTTP/1.1" 200 -
+2025-06-02 21:50:36,465 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:50:36] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 21:51:14,987 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:51:14] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-06-02 21:51:14,993 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:51:14] "GET / HTTP/1.1" 200 -
+2025-06-02 21:51:15,018 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:51:15] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 21:52:09,181 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 2)
+2025-06-02 21:52:09,181 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-06-02 21:52:09,183 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 21:52:09,185 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 21:52:09,198 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "GET /results HTTP/1.1" 200 -
+2025-06-02 21:52:09,242 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748872329 HTTP/1.1" 200 -
+2025-06-02 21:52:09,242 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748872329 HTTP/1.1" 200 -
+2025-06-02 21:52:09,243 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748872329 HTTP/1.1" 200 -
+2025-06-02 21:52:09,243 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "GET /static/wordcloud.png?t=1748872329 HTTP/1.1" 200 -
+2025-06-02 21:52:09,243 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748872329 HTTP/1.1" 200 -
+2025-06-02 21:52:09,243 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:09] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748872329 HTTP/1.1" 200 -
+2025-06-02 21:52:10,239 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:10] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 21:52:14,655 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 21:52:15,234 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-06-02 21:52:15,242 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-06-02 21:52:15,246 - root - INFO - ÆÀ¼ÛÈËÊý: 198874
+2025-06-02 21:52:15,250 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-06-02 21:52:15,251 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 21:52:18,343 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 21:52:30,309 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:30] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748872329&t=1748872350296 HTTP/1.1" 200 -
+2025-06-02 21:52:30,310 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:30] "GET /static/wordcloud.png?t=1748872329&t=1748872350296 HTTP/1.1" 200 -
+2025-06-02 21:52:30,310 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:30] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748872329&t=1748872350296 HTTP/1.1" 200 -
+2025-06-02 21:52:30,311 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:30] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748872329&t=1748872350296 HTTP/1.1" 200 -
+2025-06-02 21:52:30,311 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:30] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748872329&t=1748872350296 HTTP/1.1" 200 -
+2025-06-02 21:52:30,311 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:52:30] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748872329&t=1748872350296 HTTP/1.1" 200 -
+2025-06-02 21:52:39,275 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 21:52:41,882 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 21:53:03,208 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 21:53:03,223 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 21:53:03,228 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 21:53:03,231 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 21:53:03,235 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 21:53:03,240 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 21:53:03,240 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 21:53:03,253 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 21:53:03,974 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 21:53:04,061 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 21:53:04,066 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 21:53:04,332 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 21:53:04,450 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 21:53:04,681 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 21:53:04,682 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 21:53:10,831 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:10] "GET /results HTTP/1.1" 200 -
+2025-06-02 21:53:10,854 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:10] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748872390 HTTP/1.1" 200 -
+2025-06-02 21:53:10,856 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:10] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748872390 HTTP/1.1" 200 -
+2025-06-02 21:53:10,856 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:10] "GET /static/wordcloud.png?t=1748872390 HTTP/1.1" 200 -
+2025-06-02 21:53:10,856 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:10] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748872390 HTTP/1.1" 200 -
+2025-06-02 21:53:10,857 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:10] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748872390 HTTP/1.1" 200 -
+2025-06-02 21:53:10,857 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:10] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748872390 HTTP/1.1" 200 -
+2025-06-02 21:53:18,046 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:18] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 21:53:31,910 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:31] "GET /static/wordcloud.png?t=1748872390&t=1748872411896 HTTP/1.1" 200 -
+2025-06-02 21:53:31,911 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:31] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748872390&t=1748872411896 HTTP/1.1" 200 -
+2025-06-02 21:53:31,911 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:31] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748872390&t=1748872411896 HTTP/1.1" 200 -
+2025-06-02 21:53:31,911 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:31] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748872390&t=1748872411896 HTTP/1.1" 200 -
+2025-06-02 21:53:31,912 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:31] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748872390&t=1748872411896 HTTP/1.1" 200 -
+2025-06-02 21:53:31,913 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 21:53:31] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748872390&t=1748872411896 HTTP/1.1" 200 -
+2025-06-02 22:41:47,975 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 22:41:47,976 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 22:41:47,977 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 22:41:48,003 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 22:41:48,231 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 22:41:48,231 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 22:41:48,233 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 22:41:52,304 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 22:41:52,305 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 22:41:52,306 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 22:41:52,330 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 22:41:52,597 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 22:41:52,601 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 22:41:57,428 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:41:57] "GET /register HTTP/1.1" 200 -
+2025-06-02 22:41:57,485 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:41:57] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:00,559 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:00] "GET /login HTTP/1.1" 200 -
+2025-06-02 22:42:00,590 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:00] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:02,050 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:02] "GET /register HTTP/1.1" 200 -
+2025-06-02 22:42:02,080 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:02] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:03,442 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:03] "GET /login HTTP/1.1" 200 -
+2025-06-02 22:42:03,467 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:03] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:04,114 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:04] "GET /register HTTP/1.1" 200 -
+2025-06-02 22:42:04,143 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:04] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:04,857 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:04] "GET /login HTTP/1.1" 200 -
+2025-06-02 22:42:04,886 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:04] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:08,915 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:08] "GET / HTTP/1.1" 200 -
+2025-06-02 22:42:09,033 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:09] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:16,293 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:16] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 22:42:16,320 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:16] "GET /login HTTP/1.1" 200 -
+2025-06-02 22:42:17,814 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:17] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:26,622 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:26] "GET / HTTP/1.1" 200 -
+2025-06-02 22:42:26,680 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:26] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:34,723 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:34] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 22:42:34,732 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:34] "GET /login HTTP/1.1" 200 -
+2025-06-02 22:42:35,103 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:35] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:37,910 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-02 22:42:46,181 - root - INFO - ¿ªÊ¼ÅÀÈ¡: https://movie.douban.com/subject/1291936/?from=showing (Ò³Êý: 2)
+2025-06-02 22:42:46,181 - root - INFO - Æô¶¯ÅÀ³æÏß³Ì: https://movie.douban.com/subject/1291936/?from=showing
+2025-06-02 22:42:46,182 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "[32mPOST / HTTP/1.1[0m" 302 -
+2025-06-02 22:42:46,183 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2025-06-02 22:42:46,197 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /results HTTP/1.1" 200 -
+2025-06-02 22:42:46,223 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/wordcloud.png?t=1748875366 HTTP/1.1" 200 -
+2025-06-02 22:42:46,224 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875366 HTTP/1.1" 200 -
+2025-06-02 22:42:46,227 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875366 HTTP/1.1" 200 -
+2025-06-02 22:42:46,234 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875366 HTTP/1.1" 200 -
+2025-06-02 22:42:46,235 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875366 HTTP/1.1" 200 -
+2025-06-02 22:42:46,237 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875366 HTTP/1.1" 200 -
+2025-06-02 22:42:46,241 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:46,286 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875366&t=1748875366278 HTTP/1.1" 200 -
+2025-06-02 22:42:46,286 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875366&t=1748875366278 HTTP/1.1" 200 -
+2025-06-02 22:42:46,286 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/wordcloud.png?t=1748875366&t=1748875366278 HTTP/1.1" 200 -
+2025-06-02 22:42:46,287 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875366&t=1748875366278 HTTP/1.1" 200 -
+2025-06-02 22:42:46,287 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875366&t=1748875366278 HTTP/1.1" 200 -
+2025-06-02 22:42:46,287 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:46] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875366&t=1748875366278 HTTP/1.1" 200 -
+2025-06-02 22:42:51,088 - root - INFO - Ò³Ãæ¼ÓÔØÍê³É
+2025-06-02 22:42:51,923 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /results HTTP/1.1" 200 -
+2025-06-02 22:42:51,939 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/wordcloud.png?t=1748875371 HTTP/1.1" 200 -
+2025-06-02 22:42:51,939 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875371 HTTP/1.1" 200 -
+2025-06-02 22:42:51,948 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875371 HTTP/1.1" 200 -
+2025-06-02 22:42:51,970 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875371 HTTP/1.1" 200 -
+2025-06-02 22:42:51,970 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875371 HTTP/1.1" 200 -
+2025-06-02 22:42:51,970 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875371 HTTP/1.1" 200 -
+2025-06-02 22:42:51,984 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:51,995 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875371&t=1748875371990 HTTP/1.1" 200 -
+2025-06-02 22:42:51,996 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/wordcloud.png?t=1748875371&t=1748875371990 HTTP/1.1" 200 -
+2025-06-02 22:42:51,996 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:51] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875371&t=1748875371990 HTTP/1.1" 200 -
+2025-06-02 22:42:52,040 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:52] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875371&t=1748875371990 HTTP/1.1" 200 -
+2025-06-02 22:42:52,040 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:52] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875371&t=1748875371990 HTTP/1.1" 200 -
+2025-06-02 22:42:52,054 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:52] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875371&t=1748875371990 HTTP/1.1" 200 -
+2025-06-02 22:42:52,305 - root - INFO - µçÓ°Ãû³Æ: ¹¥¿Ç»ú¶¯¶Ó ¹¥š£™C„Óê  ((1995))
+2025-06-02 22:42:52,314 - root - INFO - ¶¹°êÆÀ·Ö: 9.0
+2025-06-02 22:42:52,317 - root - INFO - ÆÀ¼ÛÈËÊý: 198913
+2025-06-02 22:42:52,323 - root - INFO - ÌáÈ¡µÄµçÓ°ID: 1291936
+2025-06-02 22:42:52,323 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=0&limit=20&status=P&sort=new_score
+2025-06-02 22:42:55,252 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 22:42:57,919 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /results HTTP/1.1" 200 -
+2025-06-02 22:42:57,935 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/wordcloud.png?t=1748875377 HTTP/1.1" 200 -
+2025-06-02 22:42:57,935 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875377 HTTP/1.1" 200 -
+2025-06-02 22:42:57,943 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875377 HTTP/1.1" 200 -
+2025-06-02 22:42:57,954 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875377 HTTP/1.1" 200 -
+2025-06-02 22:42:57,954 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875377 HTTP/1.1" 200 -
+2025-06-02 22:42:57,956 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:42:57,961 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875377 HTTP/1.1" 200 -
+2025-06-02 22:42:57,967 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/wordcloud.png?t=1748875377&t=1748875377962 HTTP/1.1" 200 -
+2025-06-02 22:42:57,967 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875377&t=1748875377962 HTTP/1.1" 200 -
+2025-06-02 22:42:57,968 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875377&t=1748875377962 HTTP/1.1" 200 -
+2025-06-02 22:42:57,983 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875377&t=1748875377962 HTTP/1.1" 200 -
+2025-06-02 22:42:57,984 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875377&t=1748875377962 HTTP/1.1" 200 -
+2025-06-02 22:42:57,995 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:42:57] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875377&t=1748875377962 HTTP/1.1" 200 -
+2025-06-02 22:43:16,130 - root - INFO - ÅÀÈ¡Ò³Ãæ: https://movie.douban.com/subject/1291936/comments?start=20&limit=20&status=P&sort=new_score
+2025-06-02 22:43:18,824 - root - INFO - ÕÒµ½ 20 ÌõÆÀÂÛ
+2025-06-02 22:43:40,195 - root - INFO - ä¯ÀÀÆ÷ÒÑ¹Ø±Õ
+2025-06-02 22:43:40,208 - root - INFO - Êý¾Ý±£´æ³É¹¦: E:\python workplace\Graduation Design\¶¹°ê¶ÌÆÀ.csv
+2025-06-02 22:43:40,213 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: None
+2025-06-02 22:43:40,215 - root - INFO - Êý¾Ý¿â´´½¨³É¹¦
+2025-06-02 22:43:40,220 - root - INFO - ³É¹¦Á¬½Óµ½Êý¾Ý¿â: douban_reviews
+2025-06-02 22:43:40,223 - root - INFO - ²éÑ¯Ö´ÐÐ³É¹¦
+2025-06-02 22:43:40,223 - root - INFO - ´´½¨±í: reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 22:43:40,231 - root - INFO - ³É¹¦²åÈë 40 ÌõÊý¾Ýµ½ reviews_¹¥¿Ç»ú¶¯¶Ó_¹¥š£™C„Óê 
+2025-06-02 22:43:40,920 - root - INFO - ´ÊÔÆÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/wordcloud.png
+2025-06-02 22:43:40,999 - root - INFO - Çé¸ÐÇãÏò·Ö²¼Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png
+2025-06-02 22:43:41,001 - root - WARNING - Ã»ÓÐÓÐÐ§µÄÆÀ·ÖÊý¾Ý
+2025-06-02 22:43:41,287 - root - INFO - ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png
+2025-06-02 22:43:41,431 - root - INFO - Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png
+2025-06-02 22:43:41,831 - root - INFO - ¸ßÆµ´ÊTOP20ÌõÐÎÍ¼ÒÑ±£´æÖÁ E:\python workplace\Graduation Design\static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png
+2025-06-02 22:43:41,831 - root - INFO - ÅÀÈ¡Íê³É
+2025-06-02 22:43:45,709 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /results HTTP/1.1" 200 -
+2025-06-02 22:43:45,730 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/wordcloud.png?t=1748875425 HTTP/1.1" 200 -
+2025-06-02 22:43:45,732 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875425 HTTP/1.1" 200 -
+2025-06-02 22:43:45,732 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875425 HTTP/1.1" 200 -
+2025-06-02 22:43:45,733 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875425 HTTP/1.1" 200 -
+2025-06-02 22:43:45,733 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875425 HTTP/1.1" 200 -
+2025-06-02 22:43:45,733 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875425 HTTP/1.1" 200 -
+2025-06-02 22:43:45,749 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:43:45,807 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/wordcloud.png?t=1748875425&t=1748875425787 HTTP/1.1" 200 -
+2025-06-02 22:43:45,808 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/ÓÃ»§ÆÀ·Ö·Ö²¼Öù×´Í¼.png?t=1748875425&t=1748875425787 HTTP/1.1" 200 -
+2025-06-02 22:43:45,809 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/Çé¸ÐÇãÏò·Ö²¼±ýÍ¼.png?t=1748875425&t=1748875425787 HTTP/1.1" 200 -
+2025-06-02 22:43:45,812 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/Çé¸ÐÆÀ·Ö·Ö²¼Ö±·½Í¼.png?t=1748875425&t=1748875425787 HTTP/1.1" 200 -
+2025-06-02 22:43:45,814 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/ÆÀÂÛÊ±¼äÇ÷ÊÆÍ¼.png?t=1748875425&t=1748875425787 HTTP/1.1" 200 -
+2025-06-02 22:43:45,814 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:43:45] "GET /static/¸ßÆµ´ÊTOP20ÌõÐÎÍ¼.png?t=1748875425&t=1748875425787 HTTP/1.1" 200 -
+2025-06-02 22:46:26,375 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 22:46:26,375 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 22:46:26,377 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 22:46:26,494 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 22:46:26,699 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-02 22:46:26,699 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-02 22:46:26,702 - werkzeug - INFO -  * Restarting with stat
+2025-06-02 22:46:34,729 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-02 22:46:34,729 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-02 22:46:34,730 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-02 22:46:34,754 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-02 22:46:34,945 - werkzeug - WARNING -  * Debugger is active!
+2025-06-02 22:46:34,951 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-02 22:46:35,285 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:46:35] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-02 22:46:35,303 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:46:35] "GET /login HTTP/1.1" 200 -
+2025-06-02 22:46:35,366 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:46:35] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-02 22:46:35,484 - werkzeug - INFO - 127.0.0.1 - - [02/Jun/2025 22:46:35] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-03 10:00:11,069 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-03 10:00:11,070 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-03 10:00:11,072 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-03 10:00:11,232 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-03 10:00:12,534 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-06-03 10:00:12,534 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-06-03 10:00:12,538 - werkzeug - INFO -  * Restarting with stat
+2025-06-03 10:00:18,306 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\python workplace\Graduation Design
+2025-06-03 10:00:18,306 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\python workplace\Graduation Design\static\simhei.ttf
+2025-06-03 10:00:18,308 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2025-06-03 10:00:18,346 - root - INFO - Êý¾Ý¿â±í³õÊ¼»¯³É¹¦
+2025-06-03 10:00:18,626 - werkzeug - WARNING -  * Debugger is active!
+2025-06-03 10:00:18,633 - werkzeug - INFO -  * Debugger PIN: 118-730-071
+2025-06-03 10:00:18,947 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:00:18] "[32mGET / HTTP/1.1[0m" 302 -
+2025-06-03 10:00:18,965 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:00:18] "GET /login HTTP/1.1" 200 -
+2025-06-03 10:00:19,046 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:00:19] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-03 10:00:19,165 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:00:19] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-06-03 10:18:28,741 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:28] "GET /register HTTP/1.1" 200 -
+2025-06-03 10:18:28,798 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:28] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2025-06-03 10:18:29,537 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:29] "GET /login HTTP/1.1" 200 -
+2025-06-03 10:18:29,580 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:29] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爬取结果</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #8e44ad;
+            --gradient: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-dark: #2c3e50;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            background: url("/static/background.jpg") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: var(--shadow);
+            background: var(--card-bg);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-header {
+            background: var(--gradient);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 20px 20px 0 0 !important;
+            text-align: center;
+            border: none;
+        }
+
+        .card-header h1 {
+            font-weight: 700;
+            margin: 0;
+            font-size: 2.2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .movie-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .movie-title i {
+            margin-right: 10px;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .btn-result {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            margin: 8px 5px;
+            min-width: 200px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .btn-result:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-result i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s ease;
+        }
+
+        .result-img:hover {
+            transform: scale(1.02);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-message {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .chart-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .chart-body {
+            padding: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-result {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card-container">
+    <div class="card">
+        <div class="card-header">
+            <h1><i class="fas fa-chart-bar me-2"></i>爬取结果分析</h1>
+            {% if movie_name %}
+                <div class="movie-title">
+                    <i class="fas fa-film"></i> {{ movie_name }}
+                </div>
+            {% else %}
+                <div class="movie-title">
+                    <i class="fas fa-spinner fa-spin"></i> 正在爬取中...
+                </div>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <div class="result-message">
+                <i class="fas fa-check-circle text-success me-2"></i>
+                评论爬取和分析已完成，请选择查看分析结果：
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-result" onclick="showImage('wordcloud')">
+                    <i class="fas fa-cloud"></i>词云分析
+                </button>
+
+                <button type="button" class="btn-result" onclick="showImage('sentiment')">
+                    <i class="fas fa-smile"></i>情感分布
+                </button>
+
+                <button type="button" class="btn-result" onclick="showImage('rating')">
+                    <i class="fas fa-star"></i>评分分布
+                </button>
+
+                <button type="button" class="btn-result" onclick="showImage('time')">
+                    <i class="fas fa-clock"></i>时间趋势
+                </button>
+
+                <button type="button" class="btn-result" onclick="showImage('emotional')">
+                    <i class="fas fa-heart"></i>情感评分
+                </button>
+
+                <button type="button" class="btn-result" onclick="showImage('wordfreq')">
+                    <i class="fas fa-chart-bar"></i>高频词TOP20
+                </button>
+            </div>
+
+            <!-- Word Cloud Image Container -->
+            <div id="wordcloudContainer" class="image-container">
+                <div class="result-title"><i class="fas fa-cloud me-2"></i>评论关键词词云</div>
+                <img id="wordcloudImage" src="{{ url_for('static_files', filename='wordcloud.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Word Cloud">
+            </div>
+
+            <!-- Sentiment Distribution Pie Chart Image Container -->
+            <div id="sentimentContainer" class="image-container">
+                <div class="result-title"><i class="fas fa-smile me-2"></i>情感倾向分布</div>
+                <img id="sentimentImage" src="{{ url_for('static_files', filename='情感倾向分布饼图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Sentiment Distribution Pie Chart">
+            </div>
+
+            <!-- User Rating Distribution Bar Chart Image Container -->
+            <div id="ratingContainer" class="image-container">
+                <div class="result-title"><i class="fas fa-star me-2"></i>用户评分分布</div>
+                <img id="ratingImage" src="{{ url_for('static_files', filename='用户评分分布柱状图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="User Rating Distribution Bar Chart">
+            </div>
+
+            <!-- Comment Time Trend Chart Image Container -->
+            <div id="timeContainer" class="image-container">
+                <div class="result-title"><i class="fas fa-clock me-2"></i>评论时间趋势</div>
+                <img id="timeImage" src="{{ url_for('static_files', filename='评论时间趋势图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Comment Time Trend Chart">
+            </div>
+
+            <!-- Emotional Score Distribution Image Container -->
+            <div id="emotionalContainer" class="image-container">
+                <div class="result-title"><i class="fas fa-heart me-2"></i>情感评分分布</div>
+                <img id="emotionalImage" src="{{ url_for('static_files', filename='情感评分分布直方图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Emotional Score Distribution">
+            </div>
+
+            <!-- Word Frequency Chart Image Container -->
+            <div id="wordfreqContainer" class="image-container">
+                <div class="result-title"><i class="fas fa-chart-bar me-2"></i>高频词TOP20</div>
+                <img id="wordfreqImage" src="{{ url_for('static_files', filename='高频词TOP20条形图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Word Frequency Chart">
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <div class="chart-header">词云分析</div>
+                    <div class="chart-body">
+                        <img src="{{ url_for('static_files', filename='wordcloud.png') }}?t={{ timestamp }}"
+                             class="result-img" alt="Word Cloud" onclick="showImage('wordcloud')">
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">情感分布</div>
+                    <div class="chart-body">
+                        <img src="{{ url_for('static_files', filename='情感倾向分布饼图.png') }}?t={{ timestamp }}"
+                             class="result-img" alt="Sentiment Distribution" onclick="showImage('sentiment')">
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">评分分布</div>
+                    <div class="chart-body">
+                        <img src="{{ url_for('static_files', filename='用户评分分布柱状图.png') }}?t={{ timestamp }}"
+                             class="result-img" alt="Rating Distribution" onclick="showImage('rating')">
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">时间趋势</div>
+                    <div class="chart-body">
+                        <img src="{{ url_for('static_files', filename='评论时间趋势图.png') }}?t={{ timestamp }}"
+                             class="result-img" alt="Time Trend" onclick="showImage('time')">
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">情感评分</div>
+                    <div class="chart-body">
+                        <img src="{{ url_for('static_files', filename='情感评分分布直方图.png') }}?t={{ timestamp }}"
+                             class="result-img" alt="Emotional Score" onclick="showImage('emotional')">
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">高频词TOP20</div>
+                    <div class="chart-body">
+                        <img src="{{ url_for('static_files', filename='高频词TOP20条形图.png') }}?t={{ timestamp }}"
+                             class="result-img" alt="Word Frequency" onclick="showImage('wordfreq')">
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-content">
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>返回首页
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showImage(imageType) {
+        // Hide all containers
+        document.getElementById('wordcloudContainer').style.display = 'none';
+        document.getElementById('sentimentContainer').style.display = 'none';
+        document.getElementById('ratingContainer').style.display = 'none';
+        document.getElementById('timeContainer').style.display = 'none';
+        document.getElementById('emotionalContainer').style.display = 'none';
+        document.getElementById('wordfreqContainer').style.display = 'none';
+
+        // Show the selected image container
+        if (imageType === 'wordcloud') {
+            document.getElementById('wordcloudContainer').style.display = 'block';
+        } else if (imageType === 'sentiment') {
+            document.getElementById('sentimentContainer').style.display = 'block';
+        } else if (imageType === 'rating') {
+            document.getElementById('ratingContainer').style.display = 'block';
+        } else if (imageType === 'time') {
+            document.getElementById('timeContainer').style.display = 'block';
+        } else if (imageType === 'emotional') {
+            document.getElementById('emotionalContainer').style.display = 'block';
+        } else if (imageType === 'wordfreq') {
+            document.getElementById('wordfreqContainer').style.display = 'block';
+        }
+
+        // Scroll to the image container
+        document.querySelector('.image-container[style*="display: block"]').scrollIntoView({
+            behavior: 'smooth'
+        });
+    }
+
+    // 添加时间戳参数防止缓存
+    window.onload = function() {
+        const images = document.querySelectorAll('.result-img');
+        const timestamp = new Date().getTime();
+        images.forEach(img => {
+            if (img.src.indexOf('?') === -1) {
+                img.src = img.src + '?t=' + timestamp;
+            } else {
+                img.src = img.src + '&t=' + timestamp;
+            }
+        });
+
+        // 如果电影名称是"正在爬取中..."，设置定时刷新
+        {% if not movie_name %}
+            setTimeout(function() {
+                window.location.reload();
+            }, 5000); // 每5秒刷新一次
+        {% endif %}
+    };
+</script>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
