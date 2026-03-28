@@ -175,6 +175,7 @@
             </div>
 
             <form action="{{ url_for('register') }}" method="post">
+                {{ csrf_token() }}
                 <div class="form-group input-icon">
                     <i class="fas fa-user"></i>
                     <input type="text" class="form-control" id="username" name="username"
