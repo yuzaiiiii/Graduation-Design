@@ -16,59 +16,19 @@ from flask import Flask, render_template, request, redirect, url_for, send_from_
 from werkzeug.security import generate_password_hash, check_password_hash
 import json
 import requests
+from analysis_fun import get_baidu_token, text_mark as baidu_text_mark, BAIDU_API_CONFIG
 import functools
-import time
 import logging
 from logging.handlers import RotatingFileHandler
 from collections import Counter
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'  # 请替换为强密钥
+app.secret_key = 'your_secret_key_here'
 
-# 全局变量存储电影名称
-current_movie_name = ""
+# 线程本地存储，用于存储每个线程的电影名称
+thread_local = threading.local()
 
-
-# 设置日志
-def setup_logging():
-    log_dir = os.path.join(os.getcwd(), 'logs')
-    if not os.path.exists(log_dir):
-        os.makedirs(log_dir)
-
-    log_file = os.path.join(log_dir, 'app.log')
-
-    # 创建日志记录器
-    logger = logging.getLogger()
-    logger.setLevel(logging.INFO)
-
-    # 创建文件处理器
-    file_handler = RotatingFileHandler(
-        log_file, maxBytes=1024 * 1024 * 5, backupCount=5
-    )
-    file_handler.setLevel(logging.INFO)
-
-    # 创建控制台处理器
-    console_handler = logging.StreamHandler()
-    console_handler.setLevel(logging.INFO)
-
-    # 创建格式化器
-    formatter = logging.Formatter(
-        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-    )
-    file_handler.setFormatter(formatter)
-    console_handler.setFormatter(formatter)
-
-    # 添加处理器到记录器
-    logger.addHandler(file_handler)
-    logger.addHandler(console_handler)
-
-    return logger
-
-
-# 初始化日志
-logger = setup_logging()
-
-# 数据库配置
+# 数据库配置 - 统一使用一个配置
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',
@@ -76,19 +36,58 @@ DB_CONFIG = {
     'database': 'movie_crawler_db'
 }
 
+# 备用数据库配置
+BACKUP_DB_CONFIG = {
+    'host': 'localhost',
+    'user': 'root',
+    'password': '123456',
+    'database': 'douban_reviews'
+}
 
-# 初始化数据库连接
-def get_db_connection():
+def setup_logging():
+    """配置日志系统"""
+    log_dir = os.path.join(os.getcwd(), 'logs')
+    if not os.path.exists(log_dir):
+        os.makedirs(log_dir)
+
+    log_file = os.path.join(log_dir, 'app.log')
+
+    logger = logging.getLogger()
+    logger.setLevel(logging.INFO)
+
+    file_handler = RotatingFileHandler(
+        log_file, maxBytes=1024 * 1024 * 5, backupCount=5
+    )
+    file_handler.setLevel(logging.INFO)
+
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(logging.INFO)
+
+    formatter = logging.Formatter(
+        '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    )
+    file_handler.setFormatter(formatter)
+    console_handler.setFormatter(formatter)
+
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
+
+    return logger
+
+logger = setup_logging()
+
+def get_db_connection(config=None):
+    """获取数据库连接"""
     try:
-        conn = mysql.connector.connect(**DB_CONFIG)
+        conn_config = config if config else DB_CONFIG
+        conn = mysql.connector.connect(**conn_config)
         return conn
     except Error as e:
         logger.error(f"数据库连接错误: {e}")
         return None
 
-
-# 创建数据库表
 def init_database():
+    """初始化数据库表"""
     conn = get_db_connection()
     if conn is None:
         return
@@ -96,7 +95,6 @@ def init_database():
     try:
         cursor = conn.cursor()
 
-        # 创建用户表
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -108,7 +106,6 @@ def init_database():
         )
         """)
 
-        # 创建爬取历史表
         cursor.execute("""
         CREATE TABLE IF NOT EXISTS crawl_history (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -126,201 +123,40 @@ def init_database():
     except Error as e:
         logger.error(f"数据库初始化错误: {e}")
     finally:
-        if conn.is_connected():
-            cursor.close()
-            conn.close()
+        try:
+            if conn.is_connected():
+                cursor.close()
+                conn.close()
+        except:
+            pass
 
-
-# 用户注册
-@app.route('/register', methods=['GET', 'POST'])
-def register():
-    if request.method == 'POST':
-        username = request.form['username']
-        email = request.form['email']
-        password = request.form['password']
-        confirm_password = request.form['confirm_password']
-
-        # 验证输入
-        if not username or not email or not password:
-            flash('所有字段都必须填写', 'danger')
-            return render_template('register.html')
-
-        if password != confirm_password:
-            flash('两次输入的密码不一致', 'danger')
-            return render_template('register.html')
-
-        if len(password) < 8:
-            flash('密码长度至少需要8个字符', 'danger')
-            return render_template('register.html')
-
-        if not re.match(r'^[\w]{3,20}$', username):
-            flash('用户名只能包含字母、数字和下划线，长度3-20个字符', 'danger')
-            return render_template('register.html')
-
-        # 检查用户名是否已存在
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
-        existing_user = cursor.fetchone()
-
-        if existing_user:
-            flash('用户名已存在，请选择其他用户名', 'danger')
-            conn.close()
-            return render_template('register.html')
-
-        # 检查邮箱是否已存在
-        cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
-        existing_email = cursor.fetchone()
-
-        if existing_email:
-            flash('邮箱已被注册，请使用其他邮箱', 'danger')
-            conn.close()
-            return render_template('register.html')
-
-        # 创建新用户
-        password_hash = generate_password_hash(password)
-        cursor.execute(
-            "INSERT INTO users (username, email, password_hash) VALUES (%s, %s, %s)",
-            (username, email, password_hash)
-        )
-        conn.commit()
-        conn.close()
-
-        flash('注册成功！请登录', 'success')
-        return redirect(url_for('login'))
-
-    return render_template('register.html')
-
-
-# 用户登录
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
-        remember = 'remember' in request.form
-
-        conn = get_db_connection()
-        cursor = conn.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
-        user = cursor.fetchone()
-        conn.close()
-
-        if user and check_password_hash(user['password_hash'], password):
-            # 登录成功
-            session['user_id'] = user['id']
-            session['username'] = user['username']
-
-            # 更新最后登录时间
-            conn = get_db_connection()
-            cursor = conn.cursor()
-            cursor.execute("UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = %s", (user['id'],))
-            conn.commit()
-            conn.close()
-
-            flash('登录成功！', 'success')
-            return redirect(url_for('index'))
-        else:
-            flash('用户名或密码错误', 'danger')
-
-    return render_template('login.html')
-
-
-# 用户注销
-@app.route('/logout')
-def logout():
-    session.pop('user_id', None)
-    session.pop('username', None)
-    flash('您已成功注销', 'success')
-    return redirect(url_for('login'))
-
-
-# 修复端点冲突的装饰器
 def login_required(f):
+    """登录验证装饰器"""
     @functools.wraps(f)
     def decorated_function(*args, **kwargs):
         if 'user_id' not in session:
             flash('请先登录', 'warning')
             return redirect(url_for('login'))
         return f(*args, **kwargs)
-
     return decorated_function
 
-
-# 更新后的index路由，需要登录
-@app.route('/', methods=['GET', 'POST'])
-@login_required
-def index():
-    global current_movie_name
-
-    if request.method == 'POST':
-        movie_url = request.form.get('movie_url')
-        num_pages_str = request.form.get('num_pages')
-
-        if not movie_url:
-            return render_template('index.html', error="请输入电影网址")
-
-        try:
-            num_pages = int(num_pages_str)
-            if num_pages <= 0:
-                raise ValueError("页数必须是正整数")
-            if num_pages > 50:
-                num_pages = 50  # 限制最大页数为50
-        except ValueError:
-            return render_template('index.html', error="请输入有效的页数")
-
-        # 保存爬取历史
-        try:
-            conn = get_db_connection()
-            cursor = conn.cursor()
-            cursor.execute(
-                "INSERT INTO crawl_history (user_id, movie_url, movie_name, num_pages) VALUES (%s, %s, %s, %s)",
-                (session['user_id'], movie_url, "爬取中...", num_pages)
-            )
-            conn.commit()
-            conn.close()
-        except Error as e:
-            logger.error(f"保存爬取历史错误: {e}")
-
-        # 重置电影名称
-        current_movie_name = ""
-
-        run_crawler(movie_url, num_pages)
-        return redirect(url_for('results'))
-
-    return render_template('index.html', username=session.get('username', ''))
-
-
-# 更新后的results路由，需要登录
-@app.route('/results')
-@login_required
-def results():
-    global current_movie_name
-    timestamp = int(time.time())  # 生成时间戳防止缓存
-    return render_template('results.html', timestamp=timestamp, movie_name=current_movie_name)
-
-
-# 获取当前工作目录
 current_dir = os.getcwd()
 logger.info(f"当前工作目录: {current_dir}")
 
-# 构建字体文件的绝对路径
 font_path = os.path.join(current_dir, 'static', 'simhei.ttf')
 logger.info(f"字体文件路径: {font_path}")
 
-# 检查字体文件是否存在
 if os.path.exists(font_path):
     try:
         prop = fm.FontProperties(fname=font_path)
         fm.fontManager.addfont(font_path)
-        plt.rcParams['font.sans-serif'] = ['SimHei']  # 设置默认字体为SimHei
-        plt.rcParams['axes.unicode_minus'] = False  # 解决负号显示问题
+        plt.rcParams['font.sans-serif'] = ['SimHei']
+        plt.rcParams['axes.unicode_minus'] = False
         logger.info("字体加载成功")
     except Exception as e:
         logger.error(f"字体加载失败: {e}")
 else:
     logger.error(f"字体文件 {font_path} 未找到，请检查文件路径。")
-
 
 def load_stop_words(stop_words_file):
     """加载自定义停用词库"""
@@ -338,36 +174,28 @@ def load_stop_words(stop_words_file):
         logger.error(f"加载停用词库时发生错误: {e}")
         return set()
 
-
 def tokenize_and_remove_stopwords(text, stop_words):
     """分词并去除停用词"""
     try:
         words = jieba.lcut(text)
-        filtered_words = [word for word in words if word not in stop_words and len(word) > 1]  # 去除单个字符的词
+        filtered_words = [word for word in words if word not in stop_words and len(word) > 1]
         return ' '.join(filtered_words)
     except Exception as e:
         logger.error(f"分词错误: {e}")
         return text
 
-
 def clean_text(text):
     """清理文本数据"""
     try:
-        # 去除HTML标签
         text = re.sub(r'<[^>]+>', '', text)
-        # 去除特殊字符和标点符号
         text = re.sub(r'[^\w\s]', '', text)
-        # 去除多余空白字符
         text = re.sub(r'\s+', ' ', text).strip()
-        # 转换为小写
         text = text.lower()
-        # 去除数字
         text = re.sub(r'\d+', '', text)
         return text
     except Exception as e:
         logger.error(f"文本清理错误: {e}")
         return text
-
 
 def generate_wordcloud(text, output_filename='static/wordcloud.png'):
     """生成词云"""
@@ -395,17 +223,16 @@ def generate_wordcloud(text, output_filename='static/wordcloud.png'):
     except Exception as e:
         logger.error(f"生成词云失败: {e}")
 
-
 def analyze_sentiment(comment):
-    """分析评论的情感"""
+    """分析评论的情感，返回情感标签和情感分数"""
     try:
         s = SnowNLP(comment)
-        sentiment_score = s.sentiments
-        return '正面' if sentiment_score >= 0.5 else '负面'
+        emotional_score = s.sentiments
+        sentiment = '正面' if emotional_score >= 0.5 else '负面'
+        return sentiment, emotional_score
     except Exception as e:
         logger.error(f"情感分析失败: {e}")
-        return '中性'
-
+        return '中性', 0.5
 
 def plot_sentiment_distribution(df):
     """生成情感倾向分布图"""
@@ -417,7 +244,7 @@ def plot_sentiment_distribution(df):
         sentiment_counts = df['sentiment'].value_counts()
         labels = sentiment_counts.index.tolist()
         sizes = sentiment_counts.values.tolist()
-        colors = ['#66b3ff', '#ff9999', '#99ff99']  # 添加中性颜色
+        colors = ['#66b3ff', '#ff9999', '#99ff99']
 
         plt.figure(figsize=(8, 8))
         plt.pie(sizes, labels=labels, colors=colors, autopct='%1.1f%%', startangle=140)
@@ -431,7 +258,6 @@ def plot_sentiment_distribution(df):
     except Exception as e:
         logger.error(f"生成情感分布图失败: {e}")
 
-
 def plot_user_rating_distribution(df):
     """生成用户评分分布图"""
     try:
@@ -439,7 +265,6 @@ def plot_user_rating_distribution(df):
             logger.warning("数据为空或缺少评分列，无法生成用户评分分布图。")
             return
 
-        # 转换评分数据
         rating_map = {
             '力荐': 5,
             '推荐': 4,
@@ -450,8 +275,6 @@ def plot_user_rating_distribution(df):
 
         df['rating_value'] = df['user_score'].map(rating_map).fillna(0)
         rating_counts = df['rating_value'].value_counts().sort_index()
-
-        # 只保留有效评分
         rating_counts = rating_counts[rating_counts.index > 0]
 
         if rating_counts.empty:
@@ -476,23 +299,8 @@ def plot_user_rating_distribution(df):
     except Exception as e:
         logger.error(f"生成评分分布图失败: {e}")
 
-
-def create_database_connection(host_name, user_name, user_password, db_name=None):
-    try:
-        connection = mysql.connector.connect(
-            host=host_name,
-            user=user_name,
-            passwd=user_password,
-            database=db_name
-        )
-        logger.info(f"成功连接到数据库: {db_name}")
-        return connection
-    except Error as err:
-        logger.error(f"数据库连接错误: {err}")
-        return None
-
-
 def create_database(connection, query):
+    """创建数据库"""
     cursor = connection.cursor()
     try:
         cursor.execute(query)
@@ -500,8 +308,8 @@ def create_database(connection, query):
     except Error as err:
         logger.error(f"创建数据库错误: {err}")
 
-
 def execute_query(connection, query):
+    """执行SQL查询"""
     cursor = connection.cursor()
     try:
         cursor.execute(query)
@@ -510,26 +318,18 @@ def execute_query(connection, query):
     except Error as err:
         logger.error(f"查询执行错误: {err}")
 
-
 def insert_data(connection, table_name, data):
+    """批量插入数据到数据库"""
     if not data:
         logger.warning("数据为空，无需插入数据库")
         return
 
     try:
         cursor = connection.cursor()
-        # 获取列名
         columns = ', '.join(data[0].keys())
-        # 创建占位符
         placeholders = ', '.join(['%s'] * len(data[0]))
-
-        # 创建插入语句
         insert_query = f"INSERT INTO {table_name} ({columns}) VALUES ({placeholders})"
-
-        # 准备数据
         values = [tuple(row.values()) for row in data]
-
-        # 执行插入
         cursor.executemany(insert_query, values)
         connection.commit()
         logger.info(f"成功插入 {len(data)} 条数据到 {table_name}")
@@ -538,9 +338,8 @@ def insert_data(connection, table_name, data):
         if data:
             logger.error(f"错误数据示例: {data[0]}")
 
-
 def create_movie_table(connection, movie_name):
-    # 清理表名中的特殊字符
+    """创建电影评论表"""
     safe_movie_name = re.sub(r'[^\w\s]', '', movie_name).replace(' ', '_')[:50]
     table_name = f"reviews_{safe_movie_name}"
 
@@ -563,148 +362,162 @@ def create_movie_table(connection, movie_name):
     logger.info(f"创建表: {table_name}")
     return table_name
 
+def save_to_database(df, movie_name):
+    """保存数据到数据库"""
+    connection = get_db_connection(BACKUP_DB_CONFIG)
+    if not connection:
+        connection = create_backup_db_connection()
+        if not connection:
+            return
 
-def main(movie_url, num_pages):
-    global current_movie_name
-    logger.info(f"开始爬取: {movie_url} (页数: {num_pages})")
-
-    # 加载自定义停用词库
-    stop_words = load_stop_words('STOP_WORDS.txt')
-
-    # 打开浏览器
     try:
-        tab = ChromiumPage()
-        tab.get(movie_url)
-        tab.wait(2)
-        logger.info("页面加载完成")
+        create_db_query = f"CREATE DATABASE IF NOT EXISTS {BACKUP_DB_CONFIG['database']}"
+        create_database(connection, create_db_query)
+        
+        connection.close()
+        connection = get_db_connection(BACKUP_DB_CONFIG)
+        if not connection:
+            return
+
+        table_name = create_movie_table(connection, movie_name)
+        data_to_insert = df.to_dict('records')
+        insert_data(connection, table_name, data_to_insert)
+    finally:
+        try:
+            if connection.is_connected():
+                connection.close()
+        except:
+            pass
+
+def create_backup_db_connection():
+    """创建备用数据库连接（不指定数据库名）"""
+    try:
+        config = BACKUP_DB_CONFIG.copy()
+        config.pop('database', None)
+        conn = mysql.connector.connect(**config)
+        return conn
+    except Error as e:
+        logger.error(f"创建备用数据库连接错误: {e}")
+        return None
+
+def plot_comment_time_trend(df):
+    """生成评论时间趋势图"""
+    try:
+        if df.empty or 'comment_time' not in df.columns:
+            logger.warning("数据为空或缺少评论时间列，无法生成评论时间趋势图。")
+            return
+
+        df['date'] = pd.to_datetime(df['comment_time'].str.extract(r'(\d{4}-\d{2}-\d{2})')[0])
+        df['month'] = df['date'].dt.to_period('M')
+        monthly_counts = df.groupby('month').size()
+
+        if monthly_counts.empty:
+            logger.warning("没有有效的评论时间数据")
+            return
+
+        plt.figure(figsize=(12, 6))
+        monthly_counts.plot(kind='line', marker='o', color='#1f77b4', linewidth=2)
+        plt.title('评论时间趋势')
+        plt.xlabel('时间')
+        plt.ylabel('评论数量')
+        plt.grid(True, linestyle='--', alpha=0.7)
+        plt.tight_layout()
+
+        output_path = os.path.join(current_dir, 'static/评论时间趋势图.png')
+        plt.savefig(output_path, dpi=150)
+        plt.close()
+        logger.info(f"评论时间趋势图已保存至 {output_path}")
     except Exception as e:
-        logger.error(f"浏览器初始化失败: {e}")
-        return
+        logger.error(f"生成评论时间趋势图失败: {e}")
 
-    # 获取电影信息
+def plot_emotional_score_distribution(df):
+    """生成情感评分分布直方图"""
     try:
-        movie_name = tab.ele('x://*[@id="content"]/h1/span[1]').text
-        movie_year = tab.ele('x://*[@id="content"]/h1/span[2]').text
-        logger.info(f'电影名称: {movie_name} ({movie_year})')
-        current_movie_name = f"{movie_name} ({movie_year})"
+        if df.empty or 'emotional_score' not in df.columns:
+            logger.warning("数据为空或缺少情感评分列，无法生成情感评分分布图。")
+            return
+
+        plt.figure(figsize=(10, 6))
+        plt.hist(df['emotional_score'], bins=20, color='#66b3ff', edgecolor='black', alpha=0.7)
+        plt.title('情感评分分布')
+        plt.xlabel('情感评分 (0-1)')
+        plt.ylabel('评论数量')
+        plt.grid(axis='y', linestyle='--', alpha=0.7)
+        plt.tight_layout()
+
+        output_path = os.path.join(current_dir, 'static/情感评分分布直方图.png')
+        plt.savefig(output_path, dpi=150)
+        plt.close()
+        logger.info(f"情感评分分布直方图已保存至 {output_path}")
     except Exception as e:
-        logger.error(f"获取电影信息失败: {e}")
-        movie_name = "未知电影"
-        movie_year = "未知年份"
-        current_movie_name = "未知电影"
+        logger.error(f"生成情感评分分布图失败: {e}")
 
+def plot_word_frequency_bar(text):
+    """生成词频条形图"""
     try:
-        movie_score = tab.ele('x://*[@id="interest_sectl"]/div[1]/div[2]/strong').text
-        logger.info(f'豆瓣评分: {movie_score}')
+        if not text.strip():
+            logger.warning("文本内容为空，无法生成词频条形图。")
+            return
+
+        words = jieba.lcut(text)
+        word_counts = Counter(words)
+        filtered_counts = {word: count for word, count in word_counts.items()
+                           if len(word) > 1 and not word.isdigit()}
+        top_words = sorted(filtered_counts.items(), key=lambda x: x[1], reverse=True)[:20]
+
+        if not top_words:
+            logger.warning("没有足够的高频词生成词频图")
+            return
+
+        words, counts = zip(*top_words)
+
+        plt.figure(figsize=(12, 8))
+        plt.barh(words, counts, color='#ff9999')
+        plt.title('高频词TOP20')
+        plt.xlabel('出现次数')
+        plt.ylabel('词语')
+        plt.gca().invert_yaxis()
+        plt.grid(axis='x', linestyle='--', alpha=0.7)
+        plt.tight_layout()
+
+        output_path = os.path.join(current_dir, 'static/高频词TOP20条形图.png')
+        plt.savefig(output_path, dpi=150, bbox_inches='tight')
+        plt.close()
+        logger.info(f"高频词TOP20条形图已保存至 {output_path}")
     except Exception as e:
-        logger.error(f"获取豆瓣评分失败: {e}")
-        movie_score = "N/A"
+        logger.error(f"生成词频条形图失败: {e}")
 
-    try:
-        evaluators_count = tab.ele('x://*[@id="interest_sectl"]/div[1]/div[2]/div/div[2]/a/span').text
-        logger.info(f'评价人数: {evaluators_count}')
-    except Exception as e:
-        logger.error(f"获取评价人数失败: {e}")
-        evaluators_count = "N/A"
+def generate_visualizations(df, all_comments):
+    """生成所有可视化图表"""
+    generate_wordcloud(all_comments, 'static/wordcloud.png')
+    plot_sentiment_distribution(df)
+    plot_user_rating_distribution(df)
+    plot_comment_time_trend(df)
+    plot_emotional_score_distribution(df)
+    plot_word_frequency_bar(all_comments)
 
-    # 获取电影ID
-    try:
-        url_ShortReview = tab.ele('x://*[@id="hot-comments"]/a').attr('href')
-        parts = url_ShortReview.split('/')
-        subject_index = parts.index('subject') if 'subject' in parts else -1
-
-        if subject_index != -1 and len(parts) > subject_index + 1:
-            movie_id = parts[subject_index + 1].split('?')[0].split('/')[0]
-            logger.info(f"提取的电影ID: {movie_id}")
-        else:
-            logger.error("未找到有效的电影ID")
-            movie_id = None
-    except Exception as e:
-        logger.error(f"获取短评链接失败: {e}")
-        movie_id = None
-
-    comments_list = []
-    all_comments = ''
-
-    if movie_id:
-        for i in range(num_pages):
-            try:
-                start = i * 20
-                page_url = f'https://movie.douban.com/subject/{movie_id}/comments?start={start}&limit=20&status=P&sort=new_score'
-                logger.info(f"爬取页面: {page_url}")
-
-                tab.get(page_url)
-                tab.wait(2)
-
-                comments = tab.eles('@class=comment')
-                logger.info(f"找到 {len(comments)} 条评论")
-
-                for tag_div in comments:
-                    comment_data = process_comment(tag_div, stop_words, movie_name, movie_year, movie_score,
-                                                   evaluators_count)
-                    if comment_data:
-                        comments_list.append(comment_data)
-                        all_comments += comment_data['comment_content'] + ' '
-            except Exception as e:
-                logger.error(f"处理第 {i + 1} 页时出错: {e}")
-                continue
-
-    # 关闭浏览器
-    try:
-        tab.quit()
-        logger.info("浏览器已关闭")
-    except:
-        pass
-
-    # 处理爬取结果
-    if comments_list:
-        df = pd.DataFrame(comments_list)
-        csv_path = os.path.join(current_dir, '豆瓣短评.csv')
-        df.to_csv(csv_path, index=False, encoding='utf-8-sig')
-        logger.info(f'数据保存成功: {csv_path}')
-
-        # 存储到数据库
-        save_to_database(df, movie_name)
-
-        # 生成可视化图表
-        generate_visualizations(df, all_comments)
-    else:
-        logger.warning("未抓取到任何评论数据")
-
-    logger.info("爬取完成")
 
 
 def process_comment(tag_div, stop_words, movie_name, movie_year, movie_score, evaluators_count):
+    """处理单条评论"""
     try:
-        # 获取评论内容
         comment_content = tag_div.ele('@class=comment-content').text
         logger.debug(f"评论内容: {comment_content[:30]}...")
 
-        # 获取用户评分
         try:
             user_rating = tag_div.ele('@class^=allstar', timeout=1).attr('title')
         except:
             user_rating = '未评'
 
-        # 获取评论时间
         try:
             comment_time = tag_div.ele('@class=comment-time', timeout=1).text
         except:
             comment_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-        # 清理和分词
         cleaned_comments = clean_text(comment_content)
         tokenized_comments = tokenize_and_remove_stopwords(cleaned_comments, stop_words)
-
-        # 情感分析
-        sentiment = analyze_sentiment(tokenized_comments)
-
-        # 情感评分（使用SnowNLP）
-        try:
-            s = SnowNLP(tokenized_comments)
-            emotional_score = s.sentiments
-        except:
-            emotional_score = 0.5
+        
+        sentiment, emotional_score = analyze_sentiment(tokenized_comments)
 
         return {
             'movie_name': movie_name,
@@ -721,217 +534,293 @@ def process_comment(tag_div, stop_words, movie_name, movie_year, movie_score, ev
         logger.error(f"处理评论失败: {e}")
         return None
 
+def main(movie_url, num_pages):
+    """主爬虫函数"""
+    logger.info(f"开始爬取: {movie_url} (页数: {num_pages})")
 
-def save_to_database(df, movie_name):
-    # 数据库配置
-    db_host = "localhost"
-    db_user = "root"
-    db_password = "123456"
-    db_name = "douban_reviews"
+    stop_words = load_stop_words('STOP_WORDS.txt')
+    tab = None
 
-    # 创建数据库连接
-    connection = create_database_connection(db_host, db_user, db_password)
-    if not connection:
-        return
+    try:
+        tab = ChromiumPage()
+        tab.get(movie_url)
+        tab.wait(2)
+        logger.info("页面加载完成")
 
-    # 创建数据库（如果不存在）
-    create_db_query = f"CREATE DATABASE IF NOT EXISTS {db_name}"
-    create_database(connection, create_db_query)
+        try:
+            movie_name = tab.ele('x://*[@id="content"]/h1/span[1]').text
+            movie_year = tab.ele('x://*[@id="content"]/h1/span[2]').text
+            logger.info(f'电影名称: {movie_name} ({movie_year})')
+            thread_local.current_movie_name = f"{movie_name} ({movie_year})"
+        except Exception as e:
+            logger.error(f"获取电影信息失败: {e}")
+            movie_name = "未知电影"
+            movie_year = "未知年份"
+            thread_local.current_movie_name = "未知电影"
 
-    # 重新连接到新数据库
-    connection = create_database_connection(db_host, db_user, db_password, db_name)
-    if not connection:
-        return
+        try:
+            movie_score = tab.ele('x://*[@id="interest_sectl"]/div[1]/div[2]/strong').text
+            logger.info(f'豆瓣评分: {movie_score}')
+        except Exception as e:
+            logger.error(f"获取豆瓣评分失败: {e}")
+            movie_score = "N/A"
 
-    # 创建表
-    table_name = create_movie_table(connection, movie_name)
+        try:
+            evaluators_count = tab.ele('x://*[@id="interest_sectl"]/div[1]/div[2]/div/div[2]/a/span').text
+            logger.info(f'评价人数: {evaluators_count}')
+        except Exception as e:
+            logger.error(f"获取评价人数失败: {e}")
+            evaluators_count = "N/A"
 
-    # 插入数据 - 修复部分
-    # 将DataFrame转换为字典列表
-    data_to_insert = df.to_dict('records')
-    insert_data(connection, table_name, data_to_insert)
+        movie_id = None
+        try:
+            url_ShortReview = tab.ele('x://*[@id="hot-comments"]/a').attr('href')
+            parts = url_ShortReview.split('/')
+            subject_index = parts.index('subject') if 'subject' in parts else -1
 
-    # 关闭连接
-    connection.close()
+            if subject_index != -1 and len(parts) > subject_index + 1:
+                movie_id = parts[subject_index + 1].split('?')[0].split('/')[0]
+                logger.info(f"提取的电影ID: {movie_id}")
+            else:
+                logger.error("未找到有效的电影ID")
+        except Exception as e:
+            logger.error(f"获取短评链接失败: {e}")
 
+        comments_list = []
+        all_comments = ''
 
-def generate_visualizations(df, all_comments):
-    # 生成词云
-    generate_wordcloud(all_comments, 'static/wordcloud.png')
+        if movie_id:
+            for i in range(num_pages):
+                try:
+                    start = i * 20
+                    page_url = f'https://movie.douban.com/subject/{movie_id}/comments?start={start}&limit=20&status=P&sort=new_score'
+                    logger.info(f"爬取页面: {page_url}")
 
-    # 生成情感分布图
-    plot_sentiment_distribution(df)
+                    tab.get(page_url)
+                    tab.wait(2)
 
-    # 生成评分分布图
-    plot_user_rating_distribution(df)
+                    comments = tab.eles('@class=comment')
+                    logger.info(f"找到 {len(comments)} 条评论")
 
-    # 生成评论时间趋势图
-    plot_comment_time_trend(df)
+                    for tag_div in comments:
+                        comment_data = process_comment(tag_div, stop_words, movie_name, movie_year, movie_score,
+                                                       evaluators_count)
+                        if comment_data:
+                            comments_list.append(comment_data)
+                            all_comments += comment_data['comment_content'] + ' '
+                except Exception as e:
+                    logger.error(f"处理第 {i + 1} 页时出错: {e}")
+                    continue
 
-    # 生成情感评分分布直方图
-    plot_emotional_score_distribution(df)
+        if comments_list:
+            df = pd.DataFrame(comments_list)
+            csv_path = os.path.join(current_dir, '豆瓣短评.csv')
+            df.to_csv(csv_path, index=False, encoding='utf-8-sig')
+            logger.info(f'数据保存成功: {csv_path}')
 
-    # 生成词频条形图
-    plot_word_frequency_bar(all_comments)
+            save_to_database(df, movie_name)
+            generate_visualizations(df, all_comments)
+        else:
+            logger.warning("未抓取到任何评论数据")
 
+    except Exception as e:
+        logger.error(f"爬虫主流程错误: {e}")
+    finally:
+        if tab:
+            try:
+                tab.quit()
+                logger.info("浏览器已关闭")
+            except Exception as e:
+                logger.error(f"关闭浏览器失败: {e}")
+
+    logger.info("爬取完成")
 
 def run_crawler(movie_url, num_pages):
-    thread = threading.Thread(target=lambda: main(movie_url, num_pages))
+    """在新线程中运行爬虫"""
+    def crawler_thread():
+        try:
+            main(movie_url, num_pages)
+        except Exception as e:
+            logger.error(f"爬虫线程异常: {e}")
+    
+    thread = threading.Thread(target=crawler_thread)
+    thread.daemon = True
     thread.start()
     logger.info(f"启动爬虫线程: {movie_url}")
 
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    """用户注册"""
+    if request.method == 'POST':
+        username = request.form['username']
+        email = request.form['email']
+        password = request.form['password']
+        confirm_password = request.form['confirm_password']
+
+        if not username or not email or not password:
+            flash('所有字段都必须填写', 'danger')
+            return render_template('register.html')
+
+        if password != confirm_password:
+            flash('两次输入的密码不一致', 'danger')
+            return render_template('register.html')
+
+        if len(password) < 8:
+            flash('密码长度至少需要8个字符', 'danger')
+            return render_template('register.html')
+
+        if not re.match(r'^[\w]{3,20}$', username):
+            flash('用户名只能包含字母、数字和下划线，长度3-20个字符', 'danger')
+            return render_template('register.html')
+
+        conn = None
+        try:
+            conn = get_db_connection()
+            if conn is None:
+                flash('数据库连接失败', 'danger')
+                return render_template('register.html')
+
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+            existing_user = cursor.fetchone()
+
+            if existing_user:
+                flash('用户名已存在，请选择其他用户名', 'danger')
+                return render_template('register.html')
+
+            cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
+            existing_email = cursor.fetchone()
+
+            if existing_email:
+                flash('邮箱已被注册，请使用其他邮箱', 'danger')
+                return render_template('register.html')
+
+            password_hash = generate_password_hash(password)
+            cursor.execute(
+                "INSERT INTO users (username, email, password_hash) VALUES (%s, %s, %s)",
+                (username, email, password_hash)
+            )
+            conn.commit()
+
+            flash('注册成功！请登录', 'success')
+            return redirect(url_for('login'))
+        except Error as e:
+            logger.error(f"注册错误: {e}")
+            flash('注册失败，请稍后重试', 'danger')
+            return render_template('register.html')
+        finally:
+            try:
+                if conn and conn.is_connected():
+                    cursor.close()
+                    conn.close()
+            except:
+                pass
+
+    return render_template('register.html')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    """用户登录"""
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        remember = 'remember' in request.form
+
+        conn = None
+        try:
+            conn = get_db_connection()
+            if conn is None:
+                flash('数据库连接失败', 'danger')
+                return render_template('login.html')
+
+            cursor = conn.cursor(dictionary=True)
+            cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+            user = cursor.fetchone()
+
+            if user and check_password_hash(user['password_hash'], password):
+                session['user_id'] = user['id']
+                session['username'] = user['username']
+
+                cursor.execute("UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = %s", (user['id'],))
+                conn.commit()
+
+                flash('登录成功！', 'success')
+                return redirect(url_for('index'))
+            else:
+                flash('用户名或密码错误', 'danger')
+        except Error as e:
+            logger.error(f"登录错误: {e}")
+            flash('登录失败，请稍后重试', 'danger')
+        finally:
+            try:
+                if conn and conn.is_connected():
+                    cursor.close()
+                    conn.close()
+            except:
+                pass
+
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    """用户注销"""
+    session.pop('user_id', None)
+    session.pop('username', None)
+    flash('您已成功注销', 'success')
+    return redirect(url_for('login'))
+
+@app.route('/', methods=['GET', 'POST'])
+@login_required
+def index():
+    """首页"""
+    if request.method == 'POST':
+        movie_url = request.form.get('movie_url')
+        num_pages_str = request.form.get('num_pages')
+
+        if not movie_url:
+            return render_template('index.html', error="请输入电影网址")
+
+        try:
+            num_pages = int(num_pages_str)
+            if num_pages <= 0:
+                raise ValueError("页数必须是正整数")
+            if num_pages > 50:
+                num_pages = 50
+        except ValueError:
+            return render_template('index.html', error="请输入有效的页数")
+
+        try:
+            conn = get_db_connection()
+            if conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    "INSERT INTO crawl_history (user_id, movie_url, movie_name, num_pages) VALUES (%s, %s, %s, %s)",
+                    (session['user_id'], movie_url, "爬取中...", num_pages)
+                )
+                conn.commit()
+                conn.close()
+        except Error as e:
+            logger.error(f"保存爬取历史错误: {e}")
+
+        run_crawler(movie_url, num_pages)
+        return redirect(url_for('results'))
+
+    return render_template('index.html', username=session.get('username', ''))
+
+@app.route('/results')
+@login_required
+def results():
+    """结果页面"""
+    movie_name = getattr(thread_local, 'current_movie_name', '')
+    timestamp = int(time.time())
+    return render_template('results.html', timestamp=timestamp, movie_name=movie_name)
 
 @app.route('/static/<path:filename>')
 def static_files(filename):
+    """静态文件服务"""
     return send_from_directory('static', filename)
 
-
-# 百度API相关
-def get_baidu_token():
-    url_token = "https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=ZllqfGQrCtufKKEVwKZl7qhV&client_secret=gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX"
-    headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
-
-    try:
-        response = requests.post(url_token, headers=headers)
-        response.raise_for_status()
-        token_data = response.json()
-        return token_data.get('access_token', '')
-    except Exception as e:
-        logger.error(f"获取百度API token失败: {e}")
-        return ''
-
-
-def text_mark(text, mytoken):
-    """使用百度API进行情感分析"""
-    if not mytoken:
-        logger.warning("百度API token无效")
-        return 0.5
-
-    url = 'https://aip.baidubce.com/rpc/2.0/nlp/v1/sentiment_classify?charset=UTF-8&access_token=' + mytoken
-    payload = json.dumps({"text": text})
-
-    try:
-        response = requests.post(url, data=payload, headers={'Content-Type': 'application/json'})
-        response.raise_for_status()
-        result = response.json()
-
-        if 'items' in result and result['items']:
-            return result['items'][0]['positive_prob']
-        else:
-            logger.warning(f"情感分析API返回异常: {result}")
-            return 0.5
-    except Exception as e:
-        logger.error(f"情感分析API请求失败: {e}")
-        return 0.5
-
-
-def plot_comment_time_trend(df):
-    """生成评论时间趋势图"""
-    try:
-        if df.empty or 'comment_time' not in df.columns:
-            logger.warning("数据为空或缺少评论时间列，无法生成评论时间趋势图。")
-            return
-
-        # 转换日期格式并提取月份
-        df['date'] = pd.to_datetime(df['comment_time'].str.extract(r'(\d{4}-\d{2}-\d{2})')[0])
-        df['month'] = df['date'].dt.to_period('M')
-
-        # 按月统计评论数量
-        monthly_counts = df.groupby('month').size()
-
-        if monthly_counts.empty:
-            logger.warning("没有有效的评论时间数据")
-            return
-
-        # 绘制折线图
-        plt.figure(figsize=(12, 6))
-        monthly_counts.plot(kind='line', marker='o', color='#1f77b4', linewidth=2)
-        plt.title('评论时间趋势')
-        plt.xlabel('时间')
-        plt.ylabel('评论数量')
-        plt.grid(True, linestyle='--', alpha=0.7)
-        plt.tight_layout()
-
-        output_path = os.path.join(current_dir, 'static/评论时间趋势图.png')
-        plt.savefig(output_path, dpi=150)
-        plt.close()
-        logger.info(f"评论时间趋势图已保存至 {output_path}")
-    except Exception as e:
-        logger.error(f"生成评论时间趋势图失败: {e}")
-
-
-def plot_emotional_score_distribution(df):
-    """生成情感评分分布直方图"""
-    try:
-        if df.empty or 'emotional_score' not in df.columns:
-            logger.warning("数据为空或缺少情感评分列，无法生成情感评分分布图。")
-            return
-
-        # 绘制直方图
-        plt.figure(figsize=(10, 6))
-        plt.hist(df['emotional_score'], bins=20, color='#66b3ff', edgecolor='black', alpha=0.7)
-        plt.title('情感评分分布')
-        plt.xlabel('情感评分 (0-1)')
-        plt.ylabel('评论数量')
-        plt.grid(axis='y', linestyle='--', alpha=0.7)
-        plt.tight_layout()
-
-        output_path = os.path.join(current_dir, 'static/情感评分分布直方图.png')
-        plt.savefig(output_path, dpi=150)
-        plt.close()
-        logger.info(f"情感评分分布直方图已保存至 {output_path}")
-    except Exception as e:
-        logger.error(f"生成情感评分分布图失败: {e}")
-
-
-def plot_word_frequency_bar(text):
-    """生成词频条形图"""
-    try:
-        if not text.strip():
-            logger.warning("文本内容为空，无法生成词频条形图。")
-            return
-
-        # 分词并统计词频
-        words = jieba.lcut(text)
-        word_counts = Counter(words)
-
-        # 过滤停用词和单个字符
-        filtered_counts = {word: count for word, count in word_counts.items()
-                           if len(word) > 1 and not word.isdigit()}
-
-        # 取前20个高频词
-        top_words = sorted(filtered_counts.items(), key=lambda x: x[1], reverse=True)[:20]
-
-        if not top_words:
-            logger.warning("没有足够的高频词生成词频图")
-            return
-
-        words, counts = zip(*top_words)
-
-        # 绘制条形图
-        plt.figure(figsize=(12, 8))
-        plt.barh(words, counts, color='#ff9999')
-        plt.title('高频词TOP20')
-        plt.xlabel('出现次数')
-        plt.ylabel('词语')
-        plt.gca().invert_yaxis()  # 反转Y轴使最高频词在顶部
-        plt.grid(axis='x', linestyle='--', alpha=0.7)
-        plt.tight_layout()
-
-        output_path = os.path.join(current_dir, 'static/高频词TOP20条形图.png')
-        plt.savefig(output_path, dpi=150, bbox_inches='tight')
-        plt.close()
-        logger.info(f"高频词TOP20条形图已保存至 {output_path}")
-    except Exception as e:
-        logger.error(f"生成词频条形图失败: {e}")
-
-
 if __name__ == '__main__':
-    # 初始化数据库
     init_database()
-
-    # 获取百度API token
     mytoken = get_baidu_token()
-
-    # 启动应用
     app.run(debug=True, port=5000, threaded=True)

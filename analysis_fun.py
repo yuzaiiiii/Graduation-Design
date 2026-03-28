@@ -1,40 +1,77 @@
 import json
-import  requests
-from numpy.f2py.crackfortran import myeval
+import requests
+import logging
 
-url_token = "https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=ZllqfGQrCtufKKEVwKZl7qhV&client_secret=gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX"
+logger = logging.getLogger(__name__)
 
-# 函数传参，固定值
-payload = ""
-headers = {
+BAIDU_API_CONFIG = {
+    'client_id': 'ZllqfGQrCtufKKEVwKZl7qhV',
+    'client_secret': 'gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX',
+    'token_url': 'https://aip.baidubce.com/oauth/2.0/token',
+    'api_url': 'https://aip.baidubce.com/rpc/2.0/nlp/v1/sentiment_classify'
+}
+
+HEADERS = {
     'Content-Type': 'application/json',
     'Accept': 'application/json'
 }
 
-response = requests.request("POST", url_token, headers=headers, data=payload)
 
-mytoken = response.json()["access_token"]
+def get_baidu_token():
+    """
+    获取百度API的访问token
+    
+    Returns:
+        str: 访问token，如果失败返回空字符串
+    """
+    try:
+        url = f"{BAIDU_API_CONFIG['token_url']}?grant_type=client_credentials&client_id={BAIDU_API_CONFIG['client_id']}&client_secret={BAIDU_API_CONFIG['client_secret']}"
+        response = requests.post(url, headers=HEADERS, timeout=10)
+        response.raise_for_status()
+        token_data = response.json()
+        return token_data.get('access_token', '')
+    except Exception as e:
+        logger.error(f"获取百度API token失败: {e}")
+        return ''
 
 
+def text_mark(text, token):
+    """
+    使用百度API进行情感分析
+    
+    Args:
+        text (str): 待分析的文本
+        token (str): 百度API访问token
+    
+    Returns:
+        float: 正面情感概率（0-1），失败返回0.5
+    """
+    if not token:
+        logger.warning("百度API token无效")
+        return 0.5
+    
+    try:
+        content_txt = json.dumps({"text": text})
+        url = f"{BAIDU_API_CONFIG['api_url']}?charset=UTF-8&access_token={token}"
+        
+        response = requests.post(url, headers=HEADERS, data=content_txt, timeout=10)
+        response.raise_for_status()
+        results = response.json()
+        
+        if 'items' in results and results['items']:
+            positive_prob = results['items'][0]['positive_prob']
+            return positive_prob
+        else:
+            logger.warning(f"情感分析API返回异常: {results}")
+            return 0.5
+    except Exception as e:
+        logger.error(f"情感分析API请求失败: {e}")
+        return 0.5
 
-def text_mark(str, mytoken):
 
-    #函数输入文本的json格式，用于接收文本。并转化为json
-    content_txt = json.dumps({
-        "text": str
-    })
-
-    #根据官网获取的api接口地址，拼接对应参数
-    url1 = 'https://aip.baidubce.com/rpc/2.0/nlp/v1/sentiment_classify'
-    myurl = url1 + '?charset=UTF-8&access_token=' + mytoken
-
-    #发起请求，提取关键信息
-    results = requests.post(myurl, headers=headers, data=content_txt).json()
-    positive_prob = results['items'][0]['positive_prob']
-    input_text = results['text']
-
-    # 输出文本和可视化呈现
-    print(positive_prob)
-    return positive_prob
-text_mark("你好",mytoken)
+if __name__ == "__main__":
+    token = get_baidu_token()
+    if token:
+        result = text_mark("你好", token)
+        print(f"情感分析结果: {result}")
 
