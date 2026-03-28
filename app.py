@@ -21,9 +21,17 @@ import time
 import logging
 from logging.handlers import RotatingFileHandler
 from collections import Counter
+from dotenv import load_dotenv
+from flask_wtf.csrf import CSRFProtect
+
+# 加载环境变量
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'  # 请替换为强密钥
+app.secret_key = os.getenv('SECRET_KEY', 'your_secret_key_here')  # 从环境变量读取，默认为备用值
+
+# 启用CSRF保护
+csrf = CSRFProtect(app)
 
 # 全局变量存储电影名称
 current_movie_name = ""
@@ -70,10 +78,10 @@ logger = setup_logging()
 
 # 数据库配置
 DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': '123456',
-    'database': 'movie_crawler_db'
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', '123456'),
+    'database': os.getenv('DB_NAME', 'movie_crawler_db')
 }
 
 
@@ -151,6 +159,20 @@ def register():
 
         if len(password) < 8:
             flash('密码长度至少需要8个字符', 'danger')
+            return render_template('register.html')
+            
+        # 增强密码复杂度检查
+        if not re.search(r'[A-Z]', password):
+            flash('密码必须包含至少一个大写字母', 'danger')
+            return render_template('register.html')
+        if not re.search(r'[a-z]', password):
+            flash('密码必须包含至少一个小写字母', 'danger')
+            return render_template('register.html')
+        if not re.search(r'[0-9]', password):
+            flash('密码必须包含至少一个数字', 'danger')
+            return render_template('register.html')
+        if not re.search(r'[!@#$%^&*(),.?":{}|<>]', password):
+            flash('密码必须包含至少一个特殊字符', 'danger')
             return render_template('register.html')
 
         if not re.match(r'^[\w]{3,20}$', username):
