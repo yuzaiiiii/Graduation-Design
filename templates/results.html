@@ -253,16 +253,8 @@
                     <i class="fas fa-smile"></i>情感分布
                 </button>
 
-                <button type="button" class="btn-result" onclick="showImage('rating')">
-                    <i class="fas fa-star"></i>评分分布
-                </button>
-
                 <button type="button" class="btn-result" onclick="showImage('time')">
                     <i class="fas fa-clock"></i>时间趋势
-                </button>
-
-                <button type="button" class="btn-result" onclick="showImage('emotional')">
-                    <i class="fas fa-heart"></i>情感评分
                 </button>
 
                 <button type="button" class="btn-result" onclick="showImage('wordfreq')">
@@ -277,18 +269,11 @@
                      class="result-img" alt="Word Cloud">
             </div>
 
-            <!-- Sentiment Distribution Pie Chart Image Container -->
+            <!-- Sentiment Distribution Bar Chart Image Container -->
             <div id="sentimentContainer" class="image-container">
                 <div class="result-title"><i class="fas fa-smile me-2"></i>情感倾向分布</div>
-                <img id="sentimentImage" src="{{ url_for('static_files', filename='情感倾向分布饼图.png') }}?t={{ timestamp }}"
-                     class="result-img" alt="Sentiment Distribution Pie Chart">
-            </div>
-
-            <!-- User Rating Distribution Bar Chart Image Container -->
-            <div id="ratingContainer" class="image-container">
-                <div class="result-title"><i class="fas fa-star me-2"></i>用户评分分布</div>
-                <img id="ratingImage" src="{{ url_for('static_files', filename='用户评分分布柱状图.png') }}?t={{ timestamp }}"
-                     class="result-img" alt="User Rating Distribution Bar Chart">
+                <img id="sentimentImage" src="{{ url_for('static_files', filename='情感倾向分布柱状图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Sentiment Distribution Bar Chart">
             </div>
 
             <!-- Comment Time Trend Chart Image Container -->
@@ -296,13 +281,6 @@
                 <div class="result-title"><i class="fas fa-clock me-2"></i>评论时间趋势</div>
                 <img id="timeImage" src="{{ url_for('static_files', filename='评论时间趋势图.png') }}?t={{ timestamp }}"
                      class="result-img" alt="Comment Time Trend Chart">
-            </div>
-
-            <!-- Emotional Score Distribution Image Container -->
-            <div id="emotionalContainer" class="image-container">
-                <div class="result-title"><i class="fas fa-heart me-2"></i>情感评分分布</div>
-                <img id="emotionalImage" src="{{ url_for('static_files', filename='情感评分分布直方图.png') }}?t={{ timestamp }}"
-                     class="result-img" alt="Emotional Score Distribution">
             </div>
 
             <!-- Word Frequency Chart Image Container -->
@@ -324,16 +302,8 @@
                 <div class="chart-card">
                     <div class="chart-header">情感分布</div>
                     <div class="chart-body">
-                        <img src="{{ url_for('static_files', filename='情感倾向分布饼图.png') }}?t={{ timestamp }}"
+                        <img src="{{ url_for('static_files', filename='情感倾向分布柱状图.png') }}?t={{ timestamp }}"
                              class="result-img" alt="Sentiment Distribution" onclick="showImage('sentiment')">
-                    </div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-header">评分分布</div>
-                    <div class="chart-body">
-                        <img src="{{ url_for('static_files', filename='用户评分分布柱状图.png') }}?t={{ timestamp }}"
-                             class="result-img" alt="Rating Distribution" onclick="showImage('rating')">
                     </div>
                 </div>
 
@@ -342,14 +312,6 @@
                     <div class="chart-body">
                         <img src="{{ url_for('static_files', filename='评论时间趋势图.png') }}?t={{ timestamp }}"
                              class="result-img" alt="Time Trend" onclick="showImage('time')">
-                    </div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-header">情感评分</div>
-                    <div class="chart-body">
-                        <img src="{{ url_for('static_files', filename='情感评分分布直方图.png') }}?t={{ timestamp }}"
-                             class="result-img" alt="Emotional Score" onclick="showImage('emotional')">
                     </div>
                 </div>
 
@@ -376,9 +338,7 @@
         // Hide all containers
         document.getElementById('wordcloudContainer').style.display = 'none';
         document.getElementById('sentimentContainer').style.display = 'none';
-        document.getElementById('ratingContainer').style.display = 'none';
         document.getElementById('timeContainer').style.display = 'none';
-        document.getElementById('emotionalContainer').style.display = 'none';
         document.getElementById('wordfreqContainer').style.display = 'none';
 
         // Show the selected image container
@@ -386,20 +346,19 @@
             document.getElementById('wordcloudContainer').style.display = 'block';
         } else if (imageType === 'sentiment') {
             document.getElementById('sentimentContainer').style.display = 'block';
-        } else if (imageType === 'rating') {
-            document.getElementById('ratingContainer').style.display = 'block';
         } else if (imageType === 'time') {
             document.getElementById('timeContainer').style.display = 'block';
-        } else if (imageType === 'emotional') {
-            document.getElementById('emotionalContainer').style.display = 'block';
         } else if (imageType === 'wordfreq') {
             document.getElementById('wordfreqContainer').style.display = 'block';
         }
 
         // Scroll to the image container
-        document.querySelector('.image-container[style*="display: block"]').scrollIntoView({
-            behavior: 'smooth'
-        });
+        var visibleContainer = document.querySelector('.image-container[style*="display: block"]');
+        if (visibleContainer) {
+            visibleContainer.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
     }
 
     // 添加时间戳参数防止缓存
