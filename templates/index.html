@@ -179,6 +179,7 @@
             </div>
 
             <form id="crawlerForm" action="/" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group">
                     <label for="url"><i class="fas fa-link me-2"></i>请输入电影网址：</label>
                     <input type="text" class="form-control" id="url" name="movie_url"
