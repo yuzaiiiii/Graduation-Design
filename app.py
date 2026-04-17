@@ -13,7 +13,9 @@ from mysql.connector import Error
 import threading
 import datetime
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory, session, flash
+from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import generate_password_hash, check_password_hash
+from dotenv import load_dotenv
 import json
 import requests
 import functools
@@ -22,8 +24,11 @@ import logging
 from logging.handlers import RotatingFileHandler
 from collections import Counter
 
+load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'  # 请替换为强密钥
+app.secret_key = os.getenv('FLASK_SECRET_KEY', 'default_fallback_secret_key_please_change')
+csrf = CSRFProtect(app)
 
 # 全局变量存储电影名称
 current_movie_name = ""
@@ -70,10 +75,10 @@ logger = setup_logging()
 
 # 数据库配置
 DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': '123456',
-    'database': 'movie_crawler_db'
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', ''),
+    'database': os.getenv('DB_NAME', 'movie_crawler_db')
 }
 
 
@@ -724,10 +729,10 @@ def process_comment(tag_div, stop_words, movie_name, movie_year, movie_score, ev
 
 def save_to_database(df, movie_name):
     # 数据库配置
-    db_host = "localhost"
-    db_user = "root"
-    db_password = "123456"
-    db_name = "douban_reviews"
+    db_host = os.getenv('DB_HOST', 'localhost')
+    db_user = os.getenv('DB_USER', 'root')
+    db_password = os.getenv('DB_PASSWORD', '')
+    db_name = os.getenv('DOUBAN_REVIEWS_DB_NAME', 'douban_reviews')
 
     # 创建数据库连接
     connection = create_database_connection(db_host, db_user, db_password)
@@ -788,7 +793,14 @@ def static_files(filename):
 
 # 百度API相关
 def get_baidu_token():
-    url_token = "https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=ZllqfGQrCtufKKEVwKZl7qhV&client_secret=gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX"
+    client_id = os.getenv('BAIDU_CLIENT_ID', '')
+    client_secret = os.getenv('BAIDU_CLIENT_SECRET', '')
+    
+    if not client_id or not client_secret:
+        logger.warning("百度API凭据未配置，跳过百度API情感分析")
+        return ''
+    
+    url_token = f"https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id={client_id}&client_secret={client_secret}"
     headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
 
     try:
