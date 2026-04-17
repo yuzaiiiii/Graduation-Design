@@ -432,6 +432,42 @@ def plot_sentiment_distribution(df):
         logger.error(f"生成情感分布图失败: {e}")
 
 
+def plot_sentiment_distribution_bar(df):
+    """生成情感倾向分布柱状图"""
+    try:
+        if df.empty or 'sentiment' not in df.columns:
+            logger.warning("数据为空或缺少情感列，无法生成情感倾向分布柱状图。")
+            return
+
+        sentiment_counts = df['sentiment'].value_counts()
+        categories = sentiment_counts.index.tolist()
+        counts = sentiment_counts.values.tolist()
+
+        colors = ['#66b3ff', '#ff9999', '#99ff99']
+
+        plt.figure(figsize=(10, 6))
+        bars = plt.bar(categories, counts, color=colors, edgecolor='black', alpha=0.7)
+        plt.xlabel('情感倾向')
+        plt.ylabel('评论数量')
+        plt.title('情感倾向分布')
+        plt.grid(axis='y', linestyle='--', alpha=0.7)
+
+        for bar in bars:
+            height = bar.get_height()
+            plt.text(bar.get_x() + bar.get_width()/2., height,
+                     f'{int(height)}',
+                     ha='center', va='bottom', fontsize=11)
+
+        plt.tight_layout()
+
+        output_path = os.path.join(current_dir, 'static/情感倾向分布柱状图.png')
+        plt.savefig(output_path, dpi=150)
+        plt.close()
+        logger.info(f"情感倾向分布柱状图已保存至 {output_path}")
+    except Exception as e:
+        logger.error(f"生成情感分布柱状图失败: {e}")
+
+
 def plot_user_rating_distribution(df):
     """生成用户评分分布图"""
     try:
@@ -544,8 +580,13 @@ def create_movie_table(connection, movie_name):
     safe_movie_name = re.sub(r'[^\w\s]', '', movie_name).replace(' ', '_')[:50]
     table_name = f"reviews_{safe_movie_name}"
 
+    # 先删除旧表（如果存在），确保每次爬取覆盖旧数据
+    drop_table_query = f"DROP TABLE IF EXISTS {table_name}"
+    execute_query(connection, drop_table_query)
+    logger.info(f"已删除旧表: {table_name}")
+
     create_table_query = f"""
-    CREATE TABLE IF NOT EXISTS {table_name} (
+    CREATE TABLE {table_name} (
       id INT AUTO_INCREMENT PRIMARY KEY,
       movie_name VARCHAR(255) NOT NULL,
       release_year VARCHAR(50) NOT NULL,
@@ -756,22 +797,16 @@ def save_to_database(df, movie_name):
 
 
 def generate_visualizations(df, all_comments):
-    # 生成词云
+    # 1. 生成词云
     generate_wordcloud(all_comments, 'static/wordcloud.png')
 
-    # 生成情感分布图
-    plot_sentiment_distribution(df)
+    # 2. 生成情感分布柱状图
+    plot_sentiment_distribution_bar(df)
 
-    # 生成评分分布图
-    plot_user_rating_distribution(df)
-
-    # 生成评论时间趋势图
+    # 3. 生成评论时间趋势图（评分趋势）
     plot_comment_time_trend(df)
 
-    # 生成情感评分分布直方图
-    plot_emotional_score_distribution(df)
-
-    # 生成词频条形图
+    # 4. 生成词频条形图
     plot_word_frequency_bar(all_comments)
 
 
