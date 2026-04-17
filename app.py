@@ -13,8 +13,6 @@ import threading
 import datetime
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
-import json
-import requests
 import functools
 import time
 import logging
@@ -522,36 +520,6 @@ def plot_rating_distribution_pie(df):
     except Exception as e:
         logger.error(f"生成评分分布饼图失败: {e}")
 
-def plot_comment_time_trend(df):
-    try:
-        if df.empty or 'comment_time' not in df.columns:
-            logger.warning("数据为空或缺少评论时间列，无法生成评论时间趋势图。")
-            return
-
-        df['date'] = pd.to_datetime(df['comment_time'].str.extract(r'(\d{4}-\d{2}-\d{2})')[0])
-        df['month'] = df['date'].dt.to_period('M')
-
-        monthly_counts = df.groupby('month').size()
-
-        if monthly_counts.empty:
-            logger.warning("没有有效的评论时间数据")
-            return
-
-        plt.figure(figsize=(12, 6))
-        monthly_counts.plot(kind='line', marker='o', color='#1f77b4', linewidth=2)
-        plt.title('评论时间趋势')
-        plt.xlabel('时间')
-        plt.ylabel('评论数量')
-        plt.grid(True, linestyle='--', alpha=0.7)
-        plt.tight_layout()
-
-        output_path = os.path.join(current_dir, 'static/评论时间趋势图.png')
-        plt.savefig(output_path, dpi=150)
-        plt.close()
-        logger.info(f"评论时间趋势图已保存至 {output_path}")
-    except Exception as e:
-        logger.error(f"生成评论时间趋势图失败: {e}")
-
 def plot_word_frequency_bar(text):
     try:
         if not text.strip():
@@ -842,44 +810,6 @@ def run_crawler(movie_url, num_pages, crawl_id):
 def static_files(filename):
     return send_from_directory('static', filename)
 
-def get_baidu_token():
-    url_token = "https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=ZllqfGQrCtufKKEVwKZl7qhV&client_secret=gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX"
-    headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
-
-    try:
-        response = requests.post(url_token, headers=headers, timeout=10)
-        response.raise_for_status()
-        token_data = response.json()
-        return token_data.get('access_token', '')
-    except requests.exceptions.RequestException as e:
-        logger.error(f"获取百度API token失败: {e}")
-        return ''
-
-def text_mark(text, mytoken):
-    if not mytoken:
-        logger.warning("百度API token无效")
-        return 0.5
-
-    url = 'https://aip.baidubce.com/rpc/2.0/nlp/v1/sentiment_classify?charset=UTF-8&access_token=' + mytoken
-    payload = json.dumps({"text": text})
-
-    try:
-        response = requests.post(url, data=payload, headers={'Content-Type': 'application/json'}, timeout=10)
-        response.raise_for_status()
-        result = response.json()
-
-        if 'items' in result and result['items']:
-            return result['items'][0]['positive_prob']
-        else:
-            logger.warning(f"情感分析API返回异常: {result}")
-            return 0.5
-    except requests.exceptions.RequestException as e:
-        logger.error(f"情感分析API请求失败: {e}")
-        return 0.5
-
 if __name__ == '__main__':
     init_database()
-
-    mytoken = get_baidu_token()
-
     app.run(debug=False, port=5000, threaded=True)
