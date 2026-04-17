@@ -257,14 +257,6 @@
                     <i class="fas fa-star"></i>评分分布
                 </button>
 
-                <button type="button" class="btn-result" onclick="showImage('time')">
-                    <i class="fas fa-clock"></i>时间趋势
-                </button>
-
-                <button type="button" class="btn-result" onclick="showImage('emotional')">
-                    <i class="fas fa-heart"></i>情感评分
-                </button>
-
                 <button type="button" class="btn-result" onclick="showImage('wordfreq')">
                     <i class="fas fa-chart-bar"></i>高频词TOP20
                 </button>
@@ -277,32 +269,18 @@
                      class="result-img" alt="Word Cloud">
             </div>
 
-            <!-- Sentiment Distribution Pie Chart Image Container -->
+            <!-- Sentiment Distribution Bar Chart Image Container -->
             <div id="sentimentContainer" class="image-container">
                 <div class="result-title"><i class="fas fa-smile me-2"></i>情感倾向分布</div>
-                <img id="sentimentImage" src="{{ url_for('static_files', filename='情感倾向分布饼图.png') }}?t={{ timestamp }}"
-                     class="result-img" alt="Sentiment Distribution Pie Chart">
+                <img id="sentimentImage" src="{{ url_for('static_files', filename='情感倾向分布柱状图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Sentiment Distribution Bar Chart">
             </div>
 
-            <!-- User Rating Distribution Bar Chart Image Container -->
+            <!-- Rating Distribution Pie Chart Image Container -->
             <div id="ratingContainer" class="image-container">
                 <div class="result-title"><i class="fas fa-star me-2"></i>用户评分分布</div>
-                <img id="ratingImage" src="{{ url_for('static_files', filename='用户评分分布柱状图.png') }}?t={{ timestamp }}"
-                     class="result-img" alt="User Rating Distribution Bar Chart">
-            </div>
-
-            <!-- Comment Time Trend Chart Image Container -->
-            <div id="timeContainer" class="image-container">
-                <div class="result-title"><i class="fas fa-clock me-2"></i>评论时间趋势</div>
-                <img id="timeImage" src="{{ url_for('static_files', filename='评论时间趋势图.png') }}?t={{ timestamp }}"
-                     class="result-img" alt="Comment Time Trend Chart">
-            </div>
-
-            <!-- Emotional Score Distribution Image Container -->
-            <div id="emotionalContainer" class="image-container">
-                <div class="result-title"><i class="fas fa-heart me-2"></i>情感评分分布</div>
-                <img id="emotionalImage" src="{{ url_for('static_files', filename='情感评分分布直方图.png') }}?t={{ timestamp }}"
-                     class="result-img" alt="Emotional Score Distribution">
+                <img id="ratingImage" src="{{ url_for('static_files', filename='用户评分分布饼图.png') }}?t={{ timestamp }}"
+                     class="result-img" alt="Rating Distribution Pie Chart">
             </div>
 
             <!-- Word Frequency Chart Image Container -->
@@ -324,7 +302,7 @@
                 <div class="chart-card">
                     <div class="chart-header">情感分布</div>
                     <div class="chart-body">
-                        <img src="{{ url_for('static_files', filename='情感倾向分布饼图.png') }}?t={{ timestamp }}"
+                        <img src="{{ url_for('static_files', filename='情感倾向分布柱状图.png') }}?t={{ timestamp }}"
                              class="result-img" alt="Sentiment Distribution" onclick="showImage('sentiment')">
                     </div>
                 </div>
@@ -332,24 +310,8 @@
                 <div class="chart-card">
                     <div class="chart-header">评分分布</div>
                     <div class="chart-body">
-                        <img src="{{ url_for('static_files', filename='用户评分分布柱状图.png') }}?t={{ timestamp }}"
+                        <img src="{{ url_for('static_files', filename='用户评分分布饼图.png') }}?t={{ timestamp }}"
                              class="result-img" alt="Rating Distribution" onclick="showImage('rating')">
-                    </div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-header">时间趋势</div>
-                    <div class="chart-body">
-                        <img src="{{ url_for('static_files', filename='评论时间趋势图.png') }}?t={{ timestamp }}"
-                             class="result-img" alt="Time Trend" onclick="showImage('time')">
-                    </div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-header">情感评分</div>
-                    <div class="chart-body">
-                        <img src="{{ url_for('static_files', filename='情感评分分布直方图.png') }}?t={{ timestamp }}"
-                             class="result-img" alt="Emotional Score" onclick="showImage('emotional')">
                     </div>
                 </div>
 
@@ -373,36 +335,29 @@
 
 <script>
     function showImage(imageType) {
-        // Hide all containers
         document.getElementById('wordcloudContainer').style.display = 'none';
         document.getElementById('sentimentContainer').style.display = 'none';
         document.getElementById('ratingContainer').style.display = 'none';
-        document.getElementById('timeContainer').style.display = 'none';
-        document.getElementById('emotionalContainer').style.display = 'none';
         document.getElementById('wordfreqContainer').style.display = 'none';
 
-        // Show the selected image container
         if (imageType === 'wordcloud') {
             document.getElementById('wordcloudContainer').style.display = 'block';
         } else if (imageType === 'sentiment') {
             document.getElementById('sentimentContainer').style.display = 'block';
         } else if (imageType === 'rating') {
             document.getElementById('ratingContainer').style.display = 'block';
-        } else if (imageType === 'time') {
-            document.getElementById('timeContainer').style.display = 'block';
-        } else if (imageType === 'emotional') {
-            document.getElementById('emotionalContainer').style.display = 'block';
         } else if (imageType === 'wordfreq') {
             document.getElementById('wordfreqContainer').style.display = 'block';
         }
 
-        // Scroll to the image container
-        document.querySelector('.image-container[style*="display: block"]').scrollIntoView({
-            behavior: 'smooth'
-        });
+        var visibleContainer = document.querySelector('.image-container[style*="display: block"]');
+        if (visibleContainer) {
+            visibleContainer.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
     }
 
-    // 添加时间戳参数防止缓存
     window.onload = function() {
         const images = document.querySelectorAll('.result-img');
         const timestamp = new Date().getTime();
@@ -414,11 +369,10 @@
             }
         });
 
-        // 如果电影名称是"正在爬取中..."，设置定时刷新
         {% if not movie_name %}
             setTimeout(function() {
                 window.location.reload();
-            }, 5000); // 每5秒刷新一次
+            }, 5000);
         {% endif %}
     };
 </script>
