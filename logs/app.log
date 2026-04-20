@@ -1634,3 +1634,40 @@
 2025-06-03 10:18:28,798 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:28] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
 2025-06-03 10:18:29,537 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:29] "GET /login HTTP/1.1" 200 -
 2025-06-03 10:18:29,580 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:29] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2026-04-20 15:03:39,062 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text
+2026-04-20 15:03:39,063 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text\static\simhei.ttf
+2026-04-20 15:03:39,087 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2026-04-20 15:03:43,192 - root - ERROR - Êý¾Ý¿âÁ¬½Ó´íÎó: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-04-20 15:03:43,733 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-20 15:03:43,733 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-04-20 15:03:43,752 - werkzeug - INFO -  * Restarting with stat
+2026-04-20 15:03:50,559 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text
+2026-04-20 15:03:50,559 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text\static\simhei.ttf
+2026-04-20 15:03:50,564 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2026-04-20 15:03:54,663 - root - ERROR - Êý¾Ý¿âÁ¬½Ó´íÎó: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-04-20 15:03:54,855 - werkzeug - WARNING -  * Debugger is active!
+2026-04-20 15:03:54,867 - werkzeug - INFO -  * Debugger PIN: 819-182-957
+2026-04-20 15:05:03,024 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:05:03] "[32mGET / HTTP/1.1[0m" 302 -
+2026-04-20 15:05:03,066 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:05:03] "GET /login HTTP/1.1" 200 -
+2026-04-20 15:05:03,172 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:05:03] "GET /static/background.jpg HTTP/1.1" 200 -
+2026-04-20 15:05:04,389 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:05:04] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2026-04-20 15:06:21,570 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:06:21] "GET /register HTTP/1.1" 200 -
+2026-04-20 15:06:21,784 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:06:21] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2026-04-20 15:06:21,871 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:06:21] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2026-04-20 15:07:07,519 - root - ERROR - Êý¾Ý¿âÁ¬½Ó´íÎó: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-04-20 15:07:07,535 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:07:07] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2026-04-20 15:07:07,572 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:07:07] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-04-20 15:07:07,586 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:07:07] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-04-20 15:07:07,645 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:07:07] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=4x2nKbEEHWsbbwL4ZMKi HTTP/1.1" 200 -
+2026-04-20 15:07:07,663 - werkzeug - INFO - 127.0.0.1 - - [20/Apr/2026 15:07:07] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2026-04-20 15:12:14,673 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text
+2026-04-20 15:12:14,673 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text\static\simhei.ttf
+2026-04-20 15:12:14,678 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2026-04-20 15:12:15,663 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2026-04-20 15:12:16,157 - root - ERROR - É¸Ñ¡¾«ÆÀÊ§°Ü: Invalid value '2.722026881658885' for dtype 'str'. Value should be a string or missing value, got 'float64' instead.
+2026-04-20 15:16:31,617 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text
+2026-04-20 15:16:31,618 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\×ÀÃæ\javaËØ²Ä\0414\text9\text\static\simhei.ttf
+2026-04-20 15:16:31,625 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2026-04-20 15:16:32,802 - root - INFO - ¼ÓÔØÁË 1898 ¸öÍ£ÓÃ´Ê
+2026-04-20 15:16:33,284 - root - INFO - É¸Ñ¡³ö 5 Ìõ¾«ÆÀ
