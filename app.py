@@ -297,7 +297,44 @@ def index():
 def results():
     global current_movie_name
     timestamp = int(time.time())  # 生成时间戳防止缓存
-    return render_template('results.html', timestamp=timestamp, movie_name=current_movie_name)
+    
+    # 读取评论数据并筛选精评
+    elite_comments_data = []
+    try:
+        csv_path = os.path.join(current_dir, '豆瓣短评.csv')
+        if os.path.exists(csv_path):
+            df = pd.read_csv(csv_path)
+            if not df.empty:
+                # 提取所有评论内容
+                all_comments = ' '.join(df['comment_content'].dropna().tolist())
+                
+                # 提取关键词
+                keywords = extract_keywords_from_comments(all_comments)
+                
+                # 筛选精评
+                elite_comments = select_elite_comments(df, keywords, top_n=5)
+                
+                # 准备精评数据供前端展示
+                for idx, row in elite_comments.iterrows():
+                    elite_comments_data.append({
+                        'comment_content': row['comment_content'],
+                        'user_score': row.get('user_score', '未评'),
+                        'sentiment': row.get('sentiment', '中性'),
+                        'emotional_score': round(float(row.get('emotional_score', 0.5)), 2),
+                        'comment_time': row.get('comment_time', ''),
+                        'total_score': round(float(row.get('total_score', 0)), 2) if pd.notna(row.get('total_score')) else 0,
+                        'relevance_score': round(float(row.get('relevance_score', 0)), 2) if pd.notna(row.get('relevance_score')) else 0,
+                        'quality_score': round(float(row.get('quality_score', 0)), 2) if pd.notna(row.get('quality_score')) else 0,
+                        'sentiment_strength': round(float(row.get('sentiment_strength', 0)), 2) if pd.notna(row.get('sentiment_strength')) else 0,
+                        'duplicate_count': int(row.get('duplicate_count', 1)) if pd.notna(row.get('duplicate_count')) else 1
+                    })
+    except Exception as e:
+        logger.error(f"加载精评数据失败: {e}")
+    
+    return render_template('results.html', 
+                         timestamp=timestamp, 
+                         movie_name=current_movie_name,
+                         elite_comments=elite_comments_data)
 
 
 # 获取当前工作目录
@@ -924,6 +961,598 @@ def plot_word_frequency_bar(text):
         logger.info(f"高频词TOP20条形图已保存至 {output_path}")
     except Exception as e:
         logger.error(f"生成词频条形图失败: {e}")
+
+
+def extract_keywords_from_comments(all_comments, top_n=30):
+    """从所有评论中提取关键词和权重"""
+    try:
+        words = jieba.lcut(all_comments)
+        word_counts = Counter(words)
+        
+        # 过滤停用词和单个字符
+        stop_words = load_stop_words('STOP_WORDS.txt')
+        filtered_counts = {word: count for word, count in word_counts.items()
+                           if len(word) > 1 and not word.isdigit() and word not in stop_words}
+        
+        if not filtered_counts:
+            return {}
+        
+        # 按词频排序
+        sorted_words = sorted(filtered_counts.items(), key=lambda x: x[1], reverse=True)
+        
+        # 计算最大词频用于归一化
+        max_count = sorted_words[0][1] if sorted_words else 1
+        
+        # 返回前N个关键词及其权重（归一化到0-1）
+        keywords = {}
+        for word, count in sorted_words[:top_n]:
+            keywords[word] = count / max_count
+        
+        return keywords
+    except Exception as e:
+        logger.error(f"提取关键词失败: {e}")
+        return {}
+
+
+def calculate_comment_relevance(comment, keywords):
+    """计算评论与关键词的相关性评分"""
+    try:
+        if not comment or not keywords:
+            return 0
+        
+        comment_words = set(jieba.lcut(comment))
+        relevance_score = 0
+        
+        for keyword, weight in keywords.items():
+            if keyword in comment_words:
+                relevance_score += weight
+        
+        return relevance_score
+    except Exception as e:
+        logger.error(f"计算评论相关性失败: {e}")
+        return 0
+
+
+def calculate_comment_quality(comment):
+    """计算评论质量评分（基于长度和内容丰富度）"""
+    try:
+        if not comment:
+            return 0
+        
+        words = jieba.lcut(comment)
+        word_count = len([w for w in words if len(w.strip()) > 0])
+        
+        # 长度评分：10-50个词为最佳，太短或太长都会扣分
+        if word_count < 5:
+            length_score = 0.2
+        elif word_count < 10:
+            length_score = 0.5
+        elif word_count < 20:
+            length_score = 0.8
+        elif word_count < 50:
+            length_score = 1.0
+        elif word_count < 100:
+            length_score = 0.9
+        else:
+            length_score = 0.7
+        
+        # 词汇多样性评分
+        unique_words = set(words)
+        diversity_score = len(unique_words) / max(word_count, 1)
+        
+        # 综合质量评分
+        quality_score = length_score * 0.6 + diversity_score * 0.4
+        
+        return quality_score
+    except Exception as e:
+        logger.error(f"计算评论质量失败: {e}")
+        return 0
+
+
+def calculate_sentiment_strength(emotional_score):
+    """计算情感强度评分（极端情感更有代表性）"""
+    try:
+        # 情感越极端（接近0或1），强度越高
+        if emotional_score >= 0.5:
+            strength = (emotional_score - 0.5) * 2
+        else:
+            strength = (0.5 - emotional_score) * 2
+        
+        return strength
+    except Exception as e:
+        logger.error(f"计算情感强度失败: {e}")
+        return 0.5
+
+
+def calculate_global_word_frequency(comments_df):
+    """
+    计算全局词汇频率（O(n)时间复杂度）
+    返回：{词汇: 出现次数, ...}
+    """
+    try:
+        if comments_df.empty:
+            return {}
+        
+        global_word_counts = Counter()
+        comments = comments_df['comment_content'].tolist()
+        
+        for comment in comments:
+            if pd.isna(comment) or not comment:
+                continue
+            words = jieba.lcut(str(comment))
+            # 过滤单个字符和停用词
+            stop_words = load_stop_words('STOP_WORDS.txt')
+            filtered_words = [w for w in words if len(w.strip()) > 1 and w not in stop_words]
+            global_word_counts.update(filtered_words)
+        
+        return global_word_counts
+    except Exception as e:
+        logger.error(f"计算全局词汇频率失败: {e}")
+        return {}
+
+
+def get_high_frequency_words(word_counts, top_n=50, min_freq=2):
+    """
+    从词汇频率中提取高频词汇
+    返回：{词汇: 频率权重, ...} 权重归一化到0-1
+    """
+    try:
+        if not word_counts:
+            return {}
+        
+        # 过滤低频词
+        filtered = {word: count for word, count in word_counts.items() if count >= min_freq}
+        
+        if not filtered:
+            return {}
+        
+        # 按频率排序
+        sorted_words = sorted(filtered.items(), key=lambda x: x[1], reverse=True)[:top_n]
+        
+        # 归一化权重
+        max_count = sorted_words[0][1] if sorted_words else 1
+        high_freq_words = {word: count / max_count for word, count in sorted_words}
+        
+        logger.info(f"提取到 {len(high_freq_words)} 个高频词汇，最高频词出现 {max_count} 次")
+        
+        return high_freq_words
+    except Exception as e:
+        logger.error(f"提取高频词汇失败: {e}")
+        return {}
+
+
+def group_comments_by_feature_words(comments_df, high_freq_words, movie_keywords, top_k_features=10):
+    """
+    基于特征词汇对评论进行分组（O(n)时间复杂度）
+    
+    算法说明：
+    1. 为每条评论提取"特征签名"：包含的Top-K个重要词汇（高频词+电影关键词）
+    2. 使用签名作为哈希键进行分组
+    3. 相同签名的评论被认为是相似的/讨论相同话题的
+    
+    返回：{组签名: {
+        'indices': [评论索引列表],
+        'high_freq_words': [组内高频词],
+        'movie_keywords': [组内电影关键词],
+        'group_size': 组大小
+    }, ...}
+    """
+    try:
+        if comments_df.empty:
+            return {}
+        
+        groups = {}
+        comments = comments_df['comment_content'].tolist()
+        
+        # 合并高频词和电影关键词作为特征词汇
+        feature_words = set(high_freq_words.keys()) | set(movie_keywords.keys())
+        
+        for idx, comment in enumerate(comments):
+            if pd.isna(comment) or not comment:
+                continue
+            
+            # 提取评论中的词汇
+            words = set(jieba.lcut(str(comment)))
+            
+            # 找到评论中包含的特征词汇
+            comment_features = words & feature_words
+            
+            if not comment_features:
+                # 没有特征词汇的评论单独处理
+                group_key = '__no_features__'
+            else:
+                # 按重要性排序（电影关键词 > 高频词），取Top-K
+                def get_word_importance(word):
+                    if word in movie_keywords:
+                        return (2, movie_keywords[word])  # 电影关键词优先级更高
+                    elif word in high_freq_words:
+                        return (1, high_freq_words[word])
+                    return (0, 0)
+                
+                # 按重要性排序
+                sorted_features = sorted(comment_features, key=get_word_importance, reverse=True)[:top_k_features]
+                
+                # 创建稳定的组签名（排序后拼接）
+                group_key = '|'.join(sorted(sorted_features))
+            
+            # 添加到对应组
+            if group_key not in groups:
+                groups[group_key] = {
+                    'indices': [],
+                    'high_freq_words': set(),
+                    'movie_keywords': set(),
+                    'group_key': group_key
+                }
+            
+            groups[group_key]['indices'].append(idx)
+            
+            # 记录该评论包含的词汇
+            for word in comment_features:
+                if word in high_freq_words:
+                    groups[group_key]['high_freq_words'].add(word)
+                if word in movie_keywords:
+                    groups[group_key]['movie_keywords'].add(word)
+        
+        # 转换为列表并计算组大小
+        result_groups = {}
+        for group_key, group_data in groups.items():
+            result_groups[group_key] = {
+                'indices': group_data['indices'],
+                'high_freq_words': list(group_data['high_freq_words']),
+                'movie_keywords': list(group_data['movie_keywords']),
+                'group_size': len(group_data['indices']),
+                'group_key': group_key
+            }
+        
+        logger.info(f"基于特征词汇将评论分为 {len(result_groups)} 个话题组")
+        
+        return result_groups
+    except Exception as e:
+        logger.error(f"评论分组失败: {e}")
+        return {}
+
+
+def calculate_group_importance(group_data, high_freq_words, movie_keywords):
+    """
+    计算评论组的重要性评分
+    考虑因素：
+    1. 组大小（评论数量）- 重复量越高越重要
+    2. 包含的电影关键词数量和权重
+    3. 包含的高频词汇数量和权重
+    """
+    try:
+        group_size = group_data['group_size']
+        group_movie_keywords = group_data['movie_keywords']
+        group_high_freq_words = group_data['high_freq_words']
+        
+        # 1. 组大小评分（归一化）
+        size_score = min(group_size / 10.0, 1.0)  # 10条评论以上满分
+        
+        # 2. 电影关键词评分
+        keyword_score = 0.0
+        for word in group_movie_keywords:
+            if word in movie_keywords:
+                keyword_score += movie_keywords[word]
+        keyword_score = min(keyword_score, 1.0)
+        
+        # 3. 高频词汇评分
+        freq_score = 0.0
+        for word in group_high_freq_words:
+            if word in high_freq_words:
+                freq_score += high_freq_words[word]
+        freq_score = min(freq_score, 1.0)
+        
+        # 综合评分（加权）
+        total_score = (
+            size_score * 0.40 +      # 组大小权重最高（重复量）
+            keyword_score * 0.35 +   # 电影关键词
+            freq_score * 0.25        # 高频词汇
+        )
+        
+        return {
+            'total_score': total_score,
+            'size_score': size_score,
+            'keyword_score': keyword_score,
+            'freq_score': freq_score,
+            'group_size': group_size
+        }
+    except Exception as e:
+        logger.error(f"计算组重要性失败: {e}")
+        return {'total_score': 0, 'size_score': 0, 'keyword_score': 0, 'freq_score': 0, 'group_size': 1}
+
+
+def select_best_comment_from_group(group_indices, comments_df, movie_keywords, high_freq_words):
+    """
+    从评论组中选择最佳评论作为代表
+    选择标准：
+    1. 包含最多的电影关键词和高频词汇
+    2. 评论质量最高
+    3. 情感强度最强
+    """
+    try:
+        if not group_indices:
+            return None
+        
+        best_idx = None
+        best_score = -1
+        
+        for idx in group_indices:
+            if idx >= len(comments_df):
+                continue
+            
+            row = comments_df.iloc[idx]
+            comment = row['comment_content']
+            emotional_score = row['emotional_score']
+            
+            # 1. 词汇相关性评分
+            words = set(jieba.lcut(str(comment)))
+            
+            keyword_match = 0
+            for word in words:
+                if word in movie_keywords:
+                    keyword_match += movie_keywords[word]
+            
+            freq_match = 0
+            for word in words:
+                if word in high_freq_words:
+                    freq_match += high_freq_words[word]
+            
+            # 2. 评论质量
+            quality_score = calculate_comment_quality(comment)
+            
+            # 3. 情感强度
+            sentiment_strength = calculate_sentiment_strength(emotional_score)
+            
+            # 综合评分
+            total_score = (
+                keyword_match * 0.35 +
+                freq_match * 0.25 +
+                quality_score * 0.25 +
+                sentiment_strength * 0.15
+            )
+            
+            if total_score > best_score:
+                best_score = total_score
+                best_idx = idx
+        
+        return best_idx
+    except Exception as e:
+        logger.error(f"选择组内最佳评论失败: {e}")
+        return group_indices[0] if group_indices else None
+
+
+def select_elite_comments_optimized(comments_df, movie_keywords, top_n=5):
+    """
+    优化的精评筛选算法（O(n)时间复杂度）
+    
+    算法流程：
+    1. 统计全局词汇频率，找出高频词汇
+    2. 基于特征词汇（高频词+电影关键词）对评论进行分组
+    3. 计算每个组的重要性评分
+    4. 从重要性最高的组中选择最佳评论作为精评
+    
+    优势：
+    - 时间复杂度：O(n)，远优于原算法的O(n²)
+    - 优先选择：包含高频词汇（重复量高）+ 电影关键词的评论组
+    - 每个组选择最佳评论，确保精评质量
+    """
+    try:
+        if comments_df.empty:
+            return pd.DataFrame()
+        
+        logger.info("=== 开始优化的精评筛选 ===")
+        
+        # 步骤1：统计全局词汇频率
+        logger.info("步骤1: 统计全局词汇频率...")
+        global_word_counts = calculate_global_word_frequency(comments_df)
+        
+        # 步骤2：提取高频词汇
+        logger.info("步骤2: 提取高频词汇...")
+        high_freq_words = get_high_frequency_words(global_word_counts, top_n=50, min_freq=2)
+        
+        if high_freq_words:
+            logger.info(f"高频词汇TOP10: {list(high_freq_words.keys())[:10]}")
+        
+        # 步骤3：基于特征词汇分组评论
+        logger.info("步骤3: 基于特征词汇分组评论...")
+        comment_groups = group_comments_by_feature_words(
+            comments_df, high_freq_words, movie_keywords, top_k_features=10
+        )
+        
+        if not comment_groups:
+            logger.warning("未能创建任何评论组，使用备用策略...")
+            # 备用策略：简单排序选择
+            return select_elite_comments_fallback(comments_df, movie_keywords, top_n)
+        
+        # 步骤4：计算每个组的重要性并排序
+        logger.info("步骤4: 计算组重要性并排序...")
+        group_scores = []
+        for group_key, group_data in comment_groups.items():
+            importance = calculate_group_importance(group_data, high_freq_words, movie_keywords)
+            group_scores.append({
+                'group_key': group_key,
+                'group_data': group_data,
+                'importance': importance
+            })
+        
+        # 按重要性排序
+        group_scores.sort(key=lambda x: x['importance']['total_score'], reverse=True)
+        
+        logger.info(f"最重要的5个话题组:")
+        for i, gs in enumerate(group_scores[:5]):
+            imp = gs['importance']
+            logger.info(f"  组{i+1}: 大小={imp['group_size']}, 关键词={gs['group_data']['movie_keywords'][:5]}, 评分={imp['total_score']:.2f}")
+        
+        # 步骤5：从每个重要组中选择最佳评论
+        logger.info("步骤5: 从各组选择最佳评论...")
+        selected_indices = []
+        selected_groups = set()
+        
+        for gs in group_scores:
+            if len(selected_indices) >= top_n:
+                break
+            
+            group_key = gs['group_key']
+            
+            # 跳过无特征组（除非是唯一选择）
+            if group_key == '__no_features__' and len(selected_indices) > 0:
+                continue
+            
+            # 从该组选择最佳评论
+            best_idx = select_best_comment_from_group(
+                gs['group_data']['indices'],
+                comments_df,
+                movie_keywords,
+                high_freq_words
+            )
+            
+            if best_idx is not None and best_idx not in selected_indices:
+                selected_indices.append(best_idx)
+                selected_groups.add(group_key)
+        
+        # 如果选择不足，补充其他评论
+        if len(selected_indices) < top_n:
+            logger.info(f"补充选择剩余 {top_n - len(selected_indices)} 条评论...")
+            for idx in range(len(comments_df)):
+                if len(selected_indices) >= top_n:
+                    break
+                if idx not in selected_indices:
+                    selected_indices.append(idx)
+        
+        # 步骤6：准备精评数据
+        logger.info("步骤6: 准备精评数据...")
+        elite_comments = comments_df.iloc[selected_indices].copy()
+        
+        # 为每条精评添加评分信息
+        elite_comments['total_score'] = 0.0
+        elite_comments['relevance_score'] = 0.0
+        elite_comments['quality_score'] = 0.0
+        elite_comments['sentiment_strength'] = 0.0
+        elite_comments['group_size'] = 1
+        elite_comments['group_keywords'] = ''
+        
+        # 创建一个字典来存储每个索引对应的评分信息
+        index_score_map = {}
+        for gs in group_scores:
+            for idx in gs['group_data']['indices']:
+                if idx in selected_indices:
+                    index_score_map[idx] = {
+                        'importance': gs['importance'],
+                        'group_data': gs['group_data']
+                    }
+        
+        for i, idx in enumerate(selected_indices):
+            if idx in index_score_map:
+                score_info = index_score_map[idx]
+                importance = score_info['importance']
+                group_data = score_info['group_data']
+                
+                # 计算详细评分
+                row = comments_df.iloc[idx]
+                comment = row['comment_content']
+                emotional_score = row['emotional_score']
+                
+                relevance_score = calculate_comment_relevance(comment, movie_keywords)
+                quality_score = calculate_comment_quality(comment)
+                sentiment_strength = calculate_sentiment_strength(emotional_score)
+                
+                # 使用组重要性作为总评分的基础
+                total_score = importance['total_score'] * 0.5 + relevance_score * 0.5
+                
+                # 赋值 - 使用loc而不是at，因为iloc选择后索引可能变化
+                # 找到elite_comments中对应行的位置
+                mask = elite_comments.index == idx
+                if mask.any():
+                    elite_comments.loc[mask, 'total_score'] = round(total_score, 2)
+                    elite_comments.loc[mask, 'relevance_score'] = round(relevance_score, 2)
+                    elite_comments.loc[mask, 'quality_score'] = round(quality_score, 2)
+                    elite_comments.loc[mask, 'sentiment_strength'] = round(sentiment_strength, 2)
+                    elite_comments.loc[mask, 'group_size'] = importance['group_size']
+                    elite_comments.loc[mask, 'group_keywords'] = ', '.join(group_data['movie_keywords'][:5])
+        
+        # 按总评分排序
+        elite_comments = elite_comments.sort_values(by='total_score', ascending=False)
+        
+        logger.info(f"=== 精评筛选完成，共 {len(elite_comments)} 条精评 ===")
+        
+        return elite_comments
+    except Exception as e:
+        logger.error(f"优化精评筛选失败: {e}")
+        import traceback
+        traceback.print_exc()
+        return select_elite_comments_fallback(comments_df, movie_keywords, top_n)
+
+
+def select_elite_comments_fallback(comments_df, keywords, top_n=5):
+    """
+    备用的精评筛选策略（当优化算法失败时使用）
+    简单但可靠的实现
+    """
+    try:
+        if comments_df.empty:
+            return pd.DataFrame()
+        
+        scores = []
+        
+        for idx, row in comments_df.iterrows():
+            comment = row['comment_content']
+            emotional_score = row['emotional_score']
+            
+            relevance_score = calculate_comment_relevance(comment, keywords)
+            quality_score = calculate_comment_quality(comment)
+            sentiment_strength = calculate_sentiment_strength(emotional_score)
+            
+            total_score = relevance_score * 0.4 + quality_score * 0.3 + sentiment_strength * 0.3
+            
+            scores.append({
+                'index': idx,
+                'total_score': total_score,
+                'relevance_score': relevance_score,
+                'quality_score': quality_score,
+                'sentiment_strength': sentiment_strength
+            })
+        
+        # 排序并选择Top N
+        scores.sort(key=lambda x: x['total_score'], reverse=True)
+        selected = scores[:top_n]
+        
+        # 准备结果
+        indices = [s['index'] for s in selected]
+        elite_comments = comments_df.iloc[indices].copy()
+        
+        # 添加评分列
+        elite_comments['total_score'] = 0.0
+        elite_comments['relevance_score'] = 0.0
+        elite_comments['quality_score'] = 0.0
+        elite_comments['sentiment_strength'] = 0.0
+        elite_comments['group_size'] = 1
+        elite_comments['group_keywords'] = ''
+        
+        # 创建评分映射字典
+        score_map = {s['index']: s for s in selected}
+        
+        for idx in elite_comments.index:
+            if idx in score_map:
+                s = score_map[idx]
+                mask = elite_comments.index == idx
+                if mask.any():
+                    elite_comments.loc[mask, 'total_score'] = round(s['total_score'], 2)
+                    elite_comments.loc[mask, 'relevance_score'] = round(s['relevance_score'], 2)
+                    elite_comments.loc[mask, 'quality_score'] = round(s['quality_score'], 2)
+                    elite_comments.loc[mask, 'sentiment_strength'] = round(s['sentiment_strength'], 2)
+        
+        return elite_comments
+    except Exception as e:
+        logger.error(f"备用精评筛选失败: {e}")
+        return pd.DataFrame()
+
+
+def select_elite_comments(comments_df, keywords, top_n=5):
+    """
+    统一的精评筛选入口
+    使用优化的O(n)算法
+    """
+    return select_elite_comments_optimized(comments_df, keywords, top_n)
 
 
 if __name__ == '__main__':

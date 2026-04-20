@@ -210,6 +210,133 @@
             padding: 15px;
         }
 
+        /* 精评展示区域样式 */
+        .elite-comments-section {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.05) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .elite-comments-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .elite-comment-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .elite-comment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .elite-comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .elite-comment-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .elite-comment-rating .rating-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .elite-comment-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sentiment-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .sentiment-positive {
+            background: rgba(46, 204, 113, 0.15);
+            color: #27ae60;
+        }
+
+        .sentiment-negative {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+        }
+
+        .duplicate-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: rgba(52, 152, 219, 0.15);
+            color: #2980b9;
+        }
+
+        .elite-comment-content {
+            margin-bottom: 15px;
+        }
+
+        .elite-comment-content p {
+            color: var(--text-dark);
+            line-height: 1.7;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .elite-comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #eee;
+        }
+
+        .score-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .score-item strong {
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .comment-time {
+            font-size: 0.85rem;
+            color: #95a5a6;
+        }
+
         @media (max-width: 768px) {
             .button-group {
                 flex-direction: column;
@@ -219,6 +346,22 @@
             .btn-result {
                 width: 100%;
                 max-width: 300px;
+            }
+
+            .elite-comment-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .elite-comment-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .score-details {
+                flex-direction: column;
+                gap: 5px;
             }
         }
     </style>
@@ -239,6 +382,64 @@
             {% endif %}
         </div>
         <div class="card-body">
+            <!-- 精评展示区域 -->
+            {% if elite_comments and elite_comments|length > 0 %}
+            <div class="elite-comments-section mb-4">
+                <div class="result-title">
+                    <i class="fas fa-award text-warning me-2"></i>精选评论 - 帮助您快速了解电影内容
+                </div>
+                
+                <div class="elite-comments-container">
+                    {% for comment in elite_comments %}
+                    <div class="elite-comment-card">
+                        <div class="elite-comment-header">
+                            <div class="elite-comment-rating">
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="rating-text">{{ comment.user_score }}</span>
+                            </div>
+                            <div class="elite-comment-meta">
+                                <span class="sentiment-badge {{ 'sentiment-positive' if comment.sentiment == '正面' else 'sentiment-negative' }}">
+                                    {{ comment.sentiment }}
+                                </span>
+                                {% if comment.duplicate_count > 1 %}
+                                <span class="duplicate-badge">
+                                    <i class="fas fa-users"></i> {{ comment.duplicate_count }}人赞同
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="elite-comment-content">
+                            <p>{{ comment.comment_content }}</p>
+                        </div>
+                        
+                        <div class="elite-comment-footer">
+                            <div class="score-details">
+                                <span class="score-item">
+                                    <i class="fas fa-chart-line"></i> 综合评分: <strong>{{ comment.total_score }}</strong>
+                                </span>
+                                <span class="score-item">
+                                    <i class="fas fa-tags"></i> 关键词匹配: {{ comment.relevance_score }}
+                                </span>
+                                <span class="score-item">
+                                    <i class="fas fa-file-alt"></i> 内容质量: {{ comment.quality_score }}
+                                </span>
+                                <span class="score-item">
+                                    <i class="fas fa-heart"></i> 情感强度: {{ comment.sentiment_strength }}
+                                </span>
+                            </div>
+                            {% if comment.comment_time %}
+                            <div class="comment-time">
+                                <i class="far fa-clock"></i> {{ comment.comment_time }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
             <div class="result-message">
                 <i class="fas fa-check-circle text-success me-2"></i>
                 评论爬取和分析已完成，请选择查看分析结果：
