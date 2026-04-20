@@ -21,6 +21,15 @@ import time
 import logging
 from logging.handlers import RotatingFileHandler
 from collections import Counter
+import hashlib
+import difflib
+
+# 去重和水军检测配置
+DEDUPLICATION_ENABLED = True  # 是否启用去重
+SPAM_DETECTION_ENABLED = True  # 是否启用水军检测
+SIMILARITY_THRESHOLD = 0.85  # 评论相似度阈值（0-1），超过此值视为相似评论
+MAX_SPAM_COMMENTS_PER_USER = 5  # 单用户在短时间内最多允许的相似评论数
+SPAM_TIME_WINDOW_MINUTES = 60  # 水军检测的时间窗口（分钟）
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key_here'  # 请替换为强密钥
@@ -322,6 +331,167 @@ else:
     logger.error(f"字体文件 {font_path} 未找到，请检查文件路径。")
 
 
+def generate_comment_hash(comment_content, user_score=None, comment_time=None):
+    """
+    生成评论的哈希值，用于去重检测
+    可以结合评论内容、评分和时间来生成更精确的哈希
+    """
+    try:
+        # 清理评论内容，去除可能的随机字符
+        cleaned_content = clean_text(comment_content)
+        
+        # 组合用于哈希的字符串
+        hash_components = [cleaned_content]
+        if user_score:
+            hash_components.append(str(user_score))
+        if comment_time:
+            # 只保留日期部分，去除具体时间，提高去重的灵活性
+            date_part = comment_time.split()[0] if ' ' in comment_time else comment_time[:10]
+            hash_components.append(date_part)
+        
+        # 生成MD5哈希
+        hash_string = '|'.join(hash_components)
+        comment_hash = hashlib.md5(hash_string.encode('utf-8')).hexdigest()
+        
+        return comment_hash
+    except Exception as e:
+        logger.error(f"生成评论哈希失败: {e}")
+        return None
+
+
+def calculate_similarity(text1, text2):
+    """
+    计算两个文本的相似度
+    使用SequenceMatcher算法
+    """
+    try:
+        # 清理文本
+        cleaned1 = clean_text(text1)
+        cleaned2 = clean_text(text2)
+        
+        # 如果两个文本都为空，视为完全相似
+        if not cleaned1 and not cleaned2:
+            return 1.0
+        
+        # 如果其中一个为空，视为不相似
+        if not cleaned1 or not cleaned2:
+            return 0.0
+        
+        # 计算相似度
+        similarity = difflib.SequenceMatcher(None, cleaned1, cleaned2).ratio()
+        return similarity
+    except Exception as e:
+        logger.error(f"计算文本相似度失败: {e}")
+        return 0.0
+
+
+def is_duplicate_comment(comment_data, existing_comments):
+    """
+    检查评论是否为重复评论
+    :param comment_data: 待检查的评论数据
+    :param existing_comments: 已存在的评论列表
+    :return: (是否重复, 重复类型, 相似评论)
+    """
+    if not DEDUPLICATION_ENABLED:
+        return False, None, None
+    
+    try:
+        # 生成当前评论的哈希
+        current_hash = generate_comment_hash(
+            comment_data['comment_content'],
+            comment_data.get('user_score'),
+            comment_data.get('comment_time')
+        )
+        
+        # 检查哈希完全匹配
+        for existing_comment in existing_comments:
+            # 如果现有评论有哈希值，直接比较
+            if 'comment_hash' in existing_comment and existing_comment['comment_hash'] == current_hash:
+                logger.info(f"发现完全重复评论，哈希值: {current_hash}")
+                return True, 'exact', existing_comment
+            
+            # 如果没有哈希值，比较内容
+            existing_content = existing_comment.get('comment_content', '')
+            current_content = comment_data['comment_content']
+            
+            # 计算相似度
+            similarity = calculate_similarity(existing_content, current_content)
+            if similarity >= SIMILARITY_THRESHOLD:
+                logger.info(f"发现高度相似评论，相似度: {similarity:.2f}")
+                return True, 'similar', existing_comment
+        
+        return False, None, None
+    except Exception as e:
+        logger.error(f"检查重复评论失败: {e}")
+        return False, None, None
+
+
+def detect_spam_user(comment_data, user_comments_history):
+    """
+    检测水军行为
+    :param comment_data: 当前评论数据
+    :param user_comments_history: 用户历史评论列表
+    :return: (是否为水军, 检测原因)
+    """
+    if not SPAM_DETECTION_ENABLED:
+        return False, None
+    
+    try:
+        # 如果用户历史评论不足，无法检测
+        if not user_comments_history or len(user_comments_history) < 2:
+            return False, None
+        
+        # 检测1: 短时间内发布大量相似评论
+        current_time = datetime.datetime.now()
+        time_window = datetime.timedelta(minutes=SPAM_TIME_WINDOW_MINUTES)
+        
+        # 统计时间窗口内的评论数
+        recent_comments = []
+        for comment in user_comments_history:
+            try:
+                # 尝试解析评论时间
+                comment_time_str = comment.get('comment_time', '')
+                if ' ' in comment_time_str:
+                    comment_time = datetime.datetime.strptime(comment_time_str, "%Y-%m-%d %H:%M:%S")
+                else:
+                    # 尝试其他格式
+                    comment_time = datetime.datetime.strptime(comment_time_str[:10], "%Y-%m-%d")
+                
+                if current_time - comment_time <= time_window:
+                    recent_comments.append(comment)
+            except:
+                continue
+        
+        # 检测2: 相似评论数量
+        similar_count = 0
+        current_content = comment_data['comment_content']
+        
+        for comment in recent_comments:
+            existing_content = comment.get('comment_content', '')
+            similarity = calculate_similarity(existing_content, current_content)
+            if similarity >= SIMILARITY_THRESHOLD:
+                similar_count += 1
+        
+        if similar_count >= MAX_SPAM_COMMENTS_PER_USER:
+            logger.warning(f"检测到水军行为: 用户在{SPAM_TIME_WINDOW_MINUTES}分钟内发布了{similar_count}条相似评论")
+            return True, f"短时间内发布{similar_count}条相似评论"
+        
+        # 检测3: 完全相同的评论
+        exact_duplicates = 0
+        for comment in user_comments_history:
+            if comment.get('comment_content', '') == current_content:
+                exact_duplicates += 1
+        
+        if exact_duplicates >= 3:
+            logger.warning(f"检测到水军行为: 用户发布了{exact_duplicates}条完全相同的评论")
+            return True, f"发布{exact_duplicates}条完全相同的评论"
+        
+        return False, None
+    except Exception as e:
+        logger.error(f"水军检测失败: {e}")
+        return False, None
+
+
 def load_stop_words(stop_words_file):
     """加载自定义停用词库"""
     try:
@@ -555,13 +725,54 @@ def create_movie_table(connection, movie_name):
       comment_content TEXT NOT NULL,
       comment_time VARCHAR(50) NOT NULL,
       sentiment VARCHAR(10) NOT NULL,
-      emotional_score FLOAT NOT NULL
+      emotional_score FLOAT NOT NULL,
+      comment_hash VARCHAR(32),
+      is_duplicate TINYINT DEFAULT 0,
+      duplicate_type VARCHAR(20),
+      is_spam TINYINT DEFAULT 0,
+      spam_reason VARCHAR(255),
+      crawl_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_comment_hash (comment_hash),
+      INDEX idx_is_duplicate (is_duplicate),
+      INDEX idx_is_spam (is_spam)
     ) ENGINE = InnoDB;
     """
 
     execute_query(connection, create_table_query)
     logger.info(f"创建表: {table_name}")
     return table_name
+
+
+def get_existing_comments(connection, table_name):
+    """
+    从数据库获取已存在的评论，用于去重检测
+    """
+    try:
+        cursor = connection.cursor(dictionary=True)
+        # 只获取必要的字段用于去重检测
+        query = f"SELECT comment_content, user_score, comment_time, comment_hash FROM {table_name}"
+        cursor.execute(query)
+        existing_comments = cursor.fetchall()
+        cursor.close()
+        logger.info(f"从数据库获取了 {len(existing_comments)} 条已存在的评论用于去重检测")
+        return existing_comments
+    except Error as e:
+        logger.error(f"获取已存在评论失败: {e}")
+        return []
+
+
+def get_user_comments(connection, table_name, user_identifier):
+    """
+    获取特定用户的历史评论，用于水军检测
+    注意：由于豆瓣短评页面没有明确的用户ID，我们使用评论内容和时间的组合作为近似的用户标识
+    """
+    try:
+        # 由于豆瓣短评页面没有明确的用户ID，我们暂时返回空列表
+        # 在实际应用中，可以通过获取用户主页链接来唯一标识用户
+        return []
+    except Error as e:
+        logger.error(f"获取用户评论失败: {e}")
+        return []
 
 
 def main(movie_url, num_pages):
@@ -663,8 +874,24 @@ def main(movie_url, num_pages):
         df.to_csv(csv_path, index=False, encoding='utf-8-sig')
         logger.info(f'数据保存成功: {csv_path}')
 
-        # 存储到数据库
-        save_to_database(df, movie_name)
+        # 存储到数据库（包含去重和水军检测）
+        stats = save_to_database(df, movie_name)
+        
+        # 记录去重和水军检测的统计信息
+        if stats:
+            logger.info("=" * 50)
+            logger.info("评论去重和水军检测统计信息:")
+            logger.info(f"  总爬取评论数: {stats['total']}")
+            logger.info(f"  重复评论数: {stats['duplicates']} (已跳过)")
+            logger.info(f"  水军评论数: {stats['spam']} (已标记)")
+            logger.info(f"  实际保存评论数: {stats['new']}")
+            logger.info("=" * 50)
+            
+            # 如果有重复或水军评论，记录更详细的信息
+            if stats['duplicates'] > 0:
+                logger.info(f"检测到 {stats['duplicates']} 条重复评论，已自动跳过，避免重复存储")
+            if stats['spam'] > 0:
+                logger.warning(f"检测到 {stats['spam']} 条疑似水军评论，已标记处理")
 
         # 生成可视化图表
         generate_visualizations(df, all_comments)
@@ -746,13 +973,112 @@ def save_to_database(df, movie_name):
     # 创建表
     table_name = create_movie_table(connection, movie_name)
 
-    # 插入数据 - 修复部分
+    # 获取已存在的评论用于去重检测
+    existing_comments = get_existing_comments(connection, table_name)
+
     # 将DataFrame转换为字典列表
-    data_to_insert = df.to_dict('records')
-    insert_data(connection, table_name, data_to_insert)
+    all_comments = df.to_dict('records')
+    
+    # 统计信息
+    total_comments = len(all_comments)
+    duplicate_count = 0
+    spam_count = 0
+    new_comments = []
+    
+    logger.info(f"开始处理 {total_comments} 条评论，进行去重和水军检测...")
+    
+    # 处理每条评论
+    for comment_data in all_comments:
+        # 生成评论哈希
+        comment_hash = generate_comment_hash(
+            comment_data['comment_content'],
+            comment_data.get('user_score'),
+            comment_data.get('comment_time')
+        )
+        comment_data['comment_hash'] = comment_hash
+        
+        # 初始化去重和水军标记
+        comment_data['is_duplicate'] = 0
+        comment_data['duplicate_type'] = None
+        comment_data['is_spam'] = 0
+        comment_data['spam_reason'] = None
+        
+        # 检查是否为重复评论
+        is_duplicate, duplicate_type, similar_comment = is_duplicate_comment(
+            comment_data, existing_comments + new_comments
+        )
+        
+        if is_duplicate:
+            duplicate_count += 1
+            comment_data['is_duplicate'] = 1
+            comment_data['duplicate_type'] = duplicate_type
+            logger.info(f"跳过重复评论 ({duplicate_type}): {comment_data['comment_content'][:50]}...")
+            continue
+        
+        # 检测水军行为
+        # 注意：由于豆瓣短评页面没有明确的用户ID，水军检测功能受限
+        # 在实际应用中，可以通过获取用户主页链接来唯一标识用户
+        # 这里我们使用评论内容的相似度作为简单的水军检测
+        
+        # 检查与新添加的评论是否有高度相似的（可能是水军刷评论）
+        spam_detected = False
+        spam_reason = None
+        
+        # 检测1: 多个评论内容高度相似（可能是复制粘贴）
+        similar_to_new = 0
+        for existing_new in new_comments:
+            similarity = calculate_similarity(
+                comment_data['comment_content'],
+                existing_new['comment_content']
+            )
+            if similarity >= SIMILARITY_THRESHOLD:
+                similar_to_new += 1
+        
+        if similar_to_new >= 3:
+            spam_detected = True
+            spam_reason = f"与已添加的{similar_to_new}条评论高度相似"
+        
+        # 检测2: 完全相同的评论
+        exact_duplicates = 0
+        for existing_new in new_comments:
+            if existing_new['comment_content'] == comment_data['comment_content']:
+                exact_duplicates += 1
+        
+        if exact_duplicates >= 2:
+            spam_detected = True
+            spam_reason = f"存在{exact_duplicates}条完全相同的评论"
+        
+        if spam_detected:
+            spam_count += 1
+            comment_data['is_spam'] = 1
+            comment_data['spam_reason'] = spam_reason
+            logger.warning(f"检测到水军评论: {spam_reason}")
+        
+        # 添加到新评论列表
+        new_comments.append(comment_data)
+    
+    # 输出统计信息
+    logger.info(f"评论处理完成: 总计 {total_comments} 条")
+    logger.info(f"  - 重复评论: {duplicate_count} 条 (已跳过)")
+    logger.info(f"  - 水军评论: {spam_count} 条 (已标记)")
+    logger.info(f"  - 新增评论: {len(new_comments)} 条")
+    
+    # 插入非重复的评论到数据库
+    if new_comments:
+        insert_data(connection, table_name, new_comments)
+    else:
+        logger.warning("没有新的评论需要插入数据库")
 
     # 关闭连接
     connection.close()
+    
+    # 返回统计信息
+    return {
+        'total': total_comments,
+        'duplicates': duplicate_count,
+        'spam': spam_count,
+        'new': len(new_comments)
+    }
 
 
 def generate_visualizations(df, all_comments):
