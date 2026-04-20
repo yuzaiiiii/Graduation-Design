@@ -22,6 +22,8 @@ import logging
 from logging.handlers import RotatingFileHandler
 from collections import Counter
 
+from platform_crawlers import PlatformFactory, BasePlatformCrawler
+
 app = Flask(__name__)
 app.secret_key = 'your_secret_key_here'  # 请替换为强密钥
 
@@ -116,10 +118,19 @@ def init_database():
             movie_url VARCHAR(255) NOT NULL,
             movie_name VARCHAR(255),
             num_pages INT NOT NULL,
+            platform VARCHAR(50),
             crawl_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES users(id)
         )
         """)
+        
+        # 尝试添加platform列（如果表已存在但缺少该列）
+        try:
+            cursor.execute("""
+            ALTER TABLE crawl_history ADD COLUMN IF NOT EXISTS platform VARCHAR(50)
+            """)
+        except:
+            pass
 
         conn.commit()
         logger.info("数据库表初始化成功")
@@ -256,6 +267,7 @@ def index():
     if request.method == 'POST':
         movie_url = request.form.get('movie_url')
         num_pages_str = request.form.get('num_pages')
+        platform = request.form.get('platform', 'auto')
 
         if not movie_url:
             return render_template('index.html', error="请输入电影网址")
@@ -269,13 +281,24 @@ def index():
         except ValueError:
             return render_template('index.html', error="请输入有效的页数")
 
+        # 验证平台
+        if platform != 'auto':
+            crawler_class = PlatformFactory.get_platform_by_name(platform)
+            if not crawler_class:
+                return render_template('index.html', error=f"不支持的平台: {platform}")
+        else:
+            # 自动识别平台
+            crawler_class = PlatformFactory.get_platform_by_url(movie_url)
+            if not crawler_class:
+                return render_template('index.html', error="无法识别URL对应的平台，请手动选择平台或检查URL是否正确")
+
         # 保存爬取历史
         try:
             conn = get_db_connection()
             cursor = conn.cursor()
             cursor.execute(
-                "INSERT INTO crawl_history (user_id, movie_url, movie_name, num_pages) VALUES (%s, %s, %s, %s)",
-                (session['user_id'], movie_url, "爬取中...", num_pages)
+                "INSERT INTO crawl_history (user_id, movie_url, movie_name, num_pages, platform) VALUES (%s, %s, %s, %s, %s)",
+                (session['user_id'], movie_url, "爬取中...", num_pages, platform)
             )
             conn.commit()
             conn.close()
@@ -285,7 +308,7 @@ def index():
         # 重置电影名称
         current_movie_name = ""
 
-        run_crawler(movie_url, num_pages)
+        run_crawler(movie_url, num_pages, platform)
         return redirect(url_for('results'))
 
     return render_template('index.html', username=session.get('username', ''))
@@ -555,116 +578,71 @@ def create_movie_table(connection, movie_name):
       comment_content TEXT NOT NULL,
       comment_time VARCHAR(50) NOT NULL,
       sentiment VARCHAR(10) NOT NULL,
-      emotional_score FLOAT NOT NULL
+      emotional_score FLOAT NOT NULL,
+      platform VARCHAR(50)
     ) ENGINE = InnoDB;
     """
 
     execute_query(connection, create_table_query)
+    
+    # 尝试添加platform列（如果表已存在但缺少该列）
+    try:
+        cursor = connection.cursor()
+        cursor.execute(f"""
+        ALTER TABLE {table_name} ADD COLUMN IF NOT EXISTS platform VARCHAR(50)
+        """)
+        connection.commit()
+    except:
+        pass
+    
     logger.info(f"创建表: {table_name}")
     return table_name
 
 
-def main(movie_url, num_pages):
+def main(movie_url, num_pages, platform='auto'):
     global current_movie_name
-    logger.info(f"开始爬取: {movie_url} (页数: {num_pages})")
+    logger.info(f"开始爬取: {movie_url} (页数: {num_pages}, 平台: {platform})")
 
     # 加载自定义停用词库
     stop_words = load_stop_words('STOP_WORDS.txt')
 
-    # 打开浏览器
-    try:
-        tab = ChromiumPage()
-        tab.get(movie_url)
-        tab.wait(2)
-        logger.info("页面加载完成")
-    except Exception as e:
-        logger.error(f"浏览器初始化失败: {e}")
+    # 使用平台工厂创建爬取器
+    crawler = PlatformFactory.create_crawler(
+        movie_url, 
+        stop_words, 
+        font_path, 
+        current_dir, 
+        platform if platform != 'auto' else None
+    )
+
+    if not crawler:
+        logger.error(f"无法创建爬取器，URL: {movie_url}, 平台: {platform}")
         return
 
-    # 获取电影信息
+    logger.info(f"使用爬取器: {crawler.get_platform_name()}")
+
+    # 执行爬取
     try:
-        movie_name = tab.ele('x://*[@id="content"]/h1/span[1]').text
-        movie_year = tab.ele('x://*[@id="content"]/h1/span[2]').text
-        logger.info(f'电影名称: {movie_name} ({movie_year})')
-        current_movie_name = f"{movie_name} ({movie_year})"
+        comments_list, all_comments = crawler.crawl(movie_url, num_pages)
+        current_movie_name = crawler.get_movie_full_name()
+        logger.info(f"爬取完成，电影名称: {current_movie_name}")
     except Exception as e:
-        logger.error(f"获取电影信息失败: {e}")
-        movie_name = "未知电影"
-        movie_year = "未知年份"
-        current_movie_name = "未知电影"
-
-    try:
-        movie_score = tab.ele('x://*[@id="interest_sectl"]/div[1]/div[2]/strong').text
-        logger.info(f'豆瓣评分: {movie_score}')
-    except Exception as e:
-        logger.error(f"获取豆瓣评分失败: {e}")
-        movie_score = "N/A"
-
-    try:
-        evaluators_count = tab.ele('x://*[@id="interest_sectl"]/div[1]/div[2]/div/div[2]/a/span').text
-        logger.info(f'评价人数: {evaluators_count}')
-    except Exception as e:
-        logger.error(f"获取评价人数失败: {e}")
-        evaluators_count = "N/A"
-
-    # 获取电影ID
-    try:
-        url_ShortReview = tab.ele('x://*[@id="hot-comments"]/a').attr('href')
-        parts = url_ShortReview.split('/')
-        subject_index = parts.index('subject') if 'subject' in parts else -1
-
-        if subject_index != -1 and len(parts) > subject_index + 1:
-            movie_id = parts[subject_index + 1].split('?')[0].split('/')[0]
-            logger.info(f"提取的电影ID: {movie_id}")
-        else:
-            logger.error("未找到有效的电影ID")
-            movie_id = None
-    except Exception as e:
-        logger.error(f"获取短评链接失败: {e}")
-        movie_id = None
-
-    comments_list = []
-    all_comments = ''
-
-    if movie_id:
-        for i in range(num_pages):
-            try:
-                start = i * 20
-                page_url = f'https://movie.douban.com/subject/{movie_id}/comments?start={start}&limit=20&status=P&sort=new_score'
-                logger.info(f"爬取页面: {page_url}")
-
-                tab.get(page_url)
-                tab.wait(2)
-
-                comments = tab.eles('@class=comment')
-                logger.info(f"找到 {len(comments)} 条评论")
-
-                for tag_div in comments:
-                    comment_data = process_comment(tag_div, stop_words, movie_name, movie_year, movie_score,
-                                                   evaluators_count)
-                    if comment_data:
-                        comments_list.append(comment_data)
-                        all_comments += comment_data['comment_content'] + ' '
-            except Exception as e:
-                logger.error(f"处理第 {i + 1} 页时出错: {e}")
-                continue
-
-    # 关闭浏览器
-    try:
-        tab.quit()
-        logger.info("浏览器已关闭")
-    except:
-        pass
+        logger.error(f"爬取过程中出错: {e}")
+        return
 
     # 处理爬取结果
     if comments_list:
         df = pd.DataFrame(comments_list)
-        csv_path = os.path.join(current_dir, '豆瓣短评.csv')
+        
+        # 根据平台生成不同的CSV文件名
+        platform_name = crawler.get_platform_name()
+        safe_platform_name = re.sub(r'[^\w\s]', '', platform_name).replace(' ', '_')
+        csv_path = os.path.join(current_dir, f'{safe_platform_name}_短评.csv')
         df.to_csv(csv_path, index=False, encoding='utf-8-sig')
         logger.info(f'数据保存成功: {csv_path}')
 
         # 存储到数据库
-        save_to_database(df, movie_name)
+        save_to_database(df, crawler.movie_name)
 
         # 生成可视化图表
         generate_visualizations(df, all_comments)
@@ -775,10 +753,10 @@ def generate_visualizations(df, all_comments):
     plot_word_frequency_bar(all_comments)
 
 
-def run_crawler(movie_url, num_pages):
-    thread = threading.Thread(target=lambda: main(movie_url, num_pages))
+def run_crawler(movie_url, num_pages, platform='auto'):
+    thread = threading.Thread(target=lambda: main(movie_url, num_pages, platform))
     thread.start()
-    logger.info(f"启动爬虫线程: {movie_url}")
+    logger.info(f"启动爬虫线程: {movie_url} (平台: {platform})")
 
 
 @app.route('/static/<path:filename>')
