@@ -180,9 +180,27 @@
 
             <form id="crawlerForm" action="/" method="post">
                 <div class="form-group">
+                    <label for="platform"><i class="fas fa-globe me-2"></i>选择平台：</label>
+                    <select class="form-control" id="platform" name="platform">
+                        <option value="auto">自动识别</option>
+                        <option value="豆瓣电影">豆瓣电影</option>
+                        <option value="猫眼电影">猫眼电影</option>
+                        <option value="IMDb">IMDb</option>
+                    </select>
+                    <small class="form-text text-muted mt-1">
+                        选择"自动识别"将根据URL自动判断平台，也可手动指定
+                    </small>
+                </div>
+                <div class="form-group">
                     <label for="url"><i class="fas fa-link me-2"></i>请输入电影网址：</label>
                     <input type="text" class="form-control" id="url" name="movie_url"
                            placeholder="例如：https://movie.douban.com/subject/1292052/" required>
+                    <small class="form-text text-muted mt-1">
+                        <strong>支持的平台：</strong>
+                        <br>• 豆瓣电影: https://movie.douban.com/subject/1292052/
+                        <br>• 猫眼电影: https://maoyan.com/film/1359831
+                        <br>• IMDb: https://www.imdb.com/title/tt0111161/
+                    </small>
                 </div>
                 <div class="form-group">
                     <label for="pages"><i class="fas fa-file-alt me-2"></i>请输入爬取页数：</label>
