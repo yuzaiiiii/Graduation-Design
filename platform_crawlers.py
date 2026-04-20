@@ -18,7 +18,14 @@ class BasePlatformCrawler(ABC):
     """
     电影平台爬取器抽象基类
     定义了所有平台爬取器必须实现的接口
+    
+    类属性:
+        PLATFORM_NAME: 平台名称（必须在子类中定义）
+        URL_PATTERNS: URL匹配正则表达式列表（必须在子类中定义）
     """
+    
+    PLATFORM_NAME = None
+    URL_PATTERNS = []
     
     def __init__(self, stop_words, font_path, current_dir):
         """
@@ -28,7 +35,15 @@ class BasePlatformCrawler(ABC):
             stop_words: 停用词集合
             font_path: 字体文件路径
             current_dir: 当前工作目录
+            
+        异常:
+            ValueError: 如果子类没有正确定义PLATFORM_NAME或URL_PATTERNS
         """
+        if not self.PLATFORM_NAME:
+            raise ValueError(f"类 {self.__class__.__name__} 必须定义 PLATFORM_NAME 类属性")
+        if not self.URL_PATTERNS:
+            raise ValueError(f"类 {self.__class__.__name__} 必须定义 URL_PATTERNS 类属性")
+        
         self.stop_words = stop_words
         self.font_path = font_path
         self.current_dir = current_dir
@@ -40,26 +55,50 @@ class BasePlatformCrawler(ABC):
         self.all_comments = ''
         self.tab = None
     
-    @abstractmethod
-    def get_platform_name(self):
+    @classmethod
+    def get_platform_name(cls):
         """
-        返回平台名称
-        例如: "豆瓣电影", "猫眼电影", "IMDb"
+        返回平台名称（类方法，无需实例化）
+        
+        返回:
+            str: 平台名称，例如 "豆瓣电影", "猫眼电影", "IMDb"
         """
-        pass
+        return cls.PLATFORM_NAME
     
-    @abstractmethod
-    def validate_url(self, url):
+    @classmethod
+    def validate_url(cls, url):
         """
-        验证URL是否属于当前平台
+        验证URL是否属于当前平台（类方法，无需实例化）
         
         参数:
             url: 待验证的URL
             
         返回:
             bool: True 如果URL有效，否则 False
+            
+        异常:
+            ValueError: 如果URL为None或空字符串
         """
-        pass
+        if not url or not isinstance(url, str):
+            logger.warning(f"无效的URL参数: {url}")
+            return False
+        
+        url = url.strip()
+        if not url:
+            logger.warning("URL为空字符串")
+            return False
+        
+        try:
+            for pattern in cls.URL_PATTERNS:
+                if re.match(pattern, url):
+                    return True
+            return False
+        except re.error as e:
+            logger.error(f"URL正则表达式匹配错误: {e}")
+            return False
+        except Exception as e:
+            logger.error(f"URL验证过程中发生未知错误: {e}")
+            return False
     
     @abstractmethod
     def get_movie_info(self, tab):
@@ -189,29 +228,11 @@ class DoubanCrawler(BasePlatformCrawler):
     实现了BasePlatformCrawler接口，专门用于爬取豆瓣电影的评论数据
     """
     
-    def get_platform_name(self):
-        """返回平台名称"""
-        return "豆瓣电影"
-    
-    def validate_url(self, url):
-        """
-        验证URL是否属于豆瓣电影
-        
-        参数:
-            url: 待验证的URL
-            
-        返回:
-            bool: True 如果URL有效，否则 False
-        """
-        douban_patterns = [
-            r'^https?://movie\.douban\.com/subject/\d+/?',
-            r'^https?://www\.douban\.com/subject/\d+/?'
-        ]
-        
-        for pattern in douban_patterns:
-            if re.match(pattern, url):
-                return True
-        return False
+    PLATFORM_NAME = "豆瓣电影"
+    URL_PATTERNS = [
+        r'^https?://movie\.douban\.com/subject/\d+/?',
+        r'^https?://www\.douban\.com/subject/\d+/?'
+    ]
     
     def get_movie_info(self, tab):
         """
@@ -360,30 +381,12 @@ class MaoyanCrawler(BasePlatformCrawler):
     实现了BasePlatformCrawler接口，专门用于爬取猫眼电影的评论数据
     """
     
-    def get_platform_name(self):
-        """返回平台名称"""
-        return "猫眼电影"
-    
-    def validate_url(self, url):
-        """
-        验证URL是否属于猫眼电影
-        
-        参数:
-            url: 待验证的URL
-            
-        返回:
-            bool: True 如果URL有效，否则 False
-        """
-        maoyan_patterns = [
-            r'^https?://maoyan\.com/film/\d+/?',
-            r'^https?://www\.maoyan\.com/film/\d+/?',
-            r'^https?://piaofang\.maoyan\.com/movie/\d+/?'
-        ]
-        
-        for pattern in maoyan_patterns:
-            if re.match(pattern, url):
-                return True
-        return False
+    PLATFORM_NAME = "猫眼电影"
+    URL_PATTERNS = [
+        r'^https?://maoyan\.com/film/\d+/?',
+        r'^https?://www\.maoyan\.com/film/\d+/?',
+        r'^https?://piaofang\.maoyan\.com/movie/\d+/?'
+    ]
     
     def get_movie_info(self, tab):
         """
@@ -624,30 +627,12 @@ class ImdbCrawler(BasePlatformCrawler):
     实现了BasePlatformCrawler接口，专门用于爬取IMDb电影的评论数据
     """
     
-    def get_platform_name(self):
-        """返回平台名称"""
-        return "IMDb"
-    
-    def validate_url(self, url):
-        """
-        验证URL是否属于IMDb
-        
-        参数:
-            url: 待验证的URL
-            
-        返回:
-            bool: True 如果URL有效，否则 False
-        """
-        imdb_patterns = [
-            r'^https?://www\.imdb\.com/title/tt\d+/?',
-            r'^https?://imdb\.com/title/tt\d+/?',
-            r'^https?://m\.imdb\.com/title/tt\d+/?'
-        ]
-        
-        for pattern in imdb_patterns:
-            if re.match(pattern, url):
-                return True
-        return False
+    PLATFORM_NAME = "IMDb"
+    URL_PATTERNS = [
+        r'^https?://www\.imdb\.com/title/tt\d+/?',
+        r'^https?://imdb\.com/title/tt\d+/?',
+        r'^https?://m\.imdb\.com/title/tt\d+/?'
+    ]
     
     def get_movie_info(self, tab):
         """
@@ -898,6 +883,12 @@ class PlatformFactory:
     """
     平台工厂类
     负责根据URL自动识别并创建对应的平台爬取器实例
+    
+    特性:
+        1. 高效：使用类属性而非实例化获取平台信息
+        2. 安全：严格的参数验证和类型检查
+        3. 健壮：完善的异常处理机制
+        4. 可扩展：支持动态注册新平台
     """
     
     _crawlers = [
@@ -906,49 +897,175 @@ class PlatformFactory:
         ImdbCrawler
     ]
     
+    _platform_map = None
+    _initialized = False
+    
+    @classmethod
+    def _initialize(cls):
+        """
+        初始化工厂类，构建平台映射字典
+        
+        注意：此方法会在首次访问时自动调用
+        """
+        if cls._initialized:
+            return
+        
+        try:
+            cls._platform_map = {}
+            
+            for crawler_class in cls._crawlers:
+                try:
+                    if not issubclass(crawler_class, BasePlatformCrawler):
+                        logger.warning(f"类 {crawler_class.__name__} 不是 BasePlatformCrawler 的子类，已跳过")
+                        continue
+                    
+                    if not crawler_class.PLATFORM_NAME:
+                        logger.warning(f"类 {crawler_class.__name__} 未定义 PLATFORM_NAME，已跳过")
+                        continue
+                    
+                    if not crawler_class.URL_PATTERNS:
+                        logger.warning(f"类 {crawler_class.__name__} 未定义 URL_PATTERNS，已跳过")
+                        continue
+                    
+                    platform_name = crawler_class.get_platform_name()
+                    
+                    if platform_name in cls._platform_map:
+                        logger.warning(f"平台名称 '{platform_name}' 已存在，类 {crawler_class.__name__} 将覆盖之前的注册")
+                    
+                    cls._platform_map[platform_name] = crawler_class
+                    logger.info(f"已加载平台: {platform_name} (类: {crawler_class.__name__})")
+                    
+                except Exception as e:
+                    logger.error(f"加载爬取器类 {crawler_class.__name__} 时出错: {e}")
+                    continue
+            
+            cls._initialized = True
+            logger.info(f"PlatformFactory 初始化完成，共加载 {len(cls._platform_map)} 个平台")
+            
+        except Exception as e:
+            logger.error(f"PlatformFactory 初始化失败: {e}")
+            cls._platform_map = {}
+            cls._initialized = False
+    
+    @classmethod
+    def _ensure_initialized(cls):
+        """
+        确保工厂类已初始化
+        """
+        if not cls._initialized or cls._platform_map is None:
+            cls._initialize()
+    
     @classmethod
     def get_all_platforms(cls):
         """
-        获取所有支持的平台列表
+        获取所有支持的平台列表（高效实现，无需实例化）
         
         返回:
-            list: 包含所有平台名称的列表
+            list: 包含所有平台名称的列表，如果出错则返回空列表
         """
-        return [crawler(None, None, None).get_platform_name() for crawler in cls._crawlers]
+        try:
+            cls._ensure_initialized()
+            
+            if not cls._platform_map:
+                logger.warning("平台映射字典为空")
+                return []
+            
+            platforms = list(cls._platform_map.keys())
+            logger.debug(f"获取到 {len(platforms)} 个平台: {platforms}")
+            return platforms
+            
+        except Exception as e:
+            logger.error(f"获取平台列表时出错: {e}")
+            return []
     
     @classmethod
     def get_platform_by_url(cls, url):
         """
-        根据URL识别平台
+        根据URL识别平台（高效实现，无需实例化）
         
         参数:
             url: 电影URL
             
         返回:
             class: 对应的爬取器类，如果无法识别则返回None
+            
+        异常:
+            不抛出异常，所有错误都通过日志记录并返回None
         """
-        for crawler_class in cls._crawlers:
-            temp_crawler = crawler_class(None, None, None)
-            if temp_crawler.validate_url(url):
-                return crawler_class
-        return None
+        try:
+            if not url or not isinstance(url, str):
+                logger.warning(f"无效的URL参数: {url} (类型: {type(url).__name__})")
+                return None
+            
+            url = url.strip()
+            if not url:
+                logger.warning("URL为空字符串")
+                return None
+            
+            cls._ensure_initialized()
+            
+            if not cls._platform_map:
+                logger.error("平台映射字典为空，无法识别URL")
+                return None
+            
+            for platform_name, crawler_class in cls._platform_map.items():
+                try:
+                    if crawler_class.validate_url(url):
+                        logger.info(f"URL '{url}' 匹配到平台: {platform_name}")
+                        return crawler_class
+                except Exception as e:
+                    logger.error(f"验证平台 {platform_name} 的URL时出错: {e}")
+                    continue
+            
+            logger.warning(f"无法识别URL对应的平台: {url}")
+            return None
+            
+        except Exception as e:
+            logger.error(f"根据URL识别平台时发生未知错误: {e}")
+            return None
     
     @classmethod
     def get_platform_by_name(cls, platform_name):
         """
-        根据平台名称获取爬取器类
+        根据平台名称获取爬取器类（高效实现，无需实例化）
         
         参数:
             platform_name: 平台名称（如"豆瓣电影"、"猫眼电影"、"IMDb"）
             
         返回:
             class: 对应的爬取器类，如果无法识别则返回None
+            
+        异常:
+            不抛出异常，所有错误都通过日志记录并返回None
         """
-        for crawler_class in cls._crawlers:
-            temp_crawler = crawler_class(None, None, None)
-            if temp_crawler.get_platform_name() == platform_name:
+        try:
+            if not platform_name or not isinstance(platform_name, str):
+                logger.warning(f"无效的平台名称参数: {platform_name} (类型: {type(platform_name).__name__})")
+                return None
+            
+            platform_name = platform_name.strip()
+            if not platform_name:
+                logger.warning("平台名称为空字符串")
+                return None
+            
+            cls._ensure_initialized()
+            
+            if not cls._platform_map:
+                logger.error("平台映射字典为空，无法查找平台")
+                return None
+            
+            crawler_class = cls._platform_map.get(platform_name)
+            
+            if crawler_class:
+                logger.debug(f"找到平台 '{platform_name}' 对应的爬取器类: {crawler_class.__name__}")
                 return crawler_class
-        return None
+            else:
+                logger.warning(f"未找到平台 '{platform_name}' 对应的爬取器类")
+                return None
+            
+        except Exception as e:
+            logger.error(f"根据名称查找平台时发生未知错误: {e}")
+            return None
     
     @classmethod
     def create_crawler(cls, url, stop_words, font_path, current_dir, platform_name=None):
@@ -956,36 +1073,160 @@ class PlatformFactory:
         创建爬取器实例
         
         参数:
-            url: 电影URL
+            url: 电影URL（用于自动识别平台，如果platform_name未指定）
             stop_words: 停用词集合
             font_path: 字体文件路径
             current_dir: 当前工作目录
             platform_name: 可选，指定平台名称（如果不指定则自动识别）
             
         返回:
-            BasePlatformCrawler: 爬取器实例，如果无法识别平台则返回None
+            BasePlatformCrawler: 爬取器实例，如果无法识别平台或创建失败则返回None
+            
+        异常:
+            不抛出异常，所有错误都通过日志记录并返回None
         """
-        if platform_name:
-            crawler_class = cls.get_platform_by_name(platform_name)
-        else:
-            crawler_class = cls.get_platform_by_url(url)
-        
-        if crawler_class:
-            return crawler_class(stop_words, font_path, current_dir)
-        else:
-            logger.error(f"无法识别平台: {url}")
+        try:
+            if stop_words is None:
+                logger.warning("停用词集合为None")
+            
+            if not font_path or not isinstance(font_path, str):
+                logger.warning(f"无效的字体路径: {font_path}")
+            
+            if not current_dir or not isinstance(current_dir, str):
+                logger.warning(f"无效的工作目录: {current_dir}")
+            
+            if platform_name:
+                crawler_class = cls.get_platform_by_name(platform_name)
+                if not crawler_class:
+                    logger.error(f"指定的平台 '{platform_name}' 不存在")
+                    return None
+            else:
+                if not url or not isinstance(url, str):
+                    logger.error("未指定平台名称且URL无效，无法创建爬取器")
+                    return None
+                
+                crawler_class = cls.get_platform_by_url(url)
+                if not crawler_class:
+                    logger.error(f"无法识别URL '{url}' 对应的平台")
+                    return None
+            
+            try:
+                crawler = crawler_class(stop_words, font_path, current_dir)
+                logger.info(f"成功创建爬取器实例: {crawler_class.__name__}")
+                return crawler
+            except ValueError as e:
+                logger.error(f"创建爬取器实例时参数错误: {e}")
+                return None
+            except Exception as e:
+                logger.error(f"创建爬取器实例时发生未知错误: {e}")
+                return None
+            
+        except Exception as e:
+            logger.error(f"创建爬取器过程中发生未知错误: {e}")
             return None
     
     @classmethod
     def register_crawler(cls, crawler_class):
         """
-        注册新的平台爬取器
+        注册新的平台爬取器（安全的动态注册）
         
         参数:
-            crawler_class: 爬取器类（必须继承自BasePlatformCrawler）
+            crawler_class: 爬取器类（必须继承自BasePlatformCrawler，且定义了PLATFORM_NAME和URL_PATTERNS）
+            
+        返回:
+            bool: 注册成功返回True，失败返回False
         """
-        if issubclass(crawler_class, BasePlatformCrawler):
+        try:
+            if not crawler_class:
+                logger.error("爬取器类为None")
+                return False
+            
+            if not isinstance(crawler_class, type):
+                logger.error(f"参数不是类: {type(crawler_class).__name__}")
+                return False
+            
+            if not issubclass(crawler_class, BasePlatformCrawler):
+                logger.error(f"类 {crawler_class.__name__} 必须继承自 BasePlatformCrawler")
+                return False
+            
+            if not crawler_class.PLATFORM_NAME:
+                logger.error(f"类 {crawler_class.__name__} 必须定义 PLATFORM_NAME 类属性")
+                return False
+            
+            if not crawler_class.URL_PATTERNS:
+                logger.error(f"类 {crawler_class.__name__} 必须定义 URL_PATTERNS 类属性")
+                return False
+            
+            platform_name = crawler_class.get_platform_name()
+            
+            cls._ensure_initialized()
+            
+            if platform_name in cls._platform_map:
+                logger.warning(f"平台 '{platform_name}' 已存在，将被覆盖")
+            
             cls._crawlers.append(crawler_class)
-            logger.info(f"已注册新平台: {crawler_class(None, None, None).get_platform_name()}")
-        else:
-            logger.error("爬取器类必须继承自BasePlatformCrawler")
+            cls._platform_map[platform_name] = crawler_class
+            
+            logger.info(f"成功注册新平台: {platform_name} (类: {crawler_class.__name__})")
+            return True
+            
+        except Exception as e:
+            logger.error(f"注册爬取器时发生未知错误: {e}")
+            return False
+    
+    @classmethod
+    def is_platform_supported(cls, platform_name):
+        """
+        检查平台是否被支持
+        
+        参数:
+            platform_name: 平台名称
+            
+        返回:
+            bool: 如果平台被支持返回True，否则返回False
+        """
+        try:
+            if not platform_name or not isinstance(platform_name, str):
+                return False
+            
+            cls._ensure_initialized()
+            
+            return platform_name.strip() in cls._platform_map
+            
+        except Exception as e:
+            logger.error(f"检查平台支持状态时出错: {e}")
+            return False
+    
+    @classmethod
+    def get_platform_count(cls):
+        """
+        获取当前支持的平台数量
+        
+        返回:
+            int: 支持的平台数量
+        """
+        try:
+            cls._ensure_initialized()
+            return len(cls._platform_map) if cls._platform_map else 0
+        except Exception as e:
+            logger.error(f"获取平台数量时出错: {e}")
+            return 0
+    
+    @classmethod
+    def reset(cls):
+        """
+        重置工厂类状态（主要用于测试）
+        
+        注意：此方法会清除所有动态注册的平台，仅保留初始配置
+        """
+        try:
+            cls._crawlers = [
+                DoubanCrawler,
+                MaoyanCrawler,
+                ImdbCrawler
+            ]
+            cls._platform_map = None
+            cls._initialized = False
+            logger.info("PlatformFactory 已重置")
+        except Exception as e:
+            logger.error(f"重置 PlatformFactory 时出错: {e}")
