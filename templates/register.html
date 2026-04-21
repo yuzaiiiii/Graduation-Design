@@ -175,6 +175,7 @@
             </div>
 
             <form action="{{ url_for('register') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-group input-icon">
                     <i class="fas fa-user"></i>
                     <input type="text" class="form-control" id="username" name="username"
@@ -188,7 +189,7 @@
                 <div class="form-group input-icon">
                     <i class="fas fa-key"></i>
                     <input type="password" class="form-control" id="password" name="password"
-                           placeholder="请输入密码（至少8个字符）" required>
+                           placeholder="请输入密码（至少8个字符，包含大小写字母、数字和特殊字符）" required>
                 </div>
                 <div class="form-group input-icon">
                     <i class="fas fa-key"></i>
