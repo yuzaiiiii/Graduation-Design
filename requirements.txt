@@ -1,0 +1,35 @@
+# 豆瓣电影评论爬虫可视化项目
+# 依赖包列表
+# 使用命令安装: pip install -r requirements.txt
+
+# Web框架
+Flask==2.3.3
+
+# CSRF防护（新增安全依赖）
+Flask-WTF==1.1.1
+WTForms==3.0.1
+
+# 环境变量管理（新增安全依赖）
+python-dotenv==1.0.0
+
+# 数据库连接
+mysql-connector-python==8.0.33
+
+# 数据处理
+pandas==2.0.3
+numpy==1.24.3
+
+# 文本处理
+jieba==0.42.1
+snownlp==0.12.3
+
+# 数据可视化
+matplotlib==3.7.2
+wordcloud==1.9.2
+
+# 网络爬虫
+DrissionPage==4.0.4.5
+requests==2.31.0
+
+# 其他
+Werkzeug==2.3.7

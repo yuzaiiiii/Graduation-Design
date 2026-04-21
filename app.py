@@ -13,6 +13,7 @@ from mysql.connector import Error
 import threading
 import datetime
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory, session, flash
+from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import generate_password_hash, check_password_hash
 import json
 import requests
@@ -21,9 +22,20 @@ import time
 import logging
 from logging.handlers import RotatingFileHandler
 from collections import Counter
+from dotenv import load_dotenv
+import secrets
+
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'  # 请替换为强密钥
+app.secret_key = os.getenv('SECRET_KEY', secrets.token_hex(32))
+app.config['SESSION_COOKIE_SECURE'] = os.getenv('SESSION_COOKIE_SECURE', 'False').lower() == 'true'
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['PERMANENT_SESSION_LIFETIME'] = datetime.timedelta(hours=int(os.getenv('SESSION_TIMEOUT', '24')))
+app.config['WTF_CSRF_ENABLED'] = True
+
+csrf = CSRFProtect(app)
 
 # 全局变量存储电影名称
 current_movie_name = ""
@@ -70,10 +82,10 @@ logger = setup_logging()
 
 # 数据库配置
 DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': '123456',
-    'database': 'movie_crawler_db'
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', ''),
+    'database': os.getenv('DB_NAME', 'movie_crawler_db')
 }
 
 
@@ -153,6 +165,26 @@ def register():
             flash('密码长度至少需要8个字符', 'danger')
             return render_template('register.html')
 
+        if len(password) > 128:
+            flash('密码长度不能超过128个字符', 'danger')
+            return render_template('register.html')
+
+        if not re.search(r'[A-Z]', password):
+            flash('密码必须包含至少一个大写字母', 'danger')
+            return render_template('register.html')
+
+        if not re.search(r'[a-z]', password):
+            flash('密码必须包含至少一个小写字母', 'danger')
+            return render_template('register.html')
+
+        if not re.search(r'\d', password):
+            flash('密码必须包含至少一个数字', 'danger')
+            return render_template('register.html')
+
+        if not re.search(r'[!@#$%^&*(),.?":{}|<>]', password):
+            flash('密码必须包含至少一个特殊字符 (!@#$%^&*(),.?":{}|<>)', 'danger')
+            return render_template('register.html')
+
         if not re.match(r'^[\w]{3,20}$', username):
             flash('用户名只能包含字母、数字和下划线，长度3-20个字符', 'danger')
             return render_template('register.html')
@@ -178,7 +210,7 @@ def register():
             return render_template('register.html')
 
         # 创建新用户
-        password_hash = generate_password_hash(password)
+        password_hash = generate_password_hash(password, method='pbkdf2:sha256', salt_length=16)
         cursor.execute(
             "INSERT INTO users (username, email, password_hash) VALUES (%s, %s, %s)",
             (username, email, password_hash)
@@ -210,6 +242,11 @@ def login():
             # 登录成功
             session['user_id'] = user['id']
             session['username'] = user['username']
+            
+            if remember:
+                session.permanent = True
+            else:
+                session.permanent = False
 
             # 更新最后登录时间
             conn = get_db_connection()
@@ -724,10 +761,10 @@ def process_comment(tag_div, stop_words, movie_name, movie_year, movie_score, ev
 
 def save_to_database(df, movie_name):
     # 数据库配置
-    db_host = "localhost"
-    db_user = "root"
-    db_password = "123456"
-    db_name = "douban_reviews"
+    db_host = os.getenv('DB_HOST', 'localhost')
+    db_user = os.getenv('DB_USER', 'root')
+    db_password = os.getenv('DB_PASSWORD', '')
+    db_name = os.getenv('DB_REVIEWS_NAME', 'douban_reviews')
 
     # 创建数据库连接
     connection = create_database_connection(db_host, db_user, db_password)
@@ -788,7 +825,14 @@ def static_files(filename):
 
 # 百度API相关
 def get_baidu_token():
-    url_token = "https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id=ZllqfGQrCtufKKEVwKZl7qhV&client_secret=gLUrIcrSSt2Et8bJx9nyVqZL1YV4tjGX"
+    client_id = os.getenv('BAIDU_API_KEY', '')
+    client_secret = os.getenv('BAIDU_SECRET_KEY', '')
+    
+    if not client_id or not client_secret:
+        logger.warning("百度API密钥未配置，跳过百度API情感分析")
+        return ''
+    
+    url_token = f"https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id={client_id}&client_secret={client_secret}"
     headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}
 
     try:
@@ -934,4 +978,6 @@ if __name__ == '__main__':
     mytoken = get_baidu_token()
 
     # 启动应用
-    app.run(debug=True, port=5000, threaded=True)
+    debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() == 'true'
+    port = int(os.getenv('FLASK_PORT', '5000'))
+    app.run(debug=debug_mode, port=port, threaded=True, use_reloader=False)
