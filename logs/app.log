@@ -1634,3 +1634,11 @@
 2025-06-03 10:18:28,798 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:28] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
 2025-06-03 10:18:29,537 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:29] "GET /login HTTP/1.1" 200 -
 2025-06-03 10:18:29,580 - werkzeug - INFO - 127.0.0.1 - - [03/Jun/2025 10:18:29] "[36mGET /static/background.jpg HTTP/1.1[0m" 304 -
+2026-04-21 23:04:02,708 - root - INFO - µ±Ç°¹¤×÷Ä¿Â¼: E:\×ÀÃæ\javaËØ²Ä\0414\text16\text
+2026-04-21 23:04:02,709 - root - INFO - ×ÖÌåÎÄ¼þÂ·¾¶: E:\×ÀÃæ\javaËØ²Ä\0414\text16\text\static\simhei.ttf
+2026-04-21 23:04:02,725 - root - INFO - ×ÖÌå¼ÓÔØ³É¹¦
+2026-04-21 23:04:06,811 - root - ERROR - Êý¾Ý¿âÁ¬½Ó´íÎó: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-04-21 23:04:06,812 - root - WARNING - °Ù¶ÈAPIÃÜÔ¿Î´ÅäÖÃ£¬Ìø¹ý°Ù¶ÈAPIÇé¸Ð·ÖÎö
+2026-04-21 23:04:06,857 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-04-21 23:04:06,858 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
